@@ -4,6 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LZ1REB – Amateur Radio, Electronics &amp; Creative Tech</title>
+<meta name="description" content="Personal website of LZ1REB — amateur radio, electronics, creative technology and personal projects from Bulgaria.">
+<meta name="author" content="LZ1REB">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07090f">
+<link rel="canonical" href="https://lz1reb.com/">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LZ1REB">
+<meta property="og:title" content="LZ1REB – Amateur Radio, Electronics &amp; Creative Tech">
+<meta property="og:description" content="Amateur radio, electronics, creative technology and personal projects — built one signal at a time.">
+<meta property="og:url" content="https://lz1reb.com/">
+<meta property="og:image" content="https://lz1reb.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LZ1REB — amateur radio, electronics and creative tech">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="bg_BG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LZ1REB – Amateur Radio, Electronics &amp; Creative Tech">
+<meta name="twitter:description" content="Amateur radio, electronics, creative technology and personal projects — built one signal at a time.">
+<meta name="twitter:image" content="https://lz1reb.com/og-image.png">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://lz1reb.com/#website","url":"https://lz1reb.com/","name":"LZ1REB","description":"Amateur radio, electronics, creative technology and personal projects.","inLanguage":["en","bg"]},
+{"@type":"Person","@id":"https://lz1reb.com/#me","name":"LZ1REB","url":"https://lz1reb.com/","description":"Amateur radio operator from Bulgaria.","knowsAbout":["Amateur radio","Electronics","Antennas","Software-defined radio","Digital modes"]}
+]}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -27,13 +60,19 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 6px 
 nav.hide{transform:translateY(-140%)}
 .logo{font-weight:700;letter-spacing:.08em;margin-right:12px}.logo b{color:var(--ac)}
 .links{display:flex;position:relative}
-.links a{padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--mut);position:relative;z-index:1;transition:color .3s}
+.links a{padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--mut);position:relative;z-index:1;transition:color .3s;white-space:nowrap}
 .links a.on,.links a:hover{color:var(--tx)}
 .pill{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
 .ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;font-size:1rem}
+.lang{display:flex;align-items:center;height:36px;padding:3px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;color:var(--mut);font-size:.72rem;letter-spacing:.06em}
+.lang span{padding:5px 9px;border-radius:999px;transition:background .3s,color .3s}
+.lang span.on{background:var(--ac);color:#111}
 .burger{display:none}
-@media(max-width:820px){.links{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:var(--bg);transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.links.open{transform:none}.links a{font-size:1.8rem;color:var(--tx)}.pill{display:none}.burger{display:block;position:relative;z-index:70}nav{width:calc(100% - 24px);justify-content:space-between}}
+@media(max-width:820px){
+nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);width:calc(100% - 24px);justify-content:space-between}
+.links{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:var(--bg);transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.links.open{transform:none}.links a{font-size:1.8rem;color:var(--tx)}.pill{display:none}
+.burger{display:block}.ib,.lang{position:relative;z-index:70}}
 /* hero */
 #hero{max-width:none;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:max(6vw,calc((100vw - 1200px)/2 + 6vw));overflow:hidden}
 #wave{position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -104,121 +143,192 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <a class="logo mono" href="#hero">LZ<b>1</b>REB</a>
   <div class="links" id="links">
     <span class="pill" id="pill"></span>
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#shack">Shack</a><a href="#contact">Contact</a>
+    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#contact" data-i18n="nav_contact">Contact</a>
   </div>
-  <button class="ib" id="theme" aria-label="Toggle theme">◐</button>
-  <button class="ib burger" id="burger" aria-label="Menu">☰</button>
+  <button class="ib" id="theme" aria-label="Toggle theme" data-i18n-aria="aria_theme">◐</button>
+  <button class="lang mono" id="lang" aria-label="Language / Език" title="Language / Език"><span data-l="en" class="on">EN</span><span data-l="bg">BG</span></button>
+  <button class="ib burger" id="burger" aria-label="Menu" data-i18n-aria="aria_menu">☰</button>
 </nav></header>
 
 <section id="hero">
   <canvas id="wave"></canvas>
-  <span class="live mono">on the air · UTC <span id="utc">--:--:--</span></span>
+  <span class="live mono"><span data-i18n="live">on the air</span> · UTC <span id="utc">--:--:--</span></span>
   <h1 class="call">LZ1REB</h1>
   <div class="morse" id="morse" aria-hidden="true"></div>
-  <p class="lead">Amateur radio, electronics, creative technology and personal projects — built one signal at a time.</p>
-  <div class="btns"><a class="btn p" href="#projects">Explore projects</a><a class="btn" href="#contact">Say 73</a></div>
-  <div class="scroll mono">SCROLL</div>
+  <p class="lead" data-i18n="hero_lead">Amateur radio, electronics, creative technology and personal projects — built one signal at a time.</p>
+  <div class="btns"><a class="btn p" href="#projects" data-i18n="hero_b1">Explore projects</a><a class="btn" href="#contact" data-i18n="hero_b2">Say 73</a></div>
+  <div class="scroll mono" data-i18n="scroll">SCROLL</div>
 </section>
 
 <section id="about">
-  <div class="rv"><span class="tag mono">// about</span><h2>Hello, I’m LZ1REB.</h2>
-  <p class="lead">An amateur radio enthusiast who loves making things that talk through the air, blink, beep and sometimes even work on the first try. This site is my corner of the internet for experiments, builds and notes from the shack.</p></div>
-  <div class="stats rv"><div class="stat"><b data-n="40">0</b><span>Projects &amp; ideas</span></div><div class="stat"><b data-n="120">0</b><span>Countries dreamed of</span></div><div class="stat"><b data-n="8">0</b><span>Bands in the shack</span></div><div class="stat"><b data-n="73">0</b><span>Best regards</span></div></div>
+  <div class="rv"><span class="tag mono" data-i18n="about_tag">// about</span><h2 data-i18n="about_h">Hello, I’m LZ1REB.</h2>
+  <p class="lead" data-i18n="about_p">An amateur radio enthusiast who loves making things that talk through the air, blink, beep and sometimes even work on the first try. This site is my corner of the internet for experiments, builds and notes from the shack.</p></div>
+  <div class="stats rv"><div class="stat"><b data-n="40">0</b><span data-i18n="st1">Projects &amp; ideas</span></div><div class="stat"><b data-n="120">0</b><span data-i18n="st2">Countries dreamed of</span></div><div class="stat"><b data-n="8">0</b><span data-i18n="st3">Bands in the shack</span></div><div class="stat"><b data-n="73">0</b><span data-i18n="st4">Best regards</span></div></div>
 </section>
 
 <section id="projects">
-  <div class="rv"><span class="tag mono">// projects</span><h2>What I’m building</h2><p class="lead">A mix of radio gear, microcontrollers and creative experiments. Replace these cards with your real projects.</p></div>
+  <div class="rv"><span class="tag mono" data-i18n="pr_tag">// projects</span><h2 data-i18n="pr_h">What I’m building</h2><p class="lead" data-i18n="pr_p">A mix of radio gear, microcontrollers and creative experiments. Replace these cards with your real projects.</p></div>
   <div class="grid">
-    <article class="card rv"><div class="ic">📡</div><h3>HF Antennas</h3><p>Wires, baluns and loops — chasing the best signal with the simplest hardware.</p><span class="chip">HF</span><span class="chip">DX</span></article>
-    <article class="card rv"><div class="ic">🔧</div><h3>Electronics Lab</h3><p>Amplifiers, filters, test gear and homebrew kits from schematic to soldered board.</p><span class="chip">Analog</span><span class="chip">PCB</span></article>
-    <article class="card rv"><div class="ic">🤖</div><h3>Creative Tech</h3><p>ESP32, Raspberry Pi and SDR — digital modes, telemetry and interactive light.</p><span class="chip">SDR</span><span class="chip">ESP32</span></article>
-    <article class="card rv"><div class="ic">🛰️</div><h3>Satellites &amp; APRS</h3><p>Tracking passes, decoding weather images and bouncing packets off the sky.</p><span class="chip">LEO</span><span class="chip">APRS</span></article>
-    <article class="card rv"><div class="ic">📟</div><h3>Digital Modes</h3><p>FT8, PSK31 and experiments with new ways to whisper across the world.</p><span class="chip">FT8</span><span class="chip">CW</span></article>
-    <article class="card rv"><div class="ic">📝</div><h3>Notes &amp; Guides</h3><p>Short write-ups and how-tos from things that worked (and the ones that didn’t).</p><span class="chip">Blog</span></article>
+    <article class="card rv"><div class="ic">📡</div><h3 data-i18n="c1_h">HF Antennas</h3><p data-i18n="c1_p">Wires, baluns and loops — chasing the best signal with the simplest hardware.</p><span class="chip">HF</span><span class="chip">DX</span></article>
+    <article class="card rv"><div class="ic">🔧</div><h3 data-i18n="c2_h">Electronics Lab</h3><p data-i18n="c2_p">Amplifiers, filters, test gear and homebrew kits from schematic to soldered board.</p><span class="chip">Analog</span><span class="chip">PCB</span></article>
+    <article class="card rv"><div class="ic">🤖</div><h3 data-i18n="c3_h">Creative Tech</h3><p data-i18n="c3_p">ESP32, Raspberry Pi and SDR — digital modes, telemetry and interactive light.</p><span class="chip">SDR</span><span class="chip">ESP32</span></article>
+    <article class="card rv"><div class="ic">🛰️</div><h3 data-i18n="c4_h">Satellites &amp; APRS</h3><p data-i18n="c4_p">Tracking passes, decoding weather images and bouncing packets off the sky.</p><span class="chip">LEO</span><span class="chip">APRS</span></article>
+    <article class="card rv"><div class="ic">📟</div><h3 data-i18n="c5_h">Digital Modes</h3><p data-i18n="c5_p">FT8, PSK31 and experiments with new ways to whisper across the world.</p><span class="chip">FT8</span><span class="chip">CW</span></article>
+    <article class="card rv"><div class="ic">📝</div><h3 data-i18n="c6_h">Notes &amp; Guides</h3><p data-i18n="c6_p">Short write-ups and how-tos from things that worked (and the ones that didn’t).</p><span class="chip">Blog</span></article>
   </div>
 </section>
 
 <section id="gallery">
-  <div class="rv"><span class="tag mono">// gallery</span><h2>From the bench &amp; the field</h2></div>
-  <div class="filters rv" id="filters"><button class="on" data-f="all">All</button><button data-f="radio">Radio</button><button data-f="lab">Lab</button><button data-f="field">Field</button></div>
+  <div class="rv"><span class="tag mono" data-i18n="ga_tag">// gallery</span><h2 data-i18n="ga_h">From the bench &amp; the field</h2></div>
+  <div class="filters rv" id="filters"><button class="on" data-f="all" data-i18n="f_all">All</button><button data-f="radio" data-i18n="f_radio">Radio</button><button data-f="lab" data-i18n="f_lab">Lab</button><button data-f="field" data-i18n="f_field">Field</button></div>
   <div class="gal" id="gal"></div>
 </section>
 
 <section id="shack">
-  <div class="rv"><span class="tag mono">// the shack</span><h2>Gear &amp; recent contacts</h2><p class="lead">A quick look at the equipment and a sample logbook. Edit with your own data.</p></div>
+  <div class="rv"><span class="tag mono" data-i18n="sh_tag">// the shack</span><h2 data-i18n="sh_h">Gear &amp; recent contacts</h2><p class="lead" data-i18n="sh_p">A quick look at the equipment and a sample logbook. Edit with your own data.</p></div>
   <div class="log rv">
-    <div class="row mono"><span>12 Nov · 18:42</span><span>Transceiver · <em>20 m</em> · FT8</span><span>-08 dB</span></div>
-    <div class="row mono"><span>10 Nov · 07:15</span><span>Wire dipole · <em>40 m</em> · CW</span><span>599</span></div>
-    <div class="row mono"><span>03 Nov · 21:03</span><span>SDR receiver · <em>2 m</em> · APRS</span><span>OK</span></div>
-    <div class="row mono"><span>29 Oct · 16:50</span><span>Vertical · <em>10 m</em> · SSB</span><span>59</span></div>
+    <div class="row mono"><span data-i18n="r1_d">12 Nov · 18:42</span><span data-i18n="r1_t">Transceiver · <em>20 m</em> · FT8</span><span>-08 dB</span></div>
+    <div class="row mono"><span data-i18n="r2_d">10 Nov · 07:15</span><span data-i18n="r2_t">Wire dipole · <em>40 m</em> · CW</span><span>599</span></div>
+    <div class="row mono"><span data-i18n="r3_d">03 Nov · 21:03</span><span data-i18n="r3_t">SDR receiver · <em>2 m</em> · APRS</span><span>OK</span></div>
+    <div class="row mono"><span data-i18n="r4_d">29 Oct · 16:50</span><span data-i18n="r4_t">Vertical · <em>10 m</em> · SSB</span><span>59</span></div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="rv"><span class="tag mono">// contact</span><h2>Let’s make a QSO</h2></div>
+  <div class="rv"><span class="tag mono" data-i18n="co_tag">// contact</span><h2 data-i18n="co_h">Let’s make a QSO</h2></div>
   <div class="cwrap">
-    <div class="info rv"><p>Questions, project ideas or just want to say hello? Drop me a message and I’ll get back to you.</p>
-      <p><b>Callsign:</b> LZ1REB<br><b>Email:</b> <span id="mail"></span><br><b>QSL:</b> LoTW · eQSL · Direct</p></div>
+    <div class="info rv"><p data-i18n="co_p">Questions, project ideas or just want to say hello? Drop me a message and I’ll get back to you.</p>
+      <p data-i18n="co_info"><b>Callsign:</b> LZ1REB<br><b>Email:</b> <span id="mail"></span><br><b>QSL:</b> LoTW · eQSL · Direct</p></div>
     <form id="form" class="rv">
-      <div class="f"><input id="n" required placeholder=" "><label for="n">Name or callsign</label></div>
-      <div class="f"><input id="e" type="email" required placeholder=" "><label for="e">Email</label></div>
-      <div class="f"><textarea id="m" required placeholder=" "></textarea><label for="m">Message</label></div>
-      <button class="btn p" type="submit">Send message</button><div id="ok"></div>
+      <div class="f"><input id="n" required placeholder=" "><label for="n" data-i18n="fm_n">Name or callsign</label></div>
+      <div class="f"><input id="e" type="email" required placeholder=" "><label for="e" data-i18n="fm_e">Email</label></div>
+      <div class="f"><textarea id="m" required placeholder=" "></textarea><label for="m" data-i18n="fm_m">Message</label></div>
+      <button class="btn p" type="submit" data-i18n="fm_s">Send message</button><div id="ok"></div>
     </form>
   </div>
 </section>
 
 <footer class="mono">© <span id="y"></span> LZ1REB · lz1reb.com · 73 de LZ1REB</footer>
 
-<div class="lb" id="lb"><div class="box"><div class="art" id="lba"></div><div class="cap"><span id="lbt"></span><button class="btn" id="lbc">Close</button></div></div></div>
+<div class="lb" id="lb"><div class="box"><div class="art" id="lba"></div><div class="cap"><span id="lbt"></span><button class="btn" id="lbc" data-i18n="lb_close">Close</button></div></div></div>
 
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var EMAIL="info@lz1reb.com"; // change to your real address
-$("#y").textContent=new Date().getFullYear();
-var ml=$("#mail");ml.innerHTML='<a href="mailto:'+EMAIL+'" style="color:var(--ac)">'+EMAIL+'</a>';
-// theme
 var root=document.documentElement;
-$("#theme").onclick=function(){var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.setAttribute("data-theme",cur==="dark"?"light":"dark")};
-// clock
-function clk(){$("#utc").textContent=new Date().toISOString().substr(11,8)}clk();setInterval(clk,1000);
-// morse LZ1REB
-var M={L:".-..",Z:"--..","1":".----",R:".-.",E:".",B:"-..."},mo=$("#morse"),k=0;
-"LZ1REB".split("").forEach(function(c,i){M[c].split("").forEach(function(s){var d=document.createElement("i");d.style.width=s==="."?"8px":"26px";d.style.animationDelay=(k++*0.12)+"s";mo.appendChild(d)});var g=document.createElement("span");g.style.width="10px";mo.appendChild(g)});
-var st=document.createElement("style");st.textContent="@keyframes bl{0%,60%,100%{opacity:.25}20%{opacity:1}}";document.head.appendChild(st);
-// nav
+$("#y").textContent=new Date().getFullYear();
+
+/* ---------- languages: English is in the markup, only Bulgarian is listed here ---------- */
+var BG={
+title:"LZ1REB – Радиолюбителство, електроника и творчески технологии",
+desc:"Личният сайт на LZ1REB — радиолюбителство, електроника, творчески технологии и лични проекти от България.",
+nav_about:"За мен",nav_projects:"Проекти",nav_gallery:"Галерия",nav_shack:"Радиостанция",nav_contact:"Контакти",
+aria_theme:"Смени темата",aria_menu:"Меню",
+live:"в ефир",
+hero_lead:"Радиолюбителство, електроника, творчески технологии и лични проекти — изградени сигнал по сигнал.",
+hero_b1:"Разгледай проектите",hero_b2:"Кажи 73",scroll:"НАДОЛУ",
+about_tag:"// за мен",about_h:"Здравей, аз съм LZ1REB.",
+about_p:"Радиолюбител, който обича да прави неща, които говорят по въздуха, мигат, бипкат и понякога дори работят от първия път. Този сайт е моят ъгъл в интернет за експерименти, конструкции и бележки от радиостанцията.",
+st1:"Проекти и идеи",st2:"Страни в мечтите ми",st3:"Диапазона в станцията",st4:"Най-добри поздрави",
+pr_tag:"// проекти",pr_h:"Какво създавам",
+pr_p:"Смес от радио техника, микроконтролери и творчески експерименти. Замени тези карти с реалните си проекти.",
+c1_h:"HF антени",c1_p:"Жици, балуни и рамки — гоня най-добрия сигнал с възможно най-простото оборудване.",
+c2_h:"Електронна лаборатория",c2_p:"Усилватели, филтри, измервателна техника и домашни конструкции — от схема до запоена платка.",
+c3_h:"Творчески технологии",c3_p:"ESP32, Raspberry Pi и SDR — цифрови режими, телеметрия и интерактивна светлина.",
+c4_h:"Сателити и APRS",c4_p:"Проследяване на преминавания, декодиране на метеорологични изображения и пакети, отскачащи от небето.",
+c5_h:"Цифрови режими",c5_p:"FT8, PSK31 и експерименти с нови начини да шепнеш през света.",
+c6_h:"Бележки и наръчници",c6_p:"Кратки статии и ръководства за неща, които проработиха (и за тези, които не).",
+ga_tag:"// галерия",ga_h:"От работния плот и от терена",
+f_all:"Всички",f_radio:"Радио",f_lab:"Лаборатория",f_field:"Терен",
+sh_tag:"// радиостанцията",sh_h:"Оборудване и последни контакти",
+sh_p:"Бърз поглед към оборудването и примерен дневник. Редактирай със собствени данни.",
+r1_d:"12 ное · 18:42",r1_t:"Трансивър · <em>20 m</em> · FT8",
+r2_d:"10 ное · 07:15",r2_t:"Жичен дипол · <em>40 m</em> · CW",
+r3_d:"03 ное · 21:03",r3_t:"SDR приемник · <em>2 m</em> · APRS",
+r4_d:"29 окт · 16:50",r4_t:"Вертикална антена · <em>10 m</em> · SSB",
+co_tag:"// контакти",co_h:"Да направим QSO",
+co_p:"Въпроси, идеи за проекти или просто искаш да кажеш здравей? Пиши ми и ще ти отговоря.",
+co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"></span><br><b>QSL:</b> LoTW · eQSL · Директно",
+fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
+lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
+ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от "
+};
+var EN_X={lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from "};
+var LS="lz1reb-lang",lang="en";
+var els=$$("[data-i18n]"),aels=$$("[data-i18n-aria]");
+els.forEach(function(el){el.setAttribute("data-en",el.innerHTML)});
+aels.forEach(function(el){el.setAttribute("data-en-aria",el.getAttribute("aria-label"))});
+var TITLE_EN=document.title,descM=$('meta[name="description"]'),DESC_EN=descM.getAttribute("content");
+function tr(k){return lang==="bg"&&BG[k]!==undefined?BG[k]:EN_X[k]}
+function renderMail(){var m=$("#mail");if(m)m.innerHTML='<a href="mailto:'+EMAIL+'" style="color:var(--ac)">'+EMAIL+'</a>'}
+
+/* ---------- gallery data: [english, bulgarian, category, hue] ---------- */
+var items=[["Dipole at sunrise","Дипол на изгрев","field",35],["Homebrew amplifier","Домашен усилвател","lab",25],["The shack","Радиостанцията","radio",200],["Spectrum waterfall","Спектрален водопад","radio",170],["Soldering night","Нощ със поялник","lab",330],["Portable operation","Портативна работа","field",145],["Antenna tuner","Антенен тунер","lab",45],["Satellite pass","Преминаване на сателит","radio",265],["Mountain activation","Планинска активация","field",120]];
+var gal=$("#gal"),cur=-1;
+function cap(i){return lang==="bg"?items[i][1]:items[i][0]}
+items.forEach(function(it,i){var d=document.createElement("div");d.className="g";d.dataset.c=it[2];var bg="background:radial-gradient(circle at 25% 20%,hsl("+it[3]+",90%,60%),transparent 55%),radial-gradient(circle at 80% 85%,hsl("+(it[3]+80)+",80%,45%),transparent 60%),#0d1220";d.innerHTML='<div class="art" style="'+bg+'"></div><span></span>';d.onclick=function(){cur=i;$("#lba").setAttribute("style",bg);$("#lbt").textContent=cap(i)+tr("lb_sfx");$("#lb").classList.add("show")};gal.appendChild(d)});
+
+/* ---------- apply language ---------- */
 var links=$$(".links a"),pill=$("#pill"),nav=$("#nav");
 function mv(a){if(!a)return;pill.style.left=a.offsetLeft+"px";pill.style.width=a.offsetWidth+"px"}
-links.forEach(function(a){a.addEventListener("mouseenter",function(){mv(a)});a.addEventListener("click",function(){$("#links").classList.remove("open")})});
+function apply(l){
+  lang=l;
+  els.forEach(function(el){var k=el.getAttribute("data-i18n");el.innerHTML=(l==="bg"&&BG[k]!==undefined)?BG[k]:el.getAttribute("data-en")});
+  aels.forEach(function(el){var k=el.getAttribute("data-i18n-aria");el.setAttribute("aria-label",(l==="bg"&&BG[k]!==undefined)?BG[k]:el.getAttribute("data-en-aria"))});
+  root.setAttribute("lang",l);
+  document.title=l==="bg"?BG.title:TITLE_EN;
+  descM.setAttribute("content",l==="bg"?BG.desc:DESC_EN);
+  $$("#lang span").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-l")===l)});
+  $$(".g").forEach(function(g,i){g.querySelector("span").textContent=cap(i)});
+  if(cur>=0&&$("#lb").classList.contains("show"))$("#lbt").textContent=cap(cur)+tr("lb_sfx");
+  renderMail();
+  try{localStorage.setItem(LS,l)}catch(e){}
+  setTimeout(function(){mv($(".links a.on")||links[0])},60);
+}
+$("#lang").onclick=function(){apply(lang==="en"?"bg":"en")};
+
+/* ---------- theme ---------- */
+$("#theme").onclick=function(){var c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.setAttribute("data-theme",c==="dark"?"light":"dark")};
+/* ---------- clock ---------- */
+function clk(){$("#utc").textContent=new Date().toISOString().substr(11,8)}clk();setInterval(clk,1000);
+/* ---------- morse LZ1REB ---------- */
+var M={L:".-..",Z:"--..","1":".----",R:".-.",E:".",B:"-..."},mo=$("#morse"),k=0;
+"LZ1REB".split("").forEach(function(c){M[c].split("").forEach(function(s){var d=document.createElement("i");d.style.width=s==="."?"8px":"26px";d.style.animationDelay=(k++*0.12)+"s";mo.appendChild(d)});var g=document.createElement("span");g.style.width="10px";mo.appendChild(g)});
+var st=document.createElement("style");st.textContent="@keyframes bl{0%,60%,100%{opacity:.25}20%{opacity:1}}";document.head.appendChild(st);
+/* ---------- nav ---------- */
+links.forEach(function(a){a.addEventListener("mouseenter",function(){mv(a)});a.addEventListener("click",function(){$("#links").classList.remove("open");$("#burger").textContent="☰"})});
 $(".links").addEventListener("mouseleave",function(){mv($(".links a.on"))});
 $("#burger").onclick=function(){var o=$("#links").classList.toggle("open");$("#burger").textContent=o?"✕":"☰"};
 var secs=$$("section").filter(function(s){return s.id!=="hero"});
 var so=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)});mv($(".links a.on"))}})},{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(function(s){so.observe(s)});
 var ly=0;addEventListener("scroll",function(){var y=scrollY;nav.classList.toggle("hide",y>ly&&y>300&&!$("#links").classList.contains("open"));ly=y},{passive:true});
-// reveal + counters
-var ro=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");var b=e.target.querySelectorAll("[data-n]");b.forEach(count);ro.unobserve(e.target)}})},{threshold:.15});
+/* ---------- reveal + counters ---------- */
+var ro=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-n]").forEach(count);ro.unobserve(e.target)}})},{threshold:.15});
 $$(".rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*90+"ms";ro.observe(el)});
 function count(el){var t=+el.dataset.n,s=null;function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-// tilt
+/* ---------- card tilt ---------- */
 $$(".card").forEach(function(c){c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(700px) rotateY("+x*8+"deg) rotateX("+-y*8+"deg) translateY(-4px)"});c.addEventListener("mouseleave",function(){c.style.transform=""})});
-// gallery
-var items=[["Dipole at sunrise","field",35],["Homebrew amplifier","lab",25],["The shack","radio",200],["Spectrum waterfall","radio",170],["Soldering night","lab",330],["Portable operation","field",145],["Antenna tuner","lab",45],["Satellite pass","radio",265],["Mountain activation","field",120]];
-var gal=$("#gal");
-items.forEach(function(it){var d=document.createElement("div");d.className="g";d.dataset.c=it[1];var bg="background:radial-gradient(circle at 25% 20%,hsl("+it[2]+",90%,60%),transparent 55%),radial-gradient(circle at 80% 85%,hsl("+(it[2]+80)+",80%,45%),transparent 60%),#0d1220";d.dataset.bg=bg;d.innerHTML='<div class="art" style="'+bg+'"></div><span>'+it[0]+'</span>';d.onclick=function(){$("#lba").setAttribute("style",bg);$("#lbt").textContent=it[0]+" — replace with your photo";$("#lb").classList.add("show")};gal.appendChild(d)});
+/* ---------- gallery filters + lightbox ---------- */
 $$("#filters button").forEach(function(b){b.onclick=function(){$$("#filters button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$$(".g").forEach(function(g){g.classList.toggle("off",b.dataset.f!=="all"&&g.dataset.c!==b.dataset.f)})}});
 $("#lbc").onclick=function(){$("#lb").classList.remove("show")};$("#lb").onclick=function(e){if(e.target.id==="lb")$("#lb").classList.remove("show")};
 addEventListener("keydown",function(e){if(e.key==="Escape")$("#lb").classList.remove("show")});
-// form -> mailto
-$("#form").addEventListener("submit",function(e){e.preventDefault();var s="Message from "+$("#n").value,b=$("#m").value+"\n\n— "+$("#n").value+" ("+$("#e").value+")";$("#ok").textContent="Opening your email app… 73!";location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)});
-// waveform
+/* ---------- contact form -> mailto ---------- */
+$("#form").addEventListener("submit",function(e){e.preventDefault();var s=tr("mail_subj")+$("#n").value,b=$("#m").value+"\n\n— "+$("#n").value+" ("+$("#e").value+")";$("#ok").textContent=tr("ok_msg");location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)});
+/* ---------- waveform ---------- */
 var cv=$("#wave"),cx=cv.getContext("2d"),W,H,mx=.5,t=0;
 function rs(){var r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=cv.parentElement.offsetHeight*r}rs();addEventListener("resize",rs);
 addEventListener("mousemove",function(e){mx=e.clientX/innerWidth});
 function draw(){cx.clearRect(0,0,W,H);var cs=getComputedStyle(root),a=cs.getPropertyValue("--ac").trim(),b=cs.getPropertyValue("--ac2").trim();
 for(var l=0;l<5;l++){cx.beginPath();for(var x=0;x<=W;x+=6){var n=x/W,y=H*.62+Math.sin(n*(6+l*2)+t*(1+l*.3))*H*(.05+mx*.08)*(1-l*.12)+Math.sin(n*17+t*2+l)*H*.01;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle=l%2?b:a;cx.globalAlpha=.5-l*.08;cx.lineWidth=2*(devicePixelRatio||1);cx.stroke()}
 cx.globalAlpha=1;t+=.015;requestAnimationFrame(draw)}draw();
+
+/* ---------- start: ?lang=bg|en, then saved choice, then browser language ---------- */
+var q=(location.search.match(/[?&]lang=(bg|en)/)||[])[1],saved=null;
+try{saved=localStorage.getItem(LS)}catch(e){}
+var nl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
+apply(q||saved||(nl.indexOf("bg")===0?"bg":"en"));
 setTimeout(function(){mv($(".links a.on")||links[0])},200);
 })();
 </script>
