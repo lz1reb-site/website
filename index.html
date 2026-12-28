@@ -186,6 +186,14 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 .prop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.8rem}.prop[hidden]{display:none}.prop .pl{color:var(--mut)}.prop .ps{color:var(--mut);font-size:.72rem}
 .prop .pc{display:inline-flex;align-items:baseline;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.prop .pc i{font-style:normal;font-size:.72rem;color:var(--mut)}.prop .pc b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ac)}
 .nmo{margin-top:22px;text-align:center}.nmo .h3b[hidden]{display:none}
+.pkl{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.kr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.kd{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.kd b{font-size:1.5rem;line-height:1;color:var(--ac);font-family:"JetBrains Mono",ui-monospace,monospace}.kd span{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.km{min-width:0}.km h3{margin:0;font-size:1.05rem;line-height:1.3}.km h3 a{color:var(--tx);text-decoration:none}.km h3 a:hover{color:var(--ac)}.kw{font-size:.78rem;color:var(--ac2);margin-top:3px}.km p{margin:5px 0 0;color:var(--mut);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kb{font-size:.74rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.kb.soon{border-color:var(--ac);color:var(--ac)}
+.pkc{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px}
+@media(max-width:600px){.kr{grid-template-columns:54px minmax(0,1fr);padding:12px 14px;gap:12px}.kd{width:54px;height:54px}.kb{grid-column:2;justify-self:start}}
 .mh{margin:34px 0 0;font-size:1.5rem;letter-spacing:-.01em}.mh:first-child{margin-top:26px}
 .mbox{padding:16px 18px 20px}.mt{font-weight:600;font-size:1.05rem;margin-bottom:4px}.ms{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
 .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
@@ -338,8 +346,8 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 
 <section id="ref">
   <div class="rv"><span class="tag mono" data-i18n="rf_tag">// reference</span><h2 data-i18n="rf_h">Reference</h2>
-  <p class="lead" data-i18n="rf_p">Everything I look up most often: ready-made modules, antenna types with calculators, the phonetic alphabet and Morse code.</p></div>
-  <div class="rtabs rv" role="tablist" id="rtabs"><button role="tab" class="on" data-t="pm" id="tab-pm" aria-selected="true" data-i18n="rf_tm">Modules</button><button role="tab" data-t="pa" id="tab-pa" aria-selected="false" data-i18n="rf_ta">Antennas</button><button role="tab" data-t="pf" id="tab-pf" aria-selected="false" data-i18n="rf_tf">Phonetic alphabet</button><button role="tab" data-t="pc" id="tab-pc" aria-selected="false" data-i18n="rf_tc">Morse code</button></div>
+  <p class="lead" data-i18n="rf_p">Everything I look up most often: ready-made modules, antenna types with calculators, the phonetic alphabet, Morse code and upcoming contests.</p></div>
+  <div class="rtabs rv" role="tablist" id="rtabs"><button role="tab" class="on" data-t="pm" id="tab-pm" aria-selected="true" data-i18n="rf_tm">Modules</button><button role="tab" data-t="pa" id="tab-pa" aria-selected="false" data-i18n="rf_ta">Antennas</button><button role="tab" data-t="pf" id="tab-pf" aria-selected="false" data-i18n="rf_tf">Phonetic alphabet</button><button role="tab" data-t="pc" id="tab-pc" aria-selected="false" data-i18n="rf_tc">Morse code</button><button role="tab" data-t="pk" id="tab-pk" aria-selected="false" data-i18n="rf_tk">Contests</button></div>
   <div id="pm" role="tabpanel" aria-labelledby="tab-pm">
     <p class="lead sm" data-i18n="md_p">The ready-made boards that radio amateurs and makers use in almost every project: what each one is and what it is good for. Illustrations are simplified and not to scale.</p>
     <div class="nbar">
@@ -365,6 +373,12 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
     </div>
   </div>
   <div id="pc" role="tabpanel" aria-labelledby="tab-pc" hidden><div id="pcb"></div></div>
+  <div id="pk" role="tabpanel" aria-labelledby="tab-pk" hidden>
+    <p class="lead sm" id="pkp"></p>
+    <div class="pkl" id="pkl" aria-live="polite"></div>
+    <div class="nmo"><button type="button" class="h3b" id="pkm" hidden>Show more</button></div>
+    <div class="pkc" id="pkc"></div><p class="mst" id="pku"></p>
+  </div>
 </section>
 
 <section id="news">
@@ -436,6 +450,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 <script src="phonetic.js"></script>
 <script src="morse.js"></script>
 <script src="news.js"></script>
+<script src="contests.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script defer src="hero3d.js"></script>
 <script>
@@ -480,7 +495,7 @@ co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"><
 fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
 lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
 ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от ",
-nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_news:"Новини",lt_tag:"// новини",lt_h:"Последни новини",lt_all:"Всички новини →",nw_tag:"// новини",nw_h:"Радиолюбителски новини",nw_p:"Заглавия от радиолюбителския свят, включително нови радиостанции и техника от производителите, събирани автоматично от публични емисии. Всяка карта води към оригиналната статия.",nw_ph:"Търси в новините…",nw_ph_aria:"Търсене в новините",nav_ref:"Справочник",rf_tf:"Фонетична азбука",rf_tc:"Морзова азбука",ph_p:"Българските имена за буквите, допустими само при връзка между български радиолюбители. Въведи позивна или име и виж как се изписва.",ph_aria:"Текст за изписване",ph_ph:"LZ1REB",ph_lat:"Латиница",ph_itu:"Поясняваща дума",ph_pr:"Произнасяне",ph_cy:"Кирилица",ph_bgn:"Българско име",ph_bgs:"(само между български радиолюбители)",rf_tag:"// справочник",rf_h:"Справочник",rf_p:"Това, което най-често търся: готовите модули за проекти, видовете антени с калкулатор, фонетичната и морзовата азбука.",rf_tm:"Модули",rf_ta:"Антени",an_calc:"Калкулатор",an_calc_x:"Скрий калкулатора",an_band:"Диапазон",an_bad:"Въведи положителни числа.",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите. Натисни „Калкулатор“ на картата, за да получиш размерите за твоята честота. Рисунките са опростени; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
+nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_news:"Новини",lt_tag:"// новини",lt_h:"Последни новини",lt_all:"Всички новини →",nw_tag:"// новини",nw_h:"Радиолюбителски новини",nw_p:"Заглавия от радиолюбителския свят, включително нови радиостанции и техника от производителите, събирани автоматично от публични емисии. Всяка карта води към оригиналната статия.",nw_ph:"Търси в новините…",nw_ph_aria:"Търсене в новините",nav_ref:"Справочник",rf_tf:"Фонетична азбука",rf_tc:"Морзова азбука",rf_tk:"Състезания",ph_p:"Българските имена за буквите, допустими само при връзка между български радиолюбители. Въведи позивна или име и виж как се изписва.",ph_aria:"Текст за изписване",ph_ph:"LZ1REB",ph_lat:"Латиница",ph_itu:"Поясняваща дума",ph_pr:"Произнасяне",ph_cy:"Кирилица",ph_bgn:"Българско име",ph_bgs:"(само между български радиолюбители)",rf_tag:"// справочник",rf_h:"Справочник",rf_p:"Това, което най-често търся: готовите модули за проекти, видовете антени с калкулатор, фонетичната и морзовата азбука и предстоящите състезания.",rf_tm:"Модули",rf_ta:"Антени",an_calc:"Калкулатор",an_calc_x:"Скрий калкулатора",an_band:"Диапазон",an_bad:"Въведи положителни числа.",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите. Натисни „Калкулатор“ на картата, за да получиш размерите за твоята честота. Рисунките са опростени; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
 md_tag:"// модули",md_h:"Популярни модули",md_p:"Готовите платки, които радиолюбителите и майсторите ползват почти във всеки проект: какво представлява всяка и за какво служи. Рисунките са опростени и не са в мащаб.",md_ph:"Търси модул…",md_ph_aria:"Търси в модулите",md_mcu:"Платки",md_radio:"Радио",md_sens:"Сензори",md_ui:"Дисплеи и управление",md_pwr:"Захранване",md_use:"Типично приложение",md_empty:"Няма модули по това търсене.",
 lc_tag:"// локатор",lc_h:"Къде съм на картата",
 lc_p:"Азимутална карта с център моя локатор: разстояние и посока към известни DX места, и калкулатор за всяка станция, с която си работил.",
@@ -494,7 +509,7 @@ nt_p:"Кратки статии от работния плот и от ради�
 nt_ph:"Търси в бележките…",nt_ph_aria:"Търси в бележките",nt_ant:"Антени",nt_dig:"Цифрови режими",nt_ele:"Електроника",
 nt_back:"Назад към бележките",nt_read:"Прочети",nt_min:"мин",nt_sample:"Пример",nt_empty:"Няма бележки по това търсене."
 };
-var EN_X={rf_tf:"Phonetic alphabet",rf_tc:"Morse code",ph_aria:"Text to spell",ph_ph:"LZ1REB",ph_lat:"Latin",ph_itu:"ITU word",ph_pr:"Pronounced",ph_cy:"Cyrillic",ph_bgn:"Bulgarian name",ph_bgs:"(only between Bulgarian amateurs)",an_calc:"Calculator",an_calc_x:"Hide calculator",an_band:"Band",an_bad:"Enter positive numbers.",an_empty:"No antennas match your search.",an_wire:"Wire",an_vert:"Vertical",an_beam:"Directional",an_spec:"Special",md_mcu:"Boards",md_radio:"Radio",md_sens:"Sensors",md_ui:"Display & control",md_pwr:"Power",md_use:"Typical use",md_empty:"No modules match your search.",lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
+var EN_X={rf_tf:"Phonetic alphabet",rf_tc:"Morse code",rf_tk:"Contests",ph_aria:"Text to spell",ph_ph:"LZ1REB",ph_lat:"Latin",ph_itu:"ITU word",ph_pr:"Pronounced",ph_cy:"Cyrillic",ph_bgn:"Bulgarian name",ph_bgs:"(only between Bulgarian amateurs)",an_calc:"Calculator",an_calc_x:"Hide calculator",an_band:"Band",an_bad:"Enter positive numbers.",an_empty:"No antennas match your search.",an_wire:"Wire",an_vert:"Vertical",an_beam:"Directional",an_spec:"Special",md_mcu:"Boards",md_radio:"Radio",md_sens:"Sensors",md_ui:"Display & control",md_pwr:"Power",md_use:"Typical use",md_empty:"No modules match your search.",lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
 lc_err:"Enter a 4 or 6 character locator, e.g. KN12 or KN12ab.",lc_sp:"short path",lc_lp:"long path",lc_card:"N,E,S,W",
 nt_read:"Read",nt_min:"min",nt_sample:"Sample",nt_empty:"No notes match this search."};
 var LS="lz1reb-lang",lang="en",hooks=[];
@@ -736,6 +751,7 @@ function spell(){var o=$("#pho"),t=($("#phq").value||"").toUpperCase(),bg=lang==
 if($("#phq")){$("#phq").oninput=spell;renderPhon();hooks.push(renderPhon)}
 if(window.initMorse)initMorse(function(f){hooks.push(f)});
 if(window.initNews)initNews(function(f){hooks.push(f)});
+if(window.initContests)initContests(function(f){hooks.push(f)});
 $$("#rtabs button").forEach(function(b){b.onclick=function(){$$("#rtabs button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);$("#"+x.dataset.t).hidden=!on})}});
 function refTab(id){var b=$("#rtabs [data-t="+id+"]");if(b)b.click()}
 addEventListener("hashchange",function(){if(location.hash==="#antennas"||location.hash==="#modules"){refTab(location.hash==="#antennas"?"pa":"pm");$("#ref").scrollIntoView()}});
