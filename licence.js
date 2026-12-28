@@ -72,7 +72,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function lk(t,u){var a=el("a",null,t);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a}
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function fm(d,o){return new Intl.DateTimeFormat("bg-BG",Object.assign({timeZone:"UTC"},o)).format(d)}
-function sec(h,node){var s=el("section","lcs");s.appendChild(el("h3",null,h));s.appendChild(node);return s}
+function sec(h,node){var s=el("div","lcs");s.appendChild(el("h3",null,h));s.appendChild(node);return s}
 function card(h,items){var d=el("div","lcd");d.appendChild(el("h4",null,h));var u=el("ul");items.forEach(function(x){u.appendChild(el("li",null,x))});d.appendChild(u);return d}
 function list(arr){var u=el("ul","lln");arr.forEach(function(a){var l=el("li");l.appendChild(lk(a[0],a[1]));u.appendChild(l)});return u}
 
