@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "t": "5H1RK – Tanzania",
+   "u": "https://www.dx-world.net/5h1rk-tanzania/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T19:40+00:00",
+   "x": "[UPDATE] – by Rafal, SP3RK. I’m already active from Zanzibar (AF-032) as 5H1RK, mainly on 17m and 15m mostly using FT8. Unfortunately, I’m experiencing serious power supply issues and frequent power outages. I try to be…"
+  },
+  {
+   "t": "P40AA – Aruba",
+   "u": "https://www.dx-world.net/p4-dl4mm-p40aa-aruba/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T18:39+00:00",
+   "x": "Mat, DL4MM will again be QRV from Aruba as P40AA during January 22 to February 3, 2027. Participation in the CQ World Wide 160-Meter Contest (Jan 29-31). Also active on 160-6m CW, SSB and Digi outside of contest. QSL…"
+  },
+  {
    "t": "GS5DXW – Celebrating 20 years of DX-World.net",
    "u": "https://www.dx-world.net/gs5dxw-celebrating-20-years-of-dx-world-net/",
    "s": "DX World",
@@ -34,7 +52,7 @@
    "l": "en",
    "d": "2026-12-28",
    "ts": "2026-12-28T12:27+00:00",
-   "x": "[INFO] All crew have arrived at the QTH and station build-up has begun. Pictures by David OK6DJ. [DECEMBER 20] David, OK6DJ says he’s ready to go! A reminder this DXpedition begins on December 28th, with full details…"
+   "x": "[INFO] All crew arrived at their QTH and station build-up soon started followed by first signals. Pictures by David OK6DJ. [DECEMBER 20] David, OK6DJ says he’s ready to go! A reminder this DXpedition begins on December…"
   },
   {
    "t": "DX-World Memories",
@@ -215,24 +233,6 @@
    "d": "2026-12-26",
    "ts": "2026-12-26T08:54+00:00",
    "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
-  },
-  {
-   "t": "6O6X – Somaliland",
-   "u": "https://www.dx-world.net/6o6x-somalia/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T06:14+00:00",
-   "x": "[UPDATE] – Recently, IREF, NDXF and NCDXC have become sponsors of the 6O6X DXpedition. [DECEMBER 20] – by DX-Adventure team. The DX-Adventure team is busy preparing for the upcoming 6O6X DXpedition! We’ve been keeping…"
-  },
-  {
-   "t": "E51A – Cook Islands",
-   "u": "https://www.dx-world.net/e51a-cook-islands/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T04:41+00:00",
-   "x": "[INFO] – Hrane, YT5A (ex-YT1AD) visited Rarotonga, Cook Islands during November 15-22, 2026 and was QRV as E51A holiday-style; CW and FT8. The goal of that activity was to prepare for a DXpedition to North Cook Islands…"
   },
   {
    "t": "CloudHamSuite - FT8 station in the browser",
@@ -726,5 +726,5 @@
   "sfi": 120,
   "ssn": 67
  },
- "updated": "2026-12-28T19:11+00:00"
+ "updated": "2026-12-28T21:55+00:00"
 }
