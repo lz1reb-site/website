@@ -86,9 +86,9 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 #hero.has3d .h3ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 #hero.has3d .call,#hero.has3d .morse{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 #stage3d canvas{width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:default}
-.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:.78rem;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
-.chip:hover{transform:translateY(-2px);border-color:var(--ac)}
-.chip[aria-pressed="true"]{background:var(--ac);color:#111;border-color:transparent}
+.h3b{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:.78rem;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.h3b:hover{transform:translateY(-2px);border-color:var(--ac)}
+.h3b[aria-pressed="true"]{background:var(--ac);color:#111;border-color:transparent}
 .h3hint{color:var(--mut);font-size:.74rem;margin-left:6px}
 .bub{position:absolute;z-index:3;transform:translate(-50%,-100%) scale(.85);transform-origin:50% 100%;padding:7px 13px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--tx);font:500 .85rem/1.3 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .bub.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
@@ -154,6 +154,18 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 /* notes */
 .nbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px}
 .nbar .inp{flex:0 1 260px}.nbar .filters{margin:0}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:22px}
+.mod{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
+.mod:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 20px 50px -28px var(--ac)}
+.mod .pic{aspect-ratio:16/11;background:var(--bg2);display:grid;place-items:center;border-bottom:1px solid var(--line);padding:8px}
+.mod .pic svg,.mod .pic img{width:100%;height:100%;object-fit:contain;display:block}
+.mod .bd{display:flex;flex-direction:column;gap:9px;padding:18px 20px 22px;flex:1}
+.mod .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mod .chip{margin:0}
+.mod h3{margin:0;font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
+.mod .spec{font-size:.74rem;color:var(--ac2);line-height:1.5}
+.mod p{margin:0;color:var(--mut);font-size:.95rem}
+.mod p b{display:block;color:var(--tx);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
 .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
 .post{display:flex;flex-direction:column;gap:10px;text-align:left;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
 .post:hover,.post:focus-visible{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 20px 50px -25px var(--ac);outline:none}
@@ -195,7 +207,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <a class="logo mono" href="#hero">LZ<b>1</b>REB</a>
   <div class="links" id="links">
     <span class="pill" id="pill"></span>
-    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#modules" data-i18n="nav_mod">Modules</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
   </div>
   <button class="ib" id="theme" aria-label="Toggle theme" data-i18n-aria="aria_theme">◐</button>
   <button class="lang mono" id="lang" aria-label="Language / Език" title="Language / Език"><span data-l="en" class="on">EN</span><span data-l="bg">BG</span></button>
@@ -208,10 +220,10 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <h1 class="call">LZ1REB</h1>
   <div id="stage3d" role="group" aria-label="Interactive 3D scene: a walkie-talkie mascot plays with the letters of LZ1REB" data-i18n-aria="h3_aria"></div>
   <div class="h3ctl" aria-label="Play with the letters" data-i18n-aria="h3_ctl">
-    <button class="chip mono" id="h3-spell" type="button" data-i18n="h3_spell">▶ Spell my call</button>
-    <button class="chip mono" id="h3-shuf" type="button" data-i18n="h3_shuf">⇄ Shuffle</button>
-    <button class="chip mono" id="h3-sort" type="button" data-i18n="h3_sort">↺ Put in order</button>
-    <button class="chip mono" id="h3-snd" type="button" aria-pressed="false" data-i18n="h3_snd">♪ Sound</button>
+    <button class="h3b mono" id="h3-spell" type="button" data-i18n="h3_spell">▶ Spell my call</button>
+    <button class="h3b mono" id="h3-shuf" type="button" data-i18n="h3_shuf">⇄ Shuffle</button>
+    <button class="h3b mono" id="h3-sort" type="button" data-i18n="h3_sort">↺ Put in order</button>
+    <button class="h3b mono" id="h3-snd" type="button" aria-pressed="false" data-i18n="h3_snd">♪ Sound</button>
     <span class="h3hint mono" data-i18n="h3_hint">Tap a letter · drag to rearrange</span>
   </div>
   <div class="morse" id="morse" aria-hidden="true"></div>
@@ -251,6 +263,16 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
     <div class="row mono"><span data-i18n="r3_d">03 Nov · 21:03</span><span data-i18n="r3_t">SDR receiver · <em>2 m</em> · APRS</span><span>OK</span></div>
     <div class="row mono"><span data-i18n="r4_d">29 Oct · 16:50</span><span data-i18n="r4_t">Vertical · <em>10 m</em> · SSB</span><span>59</span></div>
   </div>
+</section>
+
+<section id="modules">
+  <div class="rv"><span class="tag mono" data-i18n="md_tag">// modules</span><h2 data-i18n="md_h">Popular modules</h2>
+  <p class="lead" data-i18n="md_p">The ready-made boards that radio amateurs and makers use in almost every project: what each one is and what it is good for. Illustrations are simplified and not to scale.</p></div>
+  <div class="nbar rv">
+    <input class="inp" id="mq" type="search" placeholder="Search modules…" data-i18n-ph="md_ph" aria-label="Search modules" data-i18n-aria="md_ph_aria">
+    <div class="filters" id="mf"><button class="on" data-m="all" data-i18n="f_all">All</button><button data-m="mcu" data-i18n="md_mcu">Boards</button><button data-m="radio" data-i18n="md_radio">Radio</button><button data-m="sens" data-i18n="md_sens">Sensors</button><button data-m="ui" data-i18n="md_ui">Display &amp; control</button><button data-m="pwr" data-i18n="md_pwr">Power</button></div>
+  </div>
+  <div class="mods" id="mods"></div>
 </section>
 
 <section id="locator">
@@ -307,6 +329,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 <div class="rd" id="rd"><article role="dialog" aria-modal="true" aria-labelledby="rdt" id="rda"><button class="btn" id="rdc" data-i18n="nt_back">Back to notes</button><div class="meta mono" id="rdm"></div><h3 id="rdt"></h3><div id="rdb"></div></article></div>
 
 <script src="land.js"></script>
+<script src="modules.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script defer src="hero3d.js"></script>
 <script>
@@ -351,7 +374,8 @@ co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"><
 fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
 lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
 ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от ",
-nav_loc:"Карта",nav_notes:"Бележки",
+nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",
+md_tag:"// модули",md_h:"Популярни модули",md_p:"Готовите платки, които радиолюбителите и майсторите ползват почти във всеки проект: какво представлява всяка и за какво служи. Рисунките са опростени и не са в мащаб.",md_ph:"Търси модул…",md_ph_aria:"Търси в модулите",md_mcu:"Платки",md_radio:"Радио",md_sens:"Сензори",md_ui:"Дисплеи и управление",md_pwr:"Захранване",md_use:"Типично приложение",md_empty:"Няма модули по това търсене.",
 lc_tag:"// локатор",lc_h:"Къде съм на картата",
 lc_p:"Азимутална карта с център моя локатор: разстояние и посока към известни DX места, и калкулатор за всяка станция, с която си работил.",
 lc_aria:"Азимутална карта с център моя локатор",lc_in_aria:"Локатор",lc_tin_aria:"Локатор на станция",
@@ -364,7 +388,7 @@ nt_p:"Кратки статии от работния плот и от ради�
 nt_ph:"Търси в бележките…",nt_ph_aria:"Търси в бележките",nt_ant:"Антени",nt_dig:"Цифрови режими",nt_ele:"Електроника",
 nt_back:"Назад към бележките",nt_read:"Прочети",nt_min:"мин",nt_sample:"Пример",nt_empty:"Няма бележки по това търсене."
 };
-var EN_X={lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
+var EN_X={md_mcu:"Boards",md_radio:"Radio",md_sens:"Sensors",md_ui:"Display & control",md_pwr:"Power",md_use:"Typical use",md_empty:"No modules match your search.",lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
 lc_err:"Enter a 4 or 6 character locator, e.g. KN12 or KN12ab.",lc_sp:"short path",lc_lp:"long path",lc_card:"N,E,S,W",
 nt_read:"Read",nt_min:"min",nt_sample:"Sample",nt_empty:"No notes match this search."};
 var LS="lz1reb-lang",lang="en",hooks=[];
@@ -572,6 +596,23 @@ $("#rdc").onclick=closePost;$("#rd").addEventListener("click",function(e){if(e.t
 addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#rd").classList.contains("show"))closePost()});
 $("#nq").addEventListener("input",function(){nq=this.value.trim().toLowerCase();renderPosts()});
 $$("#nf button").forEach(function(b){b.onclick=function(){$$("#nf button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");ntag=b.dataset.t;renderPosts()}});
+/* ---------- modules ---------- */
+var mcat="all",mq="",PHOTOS={};
+function mcl(k){return tr("md_"+k)}
+function renderMods(){
+  var box=$("#mods");if(!box||!window.MODS)return;box.innerHTML="";var n=0,bg=lang==="bg";
+  MODS.forEach(function(m){var o=bg?m.bg:m.en,hay=(m.n+" "+m.s+" "+o.w+" "+o.u).toLowerCase();
+    if((mcat!=="all"&&m.c!==mcat)||(mq&&hay.indexOf(mq)<0))return;n++;
+    var a=document.createElement("article");a.className="mod";
+    a.innerHTML='<div class="pic"></div><div class="bd"><span class="top"><span class="chip"></span></span><h3></h3><div class="spec mono"></div><p class="w"></p><p class="u"><b></b><span></span></p></div>';
+    var pic=a.querySelector(".pic");
+    if(PHOTOS[m.id]){var im=document.createElement("img");im.src=PHOTOS[m.id];im.alt=m.n;im.loading="lazy";pic.appendChild(im)}else pic.innerHTML=m.svg;
+    a.querySelector(".chip").textContent=mcl(m.c);a.querySelector("h3").textContent=m.n;a.querySelector(".spec").textContent=m.s;
+    a.querySelector(".w").textContent=o.w;a.querySelector(".u b").textContent=tr("md_use");a.querySelector(".u span").textContent=o.u;
+    box.appendChild(a)});
+  if(!n){var e=document.createElement("div");e.className="empty";e.textContent=tr("md_empty");box.appendChild(e)}}
+if($("#mf")){$$("#mf button").forEach(function(b){b.onclick=function(){mcat=b.getAttribute("data-m");$$("#mf button").forEach(function(x){x.classList.toggle("on",x===b)});renderMods()}});
+$("#mq").oninput=function(){mq=this.value.trim().toLowerCase();renderMods()};renderMods();hooks.push(renderMods)}
 renderPosts();hooks.push(function(){renderPosts();fillReader()});
 
 setTimeout(function(){if(!window.__hero3d)$("#hero").classList.remove("has3d")},7000);
