@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather &amp; radio conditions – LZ1REB</title>
+<meta name="description" content="Weather at your QTH, 24-hour and 7-day forecast, live grey line map and solar indices. LZ1REB amateur radio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f6fa">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="weather.css">
+<style>
+:root{--bg:#f5f6fa;--bg2:#e9ecf4;--card:rgba(0,0,0,.035);--line:rgba(0,0,0,.12);--tx:#121726;--mut:#5a6479;--ac:#d97800;--ac2:#00a58a;--glass:rgba(255,255,255,.78);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wp-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;font-weight:500;transition:border-color .25s,color .25s}.back:hover,.back:focus-visible{border-color:var(--ac);color:var(--ac);outline:none}
+.logo{font-weight:700;letter-spacing:.08em}.logo b{color:var(--ac)}
+.wp{max-width:1280px;margin:0 auto;padding:36px max(18px,env(safe-area-inset-right,0px)) 80px max(18px,env(safe-area-inset-left,0px))}
+.wp h1{margin:0 0 4px;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15;text-wrap:balance}
+.wp .sub{margin:0 0 28px;color:var(--mut);font-size:.95rem}
+.wg{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:1000px){.wg{grid-template-columns:minmax(0,460px) minmax(0,1fr)}.wl{position:sticky;top:84px}}
+.wl,.wr{display:flex;flex-direction:column;gap:20px;min-width:0}
+.wl .wx,.wl .glx{width:100%}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;min-width:0}
+.pc h2{margin:0 0 12px;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-family:"JetBrains Mono",ui-monospace,monospace}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+.tl dt{font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;font-family:"JetBrains Mono",ui-monospace,monospace}
+.tl dd{margin:6px 0 0;font-size:1.55rem;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl small{display:block;margin-top:6px;font-size:.78rem;color:var(--mut);font-weight:400}
+.tl .bar{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}.tl .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#27c46b,#ffc83d,#ff7a3d,#e0324b)}
+.hc svg{display:block;width:100%;height:auto;overflow:visible}.hc text{font:600 10px "JetBrains Mono",ui-monospace,monospace;fill:var(--mut)}.hc .tv{fill:var(--tx)}
+.hscr{overflow-x:auto}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dl li{display:grid;grid-template-columns:minmax(52px,.7fr) 28px 44px 34px minmax(60px,2fr) 34px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem;font-variant-numeric:tabular-nums}
+.dl li:first-child{border-top:0}.dl .dn{font-weight:500;text-transform:capitalize}.dl .pp{color:#2b86d6;font-size:.8rem;text-align:right}.dl .lo{color:var(--mut);text-align:right}.dl .hi{font-weight:600;text-align:right}
+.dl .rg{height:6px;border-radius:3px;background:var(--line);position:relative}.dl .rg i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#4aa3ff,#ffb020)}
+.note{color:var(--mut);font-size:.8rem;text-align:center;margin-top:8px}
+.loading{padding:40px 0;color:var(--mut);text-align:center}
+@media(max-width:520px){.dl li{grid-template-columns:minmax(44px,.8fr) 24px 38px 30px minmax(40px,1.4fr) 30px;gap:6px;font-size:.84rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="wp-top"><a class="logo mono" href="index.html" aria-label="LZ1REB">LZ<b>1</b>REB</a><a class="back" id="back" href="index.html">← LZ1REB</a></header>
+<main class="wp">
+  <h1 id="ttl">Weather &amp; radio conditions</h1>
+  <p class="sub mono" id="sub"></p>
+  <div class="wg">
+    <div class="wl">
+      <aside id="wx" class="wx" hidden aria-label="Weather"></aside>
+      <aside id="gl" class="glx" hidden role="group" aria-label="Grey line map"></aside>
+    </div>
+    <div class="wr" id="wr"><div class="loading mono" id="ld">…</div></div>
+  </div>
+  <p class="note mono" id="src"></p>
+</main>
+<script src="land.js"></script>
+<script src="i18n.js"></script>
+<script>
+(function(){var L=["bg","en","ru","pl","de","fr","pt","es","it","el","tr","ro"],q=location.search.match(/[?&]lang=([a-z]{2})/),l=null;
+function ok(x){return x&&L.indexOf(x)>-1?x:null}
+try{l=ok(q&&q[1])||ok(localStorage.getItem("lz1reb-lang"))||ok(localStorage.getItem("lz-lnow"))}catch(e){}
+if(!l){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").slice(0,2).toLowerCase();l=ok(n)||"en"}
+document.documentElement.lang=l})();
+</script>
+<script src="weather.js"></script>
+<script src="wxpage.js"></script>
+<script>initWeather(function(f){window.__wxHook=f});initWeatherPage();</script>
+</body>
+</html>

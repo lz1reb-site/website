@@ -56,23 +56,29 @@ function geo(){
       if(!j||j.latitude==null)throw 0;
       return save({lat:+j.latitude,lon:+j.longitude,city:j.city||"",cc:j.country_code||""})})})}
 function forecast(g){
-  var la=Math.round(g.lat*100)/100,lo=Math.round(g.lon*100)/100,key="lz-wx:"+la+","+lo,c=lsGet(key);
+  var la=Math.round(g.lat*100)/100,lo=Math.round(g.lon*100)/100,key="lz-wx2:"+la+","+lo,c=lsGet(key);
   if(c&&Date.now()-c.t<20*6e4)return Promise.resolve(c.d);
   var u="https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+
-   "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day"+
-   "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5&wind_speed_unit=kmh";
+   "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover,is_day"+
+   "&hourly=temperature_2m,precipitation_probability,weather_code,visibility"+
+   "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7&wind_speed_unit=kmh";
   return tmo(u).then(function(j){
     var c=j.current,d=j.daily;if(!c||!d)throw 0;
     var o={city:g.city,lat:g.lat,lon:g.lon,cc:g.cc,tz:j.timezone,off:j.utc_offset_seconds||0,code:c.weather_code,day:c.is_day,t:c.temperature_2m,f:c.apparent_temperature,
-      h:c.relative_humidity_2m,w:c.wind_speed_10m,wd:c.wind_direction_10m,hi:d.temperature_2m_max,lo:d.temperature_2m_min,fc:d.weather_code,
-      days:d.time,rise:d.sunrise[0],set:d.sunset[0]};
+      h:c.relative_humidity_2m,w:c.wind_speed_10m,wd:c.wind_direction_10m,gu:c.wind_gusts_10m,p:c.surface_pressure,cl:c.cloud_cover,hi:d.temperature_2m_max,lo:d.temperature_2m_min,fc:d.weather_code,
+      uv:d.uv_index_max,pop:d.precipitation_probability_max,days:d.time,rise:d.sunrise[0],set:d.sunset[0],hours:[],vis:null};
+    var hh=j.hourly,nowL=Date.now()+o.off*1000,i0=0;
+    if(hh&&hh.time){for(var q=0;q<hh.time.length;q++){if(parseL(hh.time[q])<=nowL)i0=q;else break}
+      for(var z=i0;z<Math.min(hh.time.length,i0+25);z++)o.hours.push({t:hh.time[z],c:hh.temperature_2m[z],p:hh.precipitation_probability[z],k:hh.weather_code[z]});
+      o.vis=hh.visibility?hh.visibility[i0]:null}
     lsSet(key,{t:Date.now(),d:o});return o})}
+function demoHours(s,day){var a=[],n=new Date().getUTCHours();for(var k=0;k<25;k++){var hr=(n+k)%24,t=s.t+Math.sin((hr-9)/24*6.28)*3.5;a.push({t:day+"T"+("0"+hr).slice(-2)+":00",c:t,p:Math.max(0,Math.round(s.code>=51?60+Math.sin(k)*30:10+Math.cos(k/3)*8)),k:s.code})}return a}
 function demoData(i){
   var s=DEMO[i%DEMO.length],n=new Date(),day=n.toISOString().slice(0,10),days=[];
   for(var k=0;k<5;k++)days.push(new Date(n.getTime()+k*864e5).toISOString().slice(0,10));
   function hm(h){var H0=Math.floor(h),M=Math.round((h-H0)*60);return day+"T"+("0"+H0).slice(-2)+":"+("0"+M).slice(-2)}
   var off=0,nowH=s.gl?s.set-.3:s.day?(s.rise+s.set)/2+1.5:(s.set+2.5);
-  return{city:s.city,lat:s.la,lon:s.lg,cc:s.cc,tz:"UTC",off:0,fake:nowH,code:s.code,day:s.day,t:s.t,f:s.f,h:s.h,w:s.w,wd:s.wd,hi:s.hi,lo:s.lo,fc:s.fc,days:days,rise:hm(s.rise),set:hm(s.set),demo:1}}
+  return{city:s.city,lat:s.la,lon:s.lg,cc:s.cc,tz:"UTC",off:0,fake:nowH,code:s.code,day:s.day,t:s.t,f:s.f,h:s.h,w:s.w,wd:s.wd,hi:s.hi,lo:s.lo,fc:s.fc,days:days,rise:hm(s.rise),set:hm(s.set),demo:1,gu:s.w*1.6,p:1004+((s.t*7)%25),cl:s.code>=2?80:20,uv:[5,4,2,6,3,5,4],pop:[10,40,70,5,30,20,60],vis:s.code===45?800:24000,hours:demoHours(s,day)}}
 /* ---------- time helpers ---------- */
 function localMs(d){return d.fake!=null?Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z")+d.fake*36e5:Date.now()+d.off*1000}
 function parseL(s){return Date.parse(s+(s.length<=16?":00":"")+"Z")}
@@ -96,9 +102,17 @@ function icon(k,day,s){
     '<g stroke="#5db7ff" stroke-width="2.2" stroke-linecap="round"><path d="M11 25l-1.500 4M17 25l-1.500 4M23 25l-1.500 4"/></g>';
     body='<g transform="translate(0 -5)">'+(k===4||k===5||k===7?cld:cl)+'</g>'+dr}
   return'<svg viewBox="0 0 32 32" width="'+s+'" height="'+s+'" aria-hidden="true">'+body+'</svg>'}
+
+function dayNowOf(d){if(d.demo)return d.day;var n=localMs(d);return(n>=parseL(d.rise)&&n<parseL(d.set))?1:0}
+function chipRender(){
+  var el=document.getElementById("wxchip");if(!el||!data)return;var k=kind(data.code),dn=dayNowOf(data),c=SKY[k][dn?0:1];
+  el.style.background="linear-gradient(160deg,"+c[0]+","+c[1]+")";
+  var v=document.getElementById("wxcv");v.textContent=temp(data.t)+"°";
+  var nm=(data.city?data.city+" · ":"")+tr("c")[k]+" · "+temp(data.t)+"°"+(imp?"F":"C");el.title=nm;el.setAttribute("aria-label",tr("ttl")+": "+nm);el.hidden=false}
+function publish(){window.WXDATA=data;chipRender();try{document.dispatchEvent(new CustomEvent("wx:data",{detail:data}))}catch(e){}}
 /* ---------- render ---------- */
 function render(){
-  if(!data)return;var d=data,k=kind(d.code),now=localMs(d),
+  if(!data)return;if(!root){chipRender();return}var d=data,k=kind(d.code),now=localMs(d),
     rise=parseL(d.rise),set=parseL(d.set),dayNow=d.demo?d.day:d.day;
   if(!d.demo){dayNow=(now>=rise&&now<set)?1:0}
   var prog=Math.max(0,Math.min(1,(now-rise)/(set-rise)));
@@ -118,7 +132,7 @@ function render(){
    (gl?'<div class="wxgl mono">◐ '+esc(tr("gl"))+'</div>':'')+'</div>'+
    '<ul class="wxf">'+days+'</ul></div><div class="wxn mono">'+(d.demo?esc(tr("demo")):'⌖ '+esc(tr("ip")))+'</div></div>';
   root.hidden=false;cv=$(".wxc",root);cx=cv.getContext("2d");size();setup(k,dayNow);
-  $(".wxt",root).onclick=function(e){e.stopPropagation();imp=!imp;lsSet("lz-wxu",imp?1:0);render()};
+  $(".wxt",root).onclick=function(e){e.stopPropagation();imp=!imp;lsSet("lz-wxu",imp?1:0);render();publish()};
   start()}
 function size(){var r=root.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0)}
@@ -218,15 +232,16 @@ function initGL(){gx=document.getElementById("gl");if(!gx)return;
 /* ---------- boot ---------- */
 function load(){
   imp=lsGet("lz-wxu")===1;
-  if(window.WX_DEMO){data=demoData(0);imp=false;setPin({lat:data.lat,lon:data.lon});render();root.onclick=function(e){if(e.target.closest(".wxt"))return;demoI=(demoI+1)%DEMO.length;data=demoData(demoI);setPin({lat:data.lat,lon:data.lon});render()};return}
+  if(window.WX_DEMO){data=demoData(0);imp=false;setPin({lat:data.lat,lon:data.lon});render();publish();if(root)root.onclick=function(e){if(e.target.closest(".wxt"))return;demoI=(demoI+1)%DEMO.length;data=demoData(demoI);setPin({lat:data.lat,lon:data.lon});render();publish()};return}
   geo().then(function(g){
     setPin(g);if(lsGet("lz-wxu")===null)imp=!!IMP[g.cc];
-    return forecast(g)}).then(function(d){data=d;render();
-      setInterval(function(){if(document.hidden)return;var g=lsGet("lz-geo");if(g&&g.g)forecast(g.g).then(function(d2){data=d2;render()}).catch(function(){})},21*6e4)}).catch(function(){})}
+    return forecast(g)}).then(function(d){data=d;render();publish();
+      setInterval(function(){if(document.hidden)return;var g=lsGet("lz-geo");if(g&&g.g)forecast(g.g).then(function(d2){data=d2;render();publish()}).catch(function(){})},21*6e4)}).catch(function(){})}
+window.WXC={L:L,lang:lang,loc:loc,tr:tr,kind:kind,icon:icon,SKY:SKY,temp:temp,spd:spd,fmtT:fmtT,dayName:dayName,localMs:localMs,parseL:parseL,esc:esc,isImp:function(){return imp},setImp:function(v){imp=v},sunPos:sunPos,sunAlt:sunAlt};
 window.initWeather=function(reg){
-  root=document.getElementById("wx");if(!root)return;
+  root=document.getElementById("wx");if(!root&&!document.getElementById("wxchip"))return;
   RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  reg(function(){if(data)render();if(gx&&!gx.hidden)glRender()});initGL();
+  reg(function(){if(data)render();if(gx&&!gx.hidden)glRender()});initGL();if(!root){load();return}
   document.addEventListener("visibilitychange",function(){vis=!document.hidden;if(vis&&!raf&&st)start()});
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting&&!document.hidden;vis=v;if(v&&!raf&&st)start()}).observe(root);
   var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(data&&cv){size();setup(st.k,st.day)}},200)});
