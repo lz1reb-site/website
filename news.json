@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "t": "JW6VM, JW7XK & JW9DL – Svalbard",
+   "u": "https://www.dx-world.net/jw6vm-jw7xk-jw9dl-svalbard/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T13:30+00:00",
+   "x": "LA6VM, LA7XK & LA9DL will again be active from Svalbard during October 6-11, 2027. QRV as JW6VM, JW7XK & JW9DL on HF bands; CW, SSB & FT8. Activity as JW5X during the SSB Scandinavian Activity Contest (Oct 9-10). QSL…"
+  },
+  {
+   "t": "RI1ANI – Antarctica",
+   "u": "https://www.dx-world.net/ri1ani-antarctica/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T12:32+00:00",
+   "x": "[UPDATE] by Frank, F8DVD. There’s a new antenna at Ridge B station. Alex, RI1ANI recently set up a 3-element wire Yagi, 3m above the snow at the station. He’s hoping for plenty of new QSOs! Locator: NB60qx. Photos…"
+  },
+  {
    "t": "S79/OL1T – Seychelles",
    "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
    "s": "DX World",
@@ -251,24 +269,6 @@
    "d": "2026-12-26",
    "ts": "2026-12-26T00:00+00:00",
    "x": "The following is a press release from Richard Hendriksen (PD3RAH): Free Windows software for keyboard-to-keyboard amateur radio contacts Dutch radio amateur Richard Hendriksen, PD3RAH, is inviting operators to try KOGGE…"
-  },
-  {
-   "t": "IT work complete!",
-   "u": "https://www.dx-world.net/it-work-complete/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-25",
-   "ts": "2026-12-25T17:12+00:00",
-   "x": "Here at DX-World we don’t take days off over Christmas. Well, IT man Max IK8LOV doesn’t! 😀 Overnight, he gave a pretty radical overhaul behind the scenes. Readers would have seen no changes as everything looks the same…"
-  },
-  {
-   "t": "OJ0Q – Market Reef",
-   "u": "https://www.dx-world.net/oj0q-market-reef/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-25",
-   "ts": "2026-12-25T10:58+00:00",
-   "x": "With full details to follow, OG2M, DL4SVA, DL4BBH and DL2VFR will be active from Market Reef (EU-053) as OJ0Q sometime in the summer of 2027. They plan to run CW, SSB, FT8 & RTTY. QSL via LoTW, Club Log OQRS. Side…"
   },
   {
    "t": "LZ0HQ - 3 то място на IARU Contest 2026",
@@ -726,5 +726,5 @@
   "sfi": 120,
   "ssn": 67
  },
- "updated": "2026-12-28T14:22+00:00"
+ "updated": "2026-12-28T16:04+00:00"
 }
