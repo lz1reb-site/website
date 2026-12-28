@@ -575,15 +575,14 @@ function apply(l){
   if(cur>=0&&$("#lb").classList.contains("show"))$("#lbt").textContent=cap(cur)+tr("lb_sfx");
   renderMail();
   hooks.forEach(function(f){f()});
-  try{localStorage.setItem(LS,l)}catch(e){}
   setTimeout(function(){mv($(".links a.on")||links[0])},60);
 }
 /* ---------- language menu (under the main menu) ---------- */
-var LG=window.LANGS||[["en","EN","English"],["bg","BG","Български"]],lnav=$("#lnav"),lpill=document.createElement("span");lpill.className="lpill";lnav.appendChild(lpill);
+var userPick=false,LG=window.LANGS||[["en","EN","English"],["bg","BG","Български"]],lnav=$("#lnav"),lpill=document.createElement("span");lpill.className="lpill";lnav.appendChild(lpill);
 function lmv(b){b=b||$("#lnav .lgb.on");if(!b)return;lpill.style.left=b.offsetLeft+"px";lpill.style.width=b.offsetWidth+"px";
   var l=b.offsetLeft-(lnav.clientWidth-b.offsetWidth)/2;if(lnav.scrollWidth>lnav.clientWidth&&b.classList.contains("on"))lnav.scrollLeft=Math.max(0,l)}
 LG.forEach(function(L){var b=document.createElement("button");b.type="button";b.className="lgb";b.dataset.l=L[0];b.textContent=L[1];b.title=L[2];b.setAttribute("aria-label",L[2]);b.setAttribute("lang",L[0]);
-  b.onclick=function(){apply(L[0])};b.onmouseenter=function(){lmv(b)};lnav.appendChild(b)});
+  b.onclick=function(){userPick=true;try{localStorage.setItem(LS,L[0])}catch(e){}apply(L[0])};b.onmouseenter=function(){lmv(b)};lnav.appendChild(b)});
 lnav.addEventListener("mouseleave",function(){lmv()});
 /* country -> language, from the device time zone (no IP lookup, no external service) */
 var TZL={"Europe/Sofia":"bg","Europe/Warsaw":"pl","Europe/Berlin":"de","Europe/Vienna":"de","Europe/Busingen":"de","Europe/Vaduz":"de","Europe/Paris":"fr","Europe/Monaco":"fr","Europe/Lisbon":"pt","Atlantic/Azores":"pt","Atlantic/Madeira":"pt","Europe/Madrid":"es","Atlantic/Canary":"es","Africa/Ceuta":"es","Europe/Rome":"it","Europe/Vatican":"it","Europe/San_Marino":"it","Europe/Athens":"el","Europe/Istanbul":"tr","Asia/Istanbul":"tr","Europe/Bucharest":"ro","Europe/Chisinau":"ro","Europe/Minsk":"ru","Europe/Moscow":"ru","Europe/Kaliningrad":"ru","Europe/Samara":"ru","Europe/Volgograd":"ru","Europe/Kirov":"ru","Europe/Astrakhan":"ru","Europe/Saratov":"ru","Europe/Ulyanovsk":"ru"};
@@ -593,12 +592,20 @@ var TZL={"Europe/Sofia":"bg","Europe/Warsaw":"pl","Europe/Berlin":"de","Europe/V
 "Buenos_Aires Cordoba Salta Jujuy Tucuman Catamarca La_Rioja San_Juan Mendoza San_Luis Rio_Gallegos Ushuaia".split(" ").forEach(function(c){TZL["America/Argentina/"+c]="es"});
 "Buenos_Aires Cordoba Catamarca Jujuy Mendoza Rosario".split(" ").forEach(function(c){TZL["America/"+c]="es"});
 function tzLang(){try{return TZL[Intl.DateTimeFormat().resolvedOptions().timeZone]||null}catch(e){return null}}
-/* 1) ?lang=xx  2) saved choice  3) browser language when it is a supported non-English one  4) country from the time zone  5) English */
-function pickLang(){var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],sup=LG.map(function(x){return x[0]});
-  if(q&&sup.indexOf(q)>-1)return q;var sv=null;try{sv=localStorage.getItem(LS)}catch(e){}if(sv&&sup.indexOf(sv)>-1)return sv;
-  var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
+/* Language order: 1) ?lang=xx or the language the visitor picked  2) country from the IP address (looked up once, cached 7 days)
+   3) browser language when it is one of ours  4) country from the time zone, used only while the IP lookup has not answered  5) English */
+var CC={BG:"bg",RU:"ru",BY:"ru",PL:"pl",DE:"de",AT:"de",LI:"de",FR:"fr",MC:"fr",PT:"pt",BR:"pt",AO:"pt",MZ:"pt",ES:"es",MX:"es",AR:"es",CL:"es",CO:"es",PE:"es",VE:"es",UY:"es",EC:"es",BO:"es",PY:"es",CU:"es",PA:"es",CR:"es",GT:"es",HN:"es",SV:"es",NI:"es",DO:"es",IT:"it",SM:"it",VA:"it",GR:"el",TR:"tr",RO:"ro",MD:"ro"},CCK="lz-cc";
+function explicitLang(){var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],sup=LG.map(function(x){return x[0]});
+  if(q&&sup.indexOf(q)>-1)return q;var sv=null;try{sv=localStorage.getItem(LS)}catch(e){}return sv&&sup.indexOf(sv)>-1?sv:null}
+function pickLang(){var sup=LG.map(function(x){return x[0]}),L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
   for(var i=0;i<L.length;i++){var c=String(L[i]).toLowerCase().slice(0,2);if(c==="en")break;if(sup.indexOf(c)>-1)return c}
   var z=tzLang();return z&&sup.indexOf(z)>-1?z:"en"}
+function ipCountry(cb){
+  try{var c=JSON.parse(localStorage.getItem(CCK)||"null");if(c&&c.c&&Date.now()-c.t<6048e5)return cb(c.c)}catch(e){}
+  var done=false;function fin(c){if(done)return;done=true;if(c)try{localStorage.setItem(CCK,JSON.stringify({c:c,t:Date.now()}))}catch(e){}cb(c)}
+  setTimeout(function(){fin(null)},4000);
+  fetch("https://www.cloudflare.com/cdn-cgi/trace",{cache:"no-store"}).then(function(r){return r.text()}).then(function(x){var m=/^loc=([A-Z]{2})$/m.exec(x);if(!m)throw 0;fin(m[1])})
+  .catch(function(){return fetch("https://api.country.is/",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){fin(/^[A-Z]{2}$/.test(j&&j.country)?j.country:null)})}).catch(function(){fin(null)})}
 
 /* ---------- theme ---------- */
 $("#theme").onclick=function(){var c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.setAttribute("data-theme",c==="dark"?"light":"dark")};
@@ -821,7 +828,8 @@ for(var l=0;l<5;l++){cx.beginPath();for(var x=0;x<=W;x+=6){var n=x/W,y=H*.62+Mat
 cx.globalAlpha=1;t+=.015;requestAnimationFrame(draw)}draw();
 
 /* ---------- start: ?lang=xx, then saved choice, then browser language, else English ---------- */
-apply(pickLang());
+var ex=explicitLang();apply(ex||pickLang());
+if(!ex)ipCountry(function(c){var l=c&&CC[c];if(l&&!userPick&&lang!==l)apply(l)});
 setTimeout(function(){mv($(".links a.on")||links[0])},200);
 })();
 </script>
