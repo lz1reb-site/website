@@ -2,18 +2,18 @@
 (function(){
 "use strict";
 var L={
-en:{ttl:"Weather at your QTH",c:["Clear","Partly cloudy","Overcast","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm"],fl:"Feels like",wd:"Wind",hu:"Humidity",sr:"Sunrise",ss:"Sunset",ip:"Approximate location by IP",gl:"Grey line: good DX window",un:"Tap the temperature for °C/°F",demo:"Demo · tap the scene"},
-bg:{ttl:"Времето при теб (QTH)",c:["Ясно","Частично облачно","Облачно","Мъгла","Ръмеж","Дъжд","Сняг","Превалявания","Гръмотевична буря"],fl:"Усеща се като",wd:"Вятър",hu:"Влажност",sr:"Изгрев",ss:"Залез",ip:"Приблизително място по IP",gl:"Сива линия: добър прозорец за DX",un:"Натисни температурата за °C/°F",demo:"Демо · натисни сцената"},
-ru:{ttl:"Погода на вашем QTH",c:["Ясно","Переменная облачность","Пасмурно","Туман","Морось","Дождь","Снег","Ливни","Гроза"],fl:"Ощущается как",wd:"Ветер",hu:"Влажность",sr:"Восход",ss:"Закат",ip:"Примерное место по IP",gl:"Серая линия: хорошее окно для DX",un:"Нажмите на температуру: °C/°F",demo:"Демо · нажмите на сцену"},
-pl:{ttl:"Pogoda w Twoim QTH",c:["Bezchmurnie","Częściowe zachmurzenie","Pochmurno","Mgła","Mżawka","Deszcz","Śnieg","Przelotne opady","Burza"],fl:"Odczuwalna",wd:"Wiatr",hu:"Wilgotność",sr:"Wschód",ss:"Zachód",ip:"Przybliżona lokalizacja wg IP",gl:"Szara linia: dobre okno na DX",un:"Dotknij temperatury: °C/°F",demo:"Demo · dotknij sceny"},
-de:{ttl:"Wetter an deinem QTH",c:["Klar","Teils bewölkt","Bedeckt","Nebel","Nieselregen","Regen","Schnee","Schauer","Gewitter"],fl:"Gefühlt",wd:"Wind",hu:"Luftfeuchte",sr:"Sonnenaufgang",ss:"Sonnenuntergang",ip:"Ungefährer Standort per IP",gl:"Graue Linie: gutes DX-Fenster",un:"Temperatur antippen: °C/°F",demo:"Demo · Szene antippen"},
-fr:{ttl:"Météo à votre QTH",c:["Dégagé","Partiellement nuageux","Couvert","Brouillard","Bruine","Pluie","Neige","Averses","Orage"],fl:"Ressenti",wd:"Vent",hu:"Humidité",sr:"Lever du soleil",ss:"Coucher du soleil",ip:"Position approximative par IP",gl:"Ligne grise : bonne fenêtre DX",un:"Touchez la température : °C/°F",demo:"Démo · touchez la scène"},
-pt:{ttl:"Tempo no seu QTH",c:["Céu limpo","Parcialmente nublado","Encoberto","Nevoeiro","Garoa","Chuva","Neve","Aguaceiros","Trovoada"],fl:"Sensação",wd:"Vento",hu:"Humidade",sr:"Nascer do sol",ss:"Pôr do sol",ip:"Localização aproximada por IP",gl:"Linha cinzenta: boa janela para DX",un:"Toque na temperatura: °C/°F",demo:"Demo · toque na cena"},
-es:{ttl:"El tiempo en tu QTH",c:["Despejado","Parcialmente nublado","Nublado","Niebla","Llovizna","Lluvia","Nieve","Chubascos","Tormenta"],fl:"Sensación",wd:"Viento",hu:"Humedad",sr:"Amanecer",ss:"Atardecer",ip:"Ubicación aproximada por IP",gl:"Línea gris: buena ventana para DX",un:"Toca la temperatura: °C/°F",demo:"Demo · toca la escena"},
-it:{ttl:"Meteo al tuo QTH",c:["Sereno","Parzialmente nuvoloso","Coperto","Nebbia","Pioggerella","Pioggia","Neve","Rovesci","Temporale"],fl:"Percepita",wd:"Vento",hu:"Umidità",sr:"Alba",ss:"Tramonto",ip:"Posizione approssimativa via IP",gl:"Linea grigia: buona finestra DX",un:"Tocca la temperatura: °C/°F",demo:"Demo · tocca la scena"},
-el:{ttl:"Ο καιρός στο QTH σου",c:["Αίθριος","Λίγα σύννεφα","Συννεφιά","Ομίχλη","Ψιχάλες","Βροχή","Χιόνι","Βροχοπτώσεις","Καταιγίδα"],fl:"Αίσθηση",wd:"Άνεμος",hu:"Υγρασία",sr:"Ανατολή",ss:"Δύση",ip:"Κατά προσέγγιση θέση από IP",gl:"Γκρίζα γραμμή: καλό παράθυρο DX",un:"Πάτα τη θερμοκρασία: °C/°F",demo:"Demo · πάτα τη σκηνή"},
-tr:{ttl:"QTH'ndaki hava",c:["Açık","Parçalı bulutlu","Kapalı","Sis","Çise","Yağmur","Kar","Sağanak","Gök gürültülü fırtına"],fl:"Hissedilen",wd:"Rüzgâr",hu:"Nem",sr:"Gün doğumu",ss:"Gün batımı",ip:"IP'ye göre yaklaşık konum",gl:"Gri hat: iyi DX penceresi",un:"Sıcaklığa dokun: °C/°F",demo:"Demo · sahneye dokun"},
-ro:{ttl:"Vremea la QTH-ul tău",c:["Senin","Parțial noros","Noros","Ceață","Burniță","Ploaie","Zăpadă","Averse","Furtună"],fl:"Se simte ca",wd:"Vânt",hu:"Umiditate",sr:"Răsărit",ss:"Apus",ip:"Locație aproximativă după IP",gl:"Linie gri: fereastră bună pentru DX",un:"Atinge temperatura: °C/°F",demo:"Demo · atinge scena"}};
+en:{g:["Grey line · live", "Day", "Night", "Grey line", "Sun"],ttl:"Weather at your QTH",c:["Clear","Partly cloudy","Overcast","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm"],fl:"Feels like",wd:"Wind",hu:"Humidity",sr:"Sunrise",ss:"Sunset",ip:"Approximate location by IP",gl:"Grey line: good DX window",un:"Tap the temperature for °C/°F",demo:"Demo · tap the scene"},
+bg:{g:["Сива линия · на живо", "Ден", "Нощ", "Сива линия", "Слънце"],ttl:"Времето при теб (QTH)",c:["Ясно","Частично облачно","Облачно","Мъгла","Ръмеж","Дъжд","Сняг","Превалявания","Гръмотевична буря"],fl:"Усеща се като",wd:"Вятър",hu:"Влажност",sr:"Изгрев",ss:"Залез",ip:"Приблизително място по IP",gl:"Сива линия: добър прозорец за DX",un:"Натисни температурата за °C/°F",demo:"Демо · натисни сцената"},
+ru:{g:["Серая линия · онлайн", "День", "Ночь", "Серая линия", "Солнце"],ttl:"Погода на вашем QTH",c:["Ясно","Переменная облачность","Пасмурно","Туман","Морось","Дождь","Снег","Ливни","Гроза"],fl:"Ощущается как",wd:"Ветер",hu:"Влажность",sr:"Восход",ss:"Закат",ip:"Примерное место по IP",gl:"Серая линия: хорошее окно для DX",un:"Нажмите на температуру: °C/°F",demo:"Демо · нажмите на сцену"},
+pl:{g:["Szara linia · na żywo", "Dzień", "Noc", "Szara linia", "Słońce"],ttl:"Pogoda w Twoim QTH",c:["Bezchmurnie","Częściowe zachmurzenie","Pochmurno","Mgła","Mżawka","Deszcz","Śnieg","Przelotne opady","Burza"],fl:"Odczuwalna",wd:"Wiatr",hu:"Wilgotność",sr:"Wschód",ss:"Zachód",ip:"Przybliżona lokalizacja wg IP",gl:"Szara linia: dobre okno na DX",un:"Dotknij temperatury: °C/°F",demo:"Demo · dotknij sceny"},
+de:{g:["Graue Linie · live", "Tag", "Nacht", "Graue Linie", "Sonne"],ttl:"Wetter an deinem QTH",c:["Klar","Teils bewölkt","Bedeckt","Nebel","Nieselregen","Regen","Schnee","Schauer","Gewitter"],fl:"Gefühlt",wd:"Wind",hu:"Luftfeuchte",sr:"Sonnenaufgang",ss:"Sonnenuntergang",ip:"Ungefährer Standort per IP",gl:"Graue Linie: gutes DX-Fenster",un:"Temperatur antippen: °C/°F",demo:"Demo · Szene antippen"},
+fr:{g:["Ligne grise · en direct", "Jour", "Nuit", "Ligne grise", "Soleil"],ttl:"Météo à votre QTH",c:["Dégagé","Partiellement nuageux","Couvert","Brouillard","Bruine","Pluie","Neige","Averses","Orage"],fl:"Ressenti",wd:"Vent",hu:"Humidité",sr:"Lever du soleil",ss:"Coucher du soleil",ip:"Position approximative par IP",gl:"Ligne grise : bonne fenêtre DX",un:"Touchez la température : °C/°F",demo:"Démo · touchez la scène"},
+pt:{g:["Linha cinzenta · ao vivo", "Dia", "Noite", "Linha cinzenta", "Sol"],ttl:"Tempo no seu QTH",c:["Céu limpo","Parcialmente nublado","Encoberto","Nevoeiro","Garoa","Chuva","Neve","Aguaceiros","Trovoada"],fl:"Sensação",wd:"Vento",hu:"Humidade",sr:"Nascer do sol",ss:"Pôr do sol",ip:"Localização aproximada por IP",gl:"Linha cinzenta: boa janela para DX",un:"Toque na temperatura: °C/°F",demo:"Demo · toque na cena"},
+es:{g:["Línea gris · en vivo", "Día", "Noche", "Línea gris", "Sol"],ttl:"El tiempo en tu QTH",c:["Despejado","Parcialmente nublado","Nublado","Niebla","Llovizna","Lluvia","Nieve","Chubascos","Tormenta"],fl:"Sensación",wd:"Viento",hu:"Humedad",sr:"Amanecer",ss:"Atardecer",ip:"Ubicación aproximada por IP",gl:"Línea gris: buena ventana para DX",un:"Toca la temperatura: °C/°F",demo:"Demo · toca la escena"},
+it:{g:["Linea grigia · dal vivo", "Giorno", "Notte", "Linea grigia", "Sole"],ttl:"Meteo al tuo QTH",c:["Sereno","Parzialmente nuvoloso","Coperto","Nebbia","Pioggerella","Pioggia","Neve","Rovesci","Temporale"],fl:"Percepita",wd:"Vento",hu:"Umidità",sr:"Alba",ss:"Tramonto",ip:"Posizione approssimativa via IP",gl:"Linea grigia: buona finestra DX",un:"Tocca la temperatura: °C/°F",demo:"Demo · tocca la scena"},
+el:{g:["Γκρίζα γραμμή · ζωντανά", "Ημέρα", "Νύχτα", "Γκρίζα γραμμή", "Ήλιος"],ttl:"Ο καιρός στο QTH σου",c:["Αίθριος","Λίγα σύννεφα","Συννεφιά","Ομίχλη","Ψιχάλες","Βροχή","Χιόνι","Βροχοπτώσεις","Καταιγίδα"],fl:"Αίσθηση",wd:"Άνεμος",hu:"Υγρασία",sr:"Ανατολή",ss:"Δύση",ip:"Κατά προσέγγιση θέση από IP",gl:"Γκρίζα γραμμή: καλό παράθυρο DX",un:"Πάτα τη θερμοκρασία: °C/°F",demo:"Demo · πάτα τη σκηνή"},
+tr:{g:["Gri hat · canlı", "Gündüz", "Gece", "Gri hat", "Güneş"],ttl:"QTH'ndaki hava",c:["Açık","Parçalı bulutlu","Kapalı","Sis","Çise","Yağmur","Kar","Sağanak","Gök gürültülü fırtına"],fl:"Hissedilen",wd:"Rüzgâr",hu:"Nem",sr:"Gün doğumu",ss:"Gün batımı",ip:"IP'ye göre yaklaşık konum",gl:"Gri hat: iyi DX penceresi",un:"Sıcaklığa dokun: °C/°F",demo:"Demo · sahneye dokun"},
+ro:{g:["Linia gri · în direct", "Zi", "Noapte", "Linia gri", "Soare"],ttl:"Vremea la QTH-ul tău",c:["Senin","Parțial noros","Noros","Ceață","Burniță","Ploaie","Zăpadă","Averse","Furtună"],fl:"Se simte ca",wd:"Vânt",hu:"Umiditate",sr:"Răsărit",ss:"Apus",ip:"Locație aproximativă după IP",gl:"Linie gri: fereastră bună pentru DX",un:"Atinge temperatura: °C/°F",demo:"Demo · atinge scena"}};
 /* scene types: 0 clear, 1 partly, 2 overcast, 3 fog, 4 drizzle, 5 rain, 6 snow, 7 showers, 8 storm */
 function kind(code){
   if(code<=1)return 0;if(code===2)return 1;if(code===3)return 2;if(code===45||code===48)return 3;
@@ -27,13 +27,13 @@ var SKY={ /* top, bottom, [day,night] */
   8:[["#262b44","#555c78"],["#080a18","#1c2038"]]};
 var IMP={US:1,BS:1,BZ:1,KY:1,LR:1,PW:1,FM:1,MH:1};
 var DEMO=[
-  {city:"London, GB",code:1,day:1,t:14,f:12,h:72,w:19,wd:240,cc:"GB",hi:[15,14,13,16,12],lo:[8,7,6,9,5],fc:[1,2,61,0,3],rise:6,set:18},
-  {city:"Sofia, BG",code:95,day:1,t:24,f:25,h:68,w:34,wd:200,cc:"BG",hi:[24,22,20,23,25],lo:[16,15,13,14,16],fc:[95,80,3,1,0],rise:5.5,set:20},
-  {city:"Oslo, NO",code:73,day:1,t:-4,f:-9,h:88,w:14,wd:320,cc:"NO",hi:[-2,-3,0,-1,1],lo:[-8,-9,-6,-5,-4],fc:[73,71,3,2,71],rise:9,set:15},
-  {city:"Singapore, SG",code:82,day:1,t:29,f:35,h:84,w:11,wd:90,cc:"SG",hi:[31,30,31,32,30],lo:[25,25,26,26,25],fc:[82,80,63,2,95],rise:7,set:19},
-  {city:"Reykjavik, IS",code:0,day:0,t:1,f:-4,h:79,w:26,wd:10,cc:"IS",hi:[3,2,4,1,2],lo:[-2,-3,-1,-4,-3],fc:[0,1,3,71,2],rise:11,set:15.5},
-  {city:"Beijing, CN",code:45,day:1,t:7,f:5,h:93,w:5,wd:150,cc:"CN",hi:[9,10,8,11,12],lo:[2,3,1,4,5],fc:[45,3,2,0,0],rise:7,set:17},
-  {city:"Madrid, ES",code:2,gl:1,day:1,t:19,f:18,h:41,w:12,wd:280,cc:"ES",hi:[20,21,19,22,23],lo:[9,10,8,11,12],fc:[2,1,0,0,2],rise:7.5,set:18.5}];
+  {city:"London, GB",la:51.5,lo:-0.12,code:1,day:1,t:14,f:12,h:72,w:19,wd:240,cc:"GB",hi:[15,14,13,16,12],lo:[8,7,6,9,5],fc:[1,2,61,0,3],rise:6,set:18},
+  {city:"Sofia, BG",la:42.7,lo:23.3,code:95,day:1,t:24,f:25,h:68,w:34,wd:200,cc:"BG",hi:[24,22,20,23,25],lo:[16,15,13,14,16],fc:[95,80,3,1,0],rise:5.5,set:20},
+  {city:"Oslo, NO",la:59.9,lo:10.75,code:73,day:1,t:-4,f:-9,h:88,w:14,wd:320,cc:"NO",hi:[-2,-3,0,-1,1],lo:[-8,-9,-6,-5,-4],fc:[73,71,3,2,71],rise:9,set:15},
+  {city:"Singapore, SG",la:1.35,lo:103.8,code:82,day:1,t:29,f:35,h:84,w:11,wd:90,cc:"SG",hi:[31,30,31,32,30],lo:[25,25,26,26,25],fc:[82,80,63,2,95],rise:7,set:19},
+  {city:"Reykjavik, IS",la:64.1,lo:-21.9,code:0,day:0,t:1,f:-4,h:79,w:26,wd:10,cc:"IS",hi:[3,2,4,1,2],lo:[-2,-3,-1,-4,-3],fc:[0,1,3,71,2],rise:11,set:15.5},
+  {city:"Beijing, CN",la:39.9,lo:116.4,code:45,day:1,t:7,f:5,h:93,w:5,wd:150,cc:"CN",hi:[9,10,8,11,12],lo:[2,3,1,4,5],fc:[45,3,2,0,0],rise:7,set:17},
+  {city:"Madrid, ES",la:40.4,lo:-3.7,code:2,gl:1,day:1,t:19,f:18,h:41,w:12,wd:280,cc:"ES",hi:[20,21,19,22,23],lo:[9,10,8,11,12],fc:[2,1,0,0,2],rise:7.5,set:18.5}];
 var root,cv,cx,raf=0,W=0,H=0,P=[],st=null,data=null,imp=false,demoI=0,vis=true,RM=false,CLOUDS=[];
 function $(s,r){return(r||document).querySelector(s)}
 function lang(){var l=document.documentElement.lang||"en";return L[l]?l:"en"}
@@ -63,7 +63,7 @@ function forecast(g){
    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5&wind_speed_unit=kmh";
   return tmo(u).then(function(j){
     var c=j.current,d=j.daily;if(!c||!d)throw 0;
-    var o={city:g.city,cc:g.cc,tz:j.timezone,off:j.utc_offset_seconds||0,code:c.weather_code,day:c.is_day,t:c.temperature_2m,f:c.apparent_temperature,
+    var o={city:g.city,lat:g.lat,lon:g.lon,cc:g.cc,tz:j.timezone,off:j.utc_offset_seconds||0,code:c.weather_code,day:c.is_day,t:c.temperature_2m,f:c.apparent_temperature,
       h:c.relative_humidity_2m,w:c.wind_speed_10m,wd:c.wind_direction_10m,hi:d.temperature_2m_max,lo:d.temperature_2m_min,fc:d.weather_code,
       days:d.time,rise:d.sunrise[0],set:d.sunset[0]};
     lsSet(key,{t:Date.now(),d:o});return o})}
@@ -72,7 +72,7 @@ function demoData(i){
   for(var k=0;k<5;k++)days.push(new Date(n.getTime()+k*864e5).toISOString().slice(0,10));
   function hm(h){var H0=Math.floor(h),M=Math.round((h-H0)*60);return day+"T"+("0"+H0).slice(-2)+":"+("0"+M).slice(-2)}
   var off=0,nowH=s.gl?s.set-.3:s.day?(s.rise+s.set)/2+1.5:(s.set+2.5);
-  return{city:s.city,cc:s.cc,tz:"UTC",off:0,fake:nowH,code:s.code,day:s.day,t:s.t,f:s.f,h:s.h,w:s.w,wd:s.wd,hi:s.hi,lo:s.lo,fc:s.fc,days:days,rise:hm(s.rise),set:hm(s.set),demo:1}}
+  return{city:s.city,lat:s.la,lon:s.lo,cc:s.cc,tz:"UTC",off:0,fake:nowH,code:s.code,day:s.day,t:s.t,f:s.f,h:s.h,w:s.w,wd:s.wd,hi:s.hi,lo:s.lo,fc:s.fc,days:days,rise:hm(s.rise),set:hm(s.set),demo:1}}
 /* ---------- time helpers ---------- */
 function localMs(d){return d.fake!=null?Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z")+d.fake*36e5:Date.now()+d.off*1000}
 function parseL(s){return Date.parse(s+(s.length<=16?":00":"")+"Z")}
@@ -165,18 +165,68 @@ function frame(ts){
   var vg=c.createLinearGradient(0,0,0,H);vg.addColorStop(0,"rgba(0,0,0,.18)");vg.addColorStop(.5,"rgba(0,0,0,.30)");vg.addColorStop(1,"rgba(0,0,0,.52)");c.fillStyle=vg;c.fillRect(0,0,W,H);
   if(!RM)raf=requestAnimationFrame(frame)}
 function start(){if(raf)cancelAnimationFrame(raf);raf=0;if(RM){var v=vis;vis=true;frame();vis=v}else if(vis)raf=requestAnimationFrame(frame)}
+
+/* ---------- grey-line world map card ---------- */
+var gx,gcv,gc,gW=0,gH=0,pin=null,gvis=true,gt=0,propv=null,LAT0=78,LAT1=-58,gcache=null;
+var RAD=Math.PI/180;
+function sunPos(ms){var d=ms/864e5-10957.5,g=(357.529+.98560028*d)*RAD,q=280.459+.98564736*d,Ls=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*RAD,e=(23.439-4e-7*d)*RAD;
+  var ra=Math.atan2(Math.cos(e)*Math.sin(Ls),Math.cos(Ls)),dec=Math.asin(Math.sin(e)*Math.sin(Ls)),gm=(280.46061837+360.98564736629*d)%360,lon=ra/RAD-gm;lon=((lon+540)%360)-180;return{dec:dec,lon:lon*RAD}}
+function sunAlt(lat,lon,sp){return Math.asin(Math.sin(lat*RAD)*Math.sin(sp.dec)+Math.cos(lat*RAD)*Math.cos(sp.dec)*Math.cos(lon*RAD-sp.lon))/RAD}
+function glRender(){
+  var n=new Date(),sp=sunPos(n.getTime()),hh=("0"+n.getUTCHours()).slice(-2)+":"+("0"+n.getUTCMinutes()).slice(-2)+":"+("0"+n.getUTCSeconds()).slice(-2);
+  var st="",chips="";
+  if(pin){var a=sunAlt(pin.lat,pin.lon,sp),k=a>6?1:a<-6?2:3,nm=L[lang()].g[k];st='<span class="glst k'+k+'"><i></i>'+esc(nm)+' · '+esc(L[lang()].g[4])+' '+(a>=0?"+":"−")+Math.abs(a).toFixed(0)+'°</span>'}
+  if(propv)chips='<span class="glp"><b>SFI</b> '+propv.sfi+'</span><span class="glp"><b>SSN</b> '+propv.ssn+'</span>';
+  gx.innerHTML='<div class="gls"><div class="wxh mono"><span>'+esc(L[lang()].g[0])+'</span><time id="glt">'+hh+' UTC</time></div><canvas class="glc" aria-hidden="true"></canvas><div class="glf">'+st+'<span class="glsp"></span>'+chips+'</div></div>';
+  gcv=gx.querySelector(".glc");gc=gcv.getContext("2d");gx.hidden=false;glSize();glDraw()}
+function glSize(){var r=gcv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);gW=Math.max(1,r.width);gH=Math.max(1,r.height);gcv.width=Math.round(gW*dpr);gcv.height=Math.round(gH*dpr);gc.setTransform(dpr,0,0,dpr,0,0);gcache=null;var span=gH/gW*360,mid=14;LAT0=Math.min(88,mid+span/2);LAT1=LAT0-span;if(LAT1<-88){LAT1=-88;LAT0=LAT1+span}}
+function px(lon){return(lon+180)/360*gW}function py(lat){return(LAT0-lat)/(LAT0-LAT1)*gH}
+function glDraw(){
+  if(!gc)return;var ms=Date.now(),sp=sunPos(ms),c=gc,i,j;
+  var bg=c.createLinearGradient(0,0,0,gH);bg.addColorStop(0,"#10203f");bg.addColorStop(1,"#0a1428");c.fillStyle=bg;c.fillRect(0,0,gW,gH);
+  /* graticule */
+  c.strokeStyle="rgba(255,255,255,.07)";c.lineWidth=1;c.beginPath();for(i=-150;i<=150;i+=30){c.moveTo(px(i),0);c.lineTo(px(i),gH)}for(i=60;i>=-30;i-=30){c.moveTo(0,py(i));c.lineTo(gW,py(i))}c.stroke();
+  /* land */
+  var L0=window.LAND||[];c.beginPath();
+  for(i=0;i<L0.length;i++){var pl=L0[i];for(j=0;j<pl.length;j+=2){var x=px(pl[j]),y=py(pl[j+1]);if(j===0||Math.abs(pl[j]-pl[j-2])>180)c.moveTo(x,y);else c.lineTo(x,y)}}
+  c.fillStyle="rgba(39,225,193,.30)";c.fill();c.strokeStyle="rgba(39,225,193,.75)";c.lineWidth=.8;c.stroke();
+  /* night + grey line */
+  var cw=3,cols=Math.ceil(gW/cw),rows=Math.ceil(gH/cw),im=c.createImageData(cols,rows),dt=im.data;
+  for(j=0;j<rows;j++){var lat=LAT0-(j+.5)/rows*(LAT0-LAT1);for(i=0;i<cols;i++){var lon=(i+.5)/cols*360-180,a=sunAlt(lat,lon,sp),o=(j*cols+i)*4,al=0,r=6,g=10,b=28;
+    if(a<-6){al=Math.min(.62,.30+(-6-a)/30)}else if(a<2){var u=(2-a)/8;al=.32*u;r=255;g=176;b=32;
+      if(a<-.5){/* twilight band glows amber */}}else al=0;
+    if(a<-6){r=5;g=8;b=22}
+    dt[o]=r;dt[o+1]=g;dt[o+2]=b;dt[o+3]=Math.round(al*255)}}
+  var tmp=gcache||(gcache=document.createElement("canvas"));tmp.width=cols;tmp.height=rows;tmp.getContext("2d").putImageData(im,0,0);
+  c.imageSmoothingEnabled=true;c.drawImage(tmp,0,0,gW,gH);
+  /* sun */
+  var sx=px(sp.lon/RAD),sy=py(sp.dec/RAD),sg=c.createRadialGradient(sx,sy,1,sx,sy,22);sg.addColorStop(0,"rgba(255,225,130,.95)");sg.addColorStop(1,"rgba(255,200,60,0)");c.fillStyle=sg;c.fillRect(sx-24,sy-24,48,48);c.fillStyle="#ffe08a";c.beginPath();c.arc(sx,sy,4.5,0,7);c.fill();
+  /* visitor pin */
+  if(pin){var x2=px(pin.lon),y2=py(pin.lat),ph=RM?.35:(ms/1200)%1;c.strokeStyle="rgba(255,176,32,"+(1-ph)+")";c.lineWidth=1.6;c.beginPath();c.arc(x2,y2,4+ph*12,0,7);c.stroke();
+    c.fillStyle="#ffb020";c.beginPath();c.arc(x2,y2,4,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke();
+    c.font='600 9px "JetBrains Mono",ui-monospace,monospace';c.textAlign=x2>gW-50?"right":"left";c.fillStyle="#fff";c.shadowColor="rgba(0,0,0,.8)";c.shadowBlur=4;c.fillText("QTH",x2+(x2>gW-50?-9:9),y2-7);c.shadowBlur=0}
+  var t=gx.querySelector("#glt");if(t){var n=new Date();t.textContent=("0"+n.getUTCHours()).slice(-2)+":"+("0"+n.getUTCMinutes()).slice(-2)+":"+("0"+n.getUTCSeconds()).slice(-2)+" UTC"}}
+function glTick(){if(!gx||gx.hidden||!gvis||document.hidden)return;glDraw();
+  if(pin&&(++gt%20===0))glRender()}
+function setPin(g){if(g&&isFinite(g.lat)&&isFinite(g.lon)){pin={lat:g.lat,lon:g.lon};if(gx&&!gx.hidden)glRender()}}
+function initGL(){gx=document.getElementById("gl");if(!gx)return;
+  var np=window.NEWS_DATA&&window.NEWS_DATA.prop;if(np&&np.sfi)propv=np;
+  else fetch("news.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){if(j&&j.prop&&j.prop.sfi){propv=j.prop;if(!gx.hidden)glRender()}}).catch(function(){});
+  glRender();setInterval(glTick,1000);
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){gvis=e[0].isIntersecting;if(gvis)glDraw()}).observe(gx);
+  addEventListener("resize",function(){clearTimeout(initGL.t);initGL.t=setTimeout(function(){if(gcv){glSize();glDraw()}},200)})}
 /* ---------- boot ---------- */
 function load(){
   imp=lsGet("lz-wxu")===1;
-  if(window.WX_DEMO){data=demoData(0);imp=false;render();root.onclick=function(e){if(e.target.closest(".wxt"))return;demoI=(demoI+1)%DEMO.length;data=demoData(demoI);render()};return}
+  if(window.WX_DEMO){data=demoData(0);imp=false;setPin({lat:data.lat,lon:data.lon});render();root.onclick=function(e){if(e.target.closest(".wxt"))return;demoI=(demoI+1)%DEMO.length;data=demoData(demoI);setPin({lat:data.lat,lon:data.lon});render()};return}
   geo().then(function(g){
-    if(lsGet("lz-wxu")===null)imp=!!IMP[g.cc];
+    setPin(g);if(lsGet("lz-wxu")===null)imp=!!IMP[g.cc];
     return forecast(g)}).then(function(d){data=d;render();
       setInterval(function(){if(document.hidden)return;var g=lsGet("lz-geo");if(g&&g.g)forecast(g.g).then(function(d2){data=d2;render()}).catch(function(){})},21*6e4)}).catch(function(){})}
 window.initWeather=function(reg){
   root=document.getElementById("wx");if(!root)return;
   RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  reg(function(){if(data)render()});
+  reg(function(){if(data)render();if(gx&&!gx.hidden)glRender()});initGL();
   document.addEventListener("visibilitychange",function(){vis=!document.hidden;if(vis&&!raf&&st)start()});
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting&&!document.hidden;vis=v;if(v&&!raf&&st)start()}).observe(root);
   var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(data&&cv){size();setup(st.k,st.day)}},200)});
