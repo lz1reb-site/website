@@ -81,6 +81,18 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 @keyframes sh{to{background-position:200% center}}
 .morse{display:flex;gap:10px;align-items:center;height:14px;margin:6px 0 22px}
 .morse i{display:block;height:8px;border-radius:8px;background:var(--ac);animation:bl 2.4s infinite}
+#stage3d,.h3ctl{display:none}
+#hero.has3d #stage3d{display:block;position:relative;align-self:stretch;height:clamp(230px,min(44vw,56vh),520px);margin:6px 0 0}
+#hero.has3d .h3ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+#hero.has3d .call,#hero.has3d .morse{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+#stage3d canvas{width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:default}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:.78rem;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--ac)}
+.chip[aria-pressed="true"]{background:var(--ac);color:#111;border-color:transparent}
+.h3hint{color:var(--mut);font-size:.74rem;margin-left:6px}
+.bub{position:absolute;z-index:3;transform:translate(-50%,-100%) scale(.85);transform-origin:50% 100%;padding:7px 13px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--tx);font:500 .85rem/1.3 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bub.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--glass);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{padding:13px 26px;border-radius:999px;border:1px solid var(--line);font-weight:500;cursor:pointer;background:var(--card);color:var(--tx);font-family:inherit;font-size:1rem;transition:transform .3s,background .3s,box-shadow .3s}
 .btn.p{background:var(--ac);color:#111;border-color:transparent;box-shadow:0 8px 30px -8px var(--ac)}
@@ -196,6 +208,14 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <canvas id="wave"></canvas>
   <span class="live mono"><span data-i18n="live">on the air</span> · UTC <span id="utc">--:--:--</span></span>
   <h1 class="call">LZ1REB</h1>
+  <div id="stage3d" role="group" aria-label="Interactive 3D scene: a walkie-talkie mascot plays with the letters of LZ1REB" data-i18n-aria="h3_aria"></div>
+  <div class="h3ctl" aria-label="Play with the letters" data-i18n-aria="h3_ctl">
+    <button class="chip mono" id="h3-spell" type="button" data-i18n="h3_spell">▶ Spell my call</button>
+    <button class="chip mono" id="h3-shuf" type="button" data-i18n="h3_shuf">⇄ Shuffle</button>
+    <button class="chip mono" id="h3-sort" type="button" data-i18n="h3_sort">↺ Put in order</button>
+    <button class="chip mono" id="h3-snd" type="button" aria-pressed="false" data-i18n="h3_snd">♪ Sound</button>
+    <span class="h3hint mono" data-i18n="h3_hint">Tap a letter · drag to rearrange</span>
+  </div>
   <div class="morse" id="morse" aria-hidden="true"></div>
   <p class="lead" data-i18n="hero_lead">Amateur radio, electronics, creative technology and personal projects — built one signal at a time.</p>
   <div class="btns"><a class="btn p" href="#projects" data-i18n="hero_b1">Explore projects</a><a class="btn" href="#contact" data-i18n="hero_b2">Say 73</a></div>
@@ -290,6 +310,8 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 <div class="rd" id="rd"><article role="dialog" aria-modal="true" aria-labelledby="rdt" id="rda"><button class="btn" id="rdc" data-i18n="nt_back">Back to notes</button><div class="meta mono" id="rdm"></div><h3 id="rdt"></h3><div id="rdb"></div></article></div>
 
 <script src="land.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script defer src="hero3d.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -306,6 +328,7 @@ aria_theme:"Смени темата",aria_menu:"Меню",
 live:"в ефир",
 hero_lead:"Радиолюбителство, електроника, творчески технологии и лични проекти — изградени сигнал по сигнал.",
 hero_b1:"Разгледай проектите",hero_b2:"Кажи 73",scroll:"НАДОЛУ",
+h3_aria:"Интерактивна 3D сцена: радиостанция герой си играе с буквите на LZ1REB",h3_ctl:"Играй с буквите",h3_spell:"▶ Изпиши позивната",h3_shuf:"⇄ Размести",h3_sort:"↺ Подреди",h3_snd:"♪ Звук",h3_hint:"Докосни буква · влачи, за да разместваш",
 about_tag:"// за мен",about_h:"Здравей, аз съм LZ1REB.",
 about_p:"Радиолюбител, който обича да прави неща, които говорят по въздуха, мигат, бипкат и понякога дори работят от първия път. Този сайт е моят ъгъл в интернет за експерименти, конструкции и бележки от радиостанцията.",
 st1:"Проекти и идеи",st2:"Страни в мечтите ми",st3:"Диапазона в станцията",st4:"Най-добри поздрави",
