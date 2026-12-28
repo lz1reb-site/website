@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Collects amateur-radio news headlines (title, short excerpt, link) and space-weather
+numbers into news.json. Standard library only. Runs from .github/workflows/news.yml."""
+import json, re, sys, html, urllib.request, xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
+
+# name, feed url, language. Add Bulgarian sources here as ("BFRA", "https://.../feed/", "bg").
+FEEDS = [
+    ("ARRL", "https://www.arrl.org/arrl.rss", "en"),
+    ("RSGB", "https://rsgb.org/main/feed/", "en"),
+    ("Hackaday", "https://hackaday.com/category/radio-hacks/feed/", "en"),
+    ("DX World", "https://www.dx-world.net/feed/", "en"),
+]
+PER_FEED, TOTAL = 15, 60
+UA = {"User-Agent": "lz1reb.com news collector (+https://lz1reb.com)"}
+
+def get(url, timeout=25):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+def clean(s, n=None):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    s = re.sub(r"\s+", " ", s).strip()
+    if n and len(s) > n:
+        s = s[:n].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+    return s
+
+def tag(e):
+    return e.tag.split("}")[-1]
+
+def parse_date(s):
+    if not s:
+        return None
+    try:
+        d = parsedate_to_datetime(s)
+    except Exception:
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d.astimezone(timezone.utc)
+
+def parse_feed(data, source, lang):
+    root = ET.fromstring(data)
+    out = []
+    for it in root.iter():
+        if tag(it) not in ("item", "entry"):
+            continue
+        f = {}
+        for c in it:
+            k = tag(c)
+            if k == "link":
+                href = (c.get("href") or "".join(c.itertext())).strip()
+                if href and (c.get("rel") in (None, "alternate") or "link" not in f):
+                    f["link"] = href
+            elif k in ("title", "description", "summary", "content", "encoded", "pubDate", "published", "updated", "date"):
+                f.setdefault(k, "".join(c.itertext()))
+        title = clean(f.get("title"))
+        link = (f.get("link") or "").strip()
+        if not title or not link.startswith("http"):
+            continue
+        d = parse_date(f.get("pubDate") or f.get("published") or f.get("updated") or f.get("date"))
+        body = f.get("description") or f.get("summary") or f.get("encoded") or f.get("content") or ""
+        out.append({"t": clean(title, 200), "u": link, "s": source, "l": lang,
+                    "d": (d or datetime.now(timezone.utc)).strftime("%Y-%m-%d"),
+                    "ts": (d or datetime.now(timezone.utc)).isoformat(timespec="minutes"),
+                    "x": clean(body, 220)})
+        if len(out) >= PER_FEED:
+            break
+    return out
+
+def num(v):
+    try:
+        return float(v)
+    except Exception:
+        return None
+
+def space_weather():
+    p = {}
+    try:
+        j = json.loads(get("https://services.swpc.noaa.gov/json/f107_cm_flux.json"))
+        p["sfi"] = round(num(j[-1].get("flux")) or 0) or None
+    except Exception as e:
+        print("sfi:", e, file=sys.stderr)
+    try:
+        j = json.loads(get("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"))
+        p["kp"] = round(num(j[-1][1]), 1)
+    except Exception as e:
+        print("kp:", e, file=sys.stderr)
+    try:
+        j = json.loads(get("https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json"))
+        p["ssn"] = round(num(j[-1].get("ssn")))
+    except Exception as e:
+        print("ssn:", e, file=sys.stderr)
+    return {k: v for k, v in p.items() if v is not None}
+
+def main():
+    try:
+        old = json.load(open("news.json", encoding="utf-8"))
+    except Exception:
+        old = {"items": [], "prop": {}}
+    items, ok = [], 0
+    for name, url, lang in FEEDS:
+        try:
+            got = parse_feed(get(url), name, lang)
+            items += got
+            ok += 1
+            print(name, len(got), "items")
+        except Exception as e:
+            print(name, "failed:", e, file=sys.stderr)
+            items += [i for i in old.get("items", []) if i.get("s") == name]
+    if not ok:
+        print("all feeds failed, keeping the old file", file=sys.stderr)
+        return
+    seen, merged = set(), []
+    for i in sorted(items, key=lambda x: x.get("ts") or x["d"], reverse=True):
+        if i["u"] in seen:
+            continue
+        seen.add(i["u"])
+        merged.append(i)
+    merged = merged[:TOTAL]
+    prop = space_weather() or old.get("prop", {})
+    new = {"items": merged, "prop": prop}
+    if new["items"] == old.get("items") and new["prop"] == old.get("prop"):
+        print("no changes")
+        return
+    new["updated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    with open("news.json", "w", encoding="utf-8") as f:
+        json.dump(new, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+if __name__ == "__main__":
+    main()

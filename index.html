@@ -68,7 +68,7 @@ nav.hide{transform:translateY(-140%)}
 .lang span{padding:5px 9px;border-radius:999px;transition:background .3s,color .3s}
 .lang span.on{background:var(--ac);color:#111}
 .burger{display:none}
-@media(max-width:1020px){
+@media(max-width:1100px){
 nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);width:calc(100% - 24px);justify-content:space-between}
 .links{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:var(--bg);transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .links.open{transform:none}.links a{font-size:1.8rem;color:var(--tx)}.pill{display:none}
@@ -168,6 +168,18 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 .spl{margin-top:20px;display:flex;flex-direction:column;gap:12px}.spl .inp{flex:none;height:52px;min-height:0;resize:none;max-width:420px;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase}
 .spo{display:flex;flex-wrap:wrap;gap:8px}.spo .sp{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:78px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .spo .sp b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ac);font-size:1.15rem}.spo .sp span{font-size:.85rem;font-weight:600}.spo .sp i{font-style:normal;font-size:.7rem;color:var(--mut)}
+.ltl,.nws{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}.nws{gap:18px}
+.nc{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:var(--card);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.nc:hover{transform:translateY(-4px);border-color:var(--ac)}.nct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.74rem}
+.nsrc{font-weight:600;color:var(--ac2);letter-spacing:.06em;text-transform:uppercase}.ndate{color:var(--mut)}.nlang{padding:1px 7px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
+.nc h3{margin:0;font-size:1.05rem;line-height:1.35;letter-spacing:-.005em}.nc h3 a{color:var(--tx);text-decoration:none}.nc h3 a:hover{color:var(--ac)}
+.nc p{margin:0;color:var(--mut);font-size:.9rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nread{margin-top:auto;font-size:.82rem;color:var(--ac2);text-decoration:none;font-weight:500}.nread:hover{text-decoration:underline}
+.more{display:inline-block;margin-top:20px;color:var(--ac);font-weight:500;text-decoration:none}.more:hover{text-decoration:underline}
+#latest{padding-top:60px;padding-bottom:60px;min-height:300px}.ltl:empty{min-height:170px}
+.prop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:6px;font-size:.85rem}.prop[hidden]{display:none}.prop .pl{color:var(--mut)}.prop .ps{color:var(--mut);font-size:.72rem}
+.prop .pc{display:inline-flex;align-items:baseline;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.prop .pc i{font-style:normal;font-size:.72rem;color:var(--mut)}.prop .pc b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ac)}
+.nmo{margin-top:22px;text-align:center}.nmo .h3b[hidden]{display:none}
 .mh{margin:34px 0 0;font-size:1.5rem;letter-spacing:-.01em}.mh:first-child{margin-top:26px}
 .mbox{padding:16px 18px 20px}.mt{font-weight:600;font-size:1.05rem;margin-bottom:4px}.ms{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
 .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
@@ -256,7 +268,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <a class="logo mono" href="#hero">LZ<b>1</b>REB</a>
   <div class="links" id="links">
     <span class="pill" id="pill"></span>
-    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#ref" data-i18n="nav_ref">Reference</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#news" data-i18n="nav_news">News</a><a href="#ref" data-i18n="nav_ref">Reference</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
   </div>
   <button class="ib" id="theme" aria-label="Toggle theme" data-i18n-aria="aria_theme">◐</button>
   <button class="lang mono" id="lang" aria-label="Language / Език" title="Language / Език"><span data-l="en" class="on">EN</span><span data-l="bg">BG</span></button>
@@ -278,6 +290,13 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <div class="morse" id="morse" aria-hidden="true"></div>
   <p class="lead" data-i18n="hero_lead">Amateur radio, electronics, creative technology and personal projects — built one signal at a time.</p>
   <div class="btns"><a class="btn p" href="#projects" data-i18n="hero_b1">Explore projects</a><a class="btn" href="#contact" data-i18n="hero_b2">Say 73</a></div>
+</section>
+
+<section id="latest">
+  <div class="rv"><span class="tag mono" data-i18n="lt_tag">// news</span><h2 data-i18n="lt_h">Latest news</h2></div>
+  <div class="prop rv" id="prop" hidden></div>
+  <div class="ltl" id="ltl" aria-live="polite"></div>
+  <a class="more" href="#news" data-i18n="lt_all">All news →</a>
 </section>
 
 <section id="about">
@@ -345,6 +364,15 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <div id="pc" role="tabpanel" aria-labelledby="tab-pc" hidden><div id="pcb"></div></div>
 </section>
 
+<section id="news">
+  <div class="rv"><span class="tag mono" data-i18n="nw_tag">// news</span><h2 data-i18n="nw_h">Amateur radio news</h2>
+  <p class="lead" data-i18n="nw_p">Headlines from the amateur radio world, collected automatically from public feeds. Each card links to the original article.</p></div>
+  <div class="nbar rv"><input class="inp" id="nw-q" type="search" placeholder="Search news…" data-i18n-ph="nw_ph" aria-label="Search news" data-i18n-aria="nw_ph_aria"><div class="filters" id="nw-f"></div></div>
+  <div class="nws" id="nw-list" aria-live="polite"></div>
+  <div class="nmo"><button type="button" class="h3b" id="nw-more" hidden>Show more</button></div>
+  <p class="mst" id="nw-up"></p>
+</section>
+
 <section id="locator">
   <div class="rv"><span class="tag mono" data-i18n="lc_tag">// locator</span><h2 data-i18n="lc_h">Where I am on the map</h2>
   <p class="lead" data-i18n="lc_p">A beam-heading chart centred on my grid square: distance and bearing to well-known DX locations, plus a calculator for any station you have worked.</p></div>
@@ -404,6 +432,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 <script src="antcalc.js"></script>
 <script src="phonetic.js"></script>
 <script src="morse.js"></script>
+<script src="news.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script defer src="hero3d.js"></script>
 <script>
@@ -448,7 +477,7 @@ co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"><
 fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
 lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
 ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от ",
-nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_ref:"Справочник",rf_tf:"Фонетична азбука",rf_tc:"Морзова азбука",ph_p:"Българските имена за буквите, допустими само при връзка между български радиолюбители. Въведи позивна или име и виж как се изписва.",ph_aria:"Текст за изписване",ph_ph:"LZ1REB",ph_lat:"Латиница",ph_itu:"Поясняваща дума",ph_pr:"Произнасяне",ph_cy:"Кирилица",ph_bgn:"Българско име",ph_bgs:"(само между български радиолюбители)",rf_tag:"// справочник",rf_h:"Справочник",rf_p:"Това, което най-често търся: готовите модули за проекти, видовете антени с калкулатор, фонетичната и морзовата азбука.",rf_tm:"Модули",rf_ta:"Антени",an_calc:"Калкулатор",an_calc_x:"Скрий калкулатора",an_band:"Диапазон",an_bad:"Въведи положителни числа.",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите. Натисни „Калкулатор“ на картата, за да получиш размерите за твоята честота. Рисунките са опростени; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
+nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_news:"Новини",lt_tag:"// новини",lt_h:"Последни новини",lt_all:"Всички новини →",nw_tag:"// новини",nw_h:"Радиолюбителски новини",nw_p:"Заглавия от радиолюбителския свят, събирани автоматично от публични емисии. Всяка карта води към оригиналната статия.",nw_ph:"Търси в новините…",nw_ph_aria:"Търсене в новините",nav_ref:"Справочник",rf_tf:"Фонетична азбука",rf_tc:"Морзова азбука",ph_p:"Българските имена за буквите, допустими само при връзка между български радиолюбители. Въведи позивна или име и виж как се изписва.",ph_aria:"Текст за изписване",ph_ph:"LZ1REB",ph_lat:"Латиница",ph_itu:"Поясняваща дума",ph_pr:"Произнасяне",ph_cy:"Кирилица",ph_bgn:"Българско име",ph_bgs:"(само между български радиолюбители)",rf_tag:"// справочник",rf_h:"Справочник",rf_p:"Това, което най-често търся: готовите модули за проекти, видовете антени с калкулатор, фонетичната и морзовата азбука.",rf_tm:"Модули",rf_ta:"Антени",an_calc:"Калкулатор",an_calc_x:"Скрий калкулатора",an_band:"Диапазон",an_bad:"Въведи положителни числа.",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите. Натисни „Калкулатор“ на картата, за да получиш размерите за твоята честота. Рисунките са опростени; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
 md_tag:"// модули",md_h:"Популярни модули",md_p:"Готовите платки, които радиолюбителите и майсторите ползват почти във всеки проект: какво представлява всяка и за какво служи. Рисунките са опростени и не са в мащаб.",md_ph:"Търси модул…",md_ph_aria:"Търси в модулите",md_mcu:"Платки",md_radio:"Радио",md_sens:"Сензори",md_ui:"Дисплеи и управление",md_pwr:"Захранване",md_use:"Типично приложение",md_empty:"Няма модули по това търсене.",
 lc_tag:"// локатор",lc_h:"Къде съм на картата",
 lc_p:"Азимутална карта с център моя локатор: разстояние и посока към известни DX места, и калкулатор за всяка станция, с която си работил.",
@@ -703,6 +732,7 @@ function spell(){var o=$("#pho"),t=($("#phq").value||"").toUpperCase(),bg=lang==
     d.appendChild(a);d.appendChild(b);d.appendChild(c);o.appendChild(d)})}
 if($("#phq")){$("#phq").oninput=spell;renderPhon();hooks.push(renderPhon)}
 if(window.initMorse)initMorse(function(f){hooks.push(f)});
+if(window.initNews)initNews(function(f){hooks.push(f)});
 $$("#rtabs button").forEach(function(b){b.onclick=function(){$$("#rtabs button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);$("#"+x.dataset.t).hidden=!on})}});
 function refTab(id){var b=$("#rtabs [data-t="+id+"]");if(b)b.click()}
 addEventListener("hashchange",function(){if(location.hash==="#antennas"||location.hash==="#modules"){refTab(location.hash==="#antennas"?"pa":"pm");$("#ref").scrollIntoView()}});
