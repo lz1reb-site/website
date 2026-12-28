@@ -82,7 +82,7 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 .morse{display:flex;gap:10px;align-items:center;height:14px;margin:6px 0 22px}
 .morse i{display:block;height:8px;border-radius:8px;background:var(--ac);animation:bl 2.4s infinite}
 #stage3d,.h3ctl{display:none}
-#hero.has3d #stage3d{display:block;position:relative;align-self:stretch;height:clamp(230px,min(44vw,56vh),520px);margin:6px 0 0}
+#hero.has3d #stage3d{display:block;position:relative;align-self:flex-start;margin-left:-6vw;width:min(1200px,100vw);height:clamp(230px,min(44vw,56vh),520px);margin-top:6px}
 #hero.has3d .h3ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 #hero.has3d .call,#hero.has3d .morse{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 #stage3d canvas{width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:default}
@@ -204,7 +204,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <button class="ib burger" id="burger" aria-label="Menu" data-i18n-aria="aria_menu">☰</button>
 </nav></header>
 
-<section id="hero">
+<section id="hero" class="has3d">
   <canvas id="wave"></canvas>
   <span class="live mono"><span data-i18n="live">on the air</span> · UTC <span id="utc">--:--:--</span></span>
   <h1 class="call">LZ1REB</h1>
@@ -577,6 +577,7 @@ $("#nq").addEventListener("input",function(){nq=this.value.trim().toLowerCase();
 $$("#nf button").forEach(function(b){b.onclick=function(){$$("#nf button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");ntag=b.dataset.t;renderPosts()}});
 renderPosts();hooks.push(function(){renderPosts();fillReader()});
 
+setTimeout(function(){if(!window.__hero3d)$("#hero").classList.remove("has3d")},7000);
 /* ---------- waveform ---------- */
 var cv=$("#wave"),cx=cv.getContext("2d"),W,H,mx=.5,t=0;
 function rs(){var r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=cv.parentElement.offsetHeight*r}rs();addEventListener("resize",rs);

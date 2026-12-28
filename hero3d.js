@@ -210,9 +210,12 @@ function beep(L) {
   L.elems.forEach(function (e) { g.gain.setValueAtTime(0, t0 + e.a); g.gain.linearRampToValueAtTime(.16, t0 + e.a + .006); g.gain.setValueAtTime(.16, t0 + e.b - .006); g.gain.linearRampToValueAtTime(0, t0 + e.b); });
   o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + L.dur + .1);
 }
+function isLight() { var t = document.documentElement.getAttribute("data-theme"); return t ? t === "light" : matchMedia("(prefers-color-scheme: light)").matches; }
+function palCol(i) { return i === PAL.length - 1 ? (isLight() ? "#2f3a5a" : "#f4f7fc") : PAL[i]; }
 function recolor(L) {
-  L.ci = (L.ci + 1 + ((rnd() * (PAL.length - 1)) | 0)) % PAL.length; L.tgt.set(PAL[L.ci]);
+  L.ci = (L.ci + 1 + ((rnd() * (PAL.length - 1)) | 0)) % PAL.length; L.tgt.set(palCol(L.ci));
 }
+new MutationObserver(function () { LET.forEach(function (L) { if (L.ci === PAL.length - 1) L.tgt.set(palCol(L.ci)); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 function hit(L, quiet) {
   recolor(L); L.ryT += TAU; L.vy = 3.4; L.sqv += 1.2; L.m0 = time; if (userRun && !quiet) beep(L);
 }
