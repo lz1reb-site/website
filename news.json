@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "S79/OL1T – Seychelles",
+   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T12:27+00:00",
+   "x": "[INFO] All crew have arrived at the QTH and station build-up has begun. Pictures by David OK6DJ. [DECEMBER 20] David, OK6DJ says he’s ready to go! A reminder this DXpedition begins on December 28th, with full details…"
+  },
+  {
    "t": "DX-World Memories",
    "u": "https://www.dx-world.net/dx-world-memories-32/",
    "s": "DX World",
@@ -161,15 +170,6 @@
    "d": "2026-12-26",
    "ts": "2026-12-26T08:54+00:00",
    "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
-  },
-  {
-   "t": "S79/OL1T – Seychelles",
-   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T06:27+00:00",
-   "x": "[UPCOMING] David, OK6DJ says he’s ready to go! A reminder this DXpedition begins on December 28th, with full details below. Pics by OK6DJ. [NOVEMBER 25] by David, OK6DJ. Small group of HAM radio friends – David OK6DJ…"
   },
   {
    "t": "6O6X – Somaliland",
@@ -726,5 +726,5 @@
   "sfi": 120,
   "ssn": 67
  },
- "updated": "2026-12-28T12:41+00:00"
+ "updated": "2026-12-28T14:22+00:00"
 }
