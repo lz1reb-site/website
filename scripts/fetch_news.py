@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collects amateur-radio news headlines (title, short excerpt, link) and space-weather
 numbers into news.json. Standard library only. Runs from .github/workflows/news.yml."""
-import json, re, sys, html, time, urllib.request, xml.etree.ElementTree as ET
+import json, re, sys, html, time, subprocess, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 
@@ -48,6 +48,13 @@ def get(url, timeout=25):
         except Exception as e:
             last = e
             time.sleep(2 * n)
+    try:  # some servers drop Python's TLS handshake but accept curl's
+        r = subprocess.run(["curl", "-sSL", "--max-time", str(timeout), "--compressed", "-A", UA2["User-Agent"], url],
+                           capture_output=True, timeout=timeout + 5)
+        if r.returncode == 0 and r.stdout:
+            return r.stdout
+    except Exception as e:
+        last = e
     raise last
 
 def clean(s, n=None):
