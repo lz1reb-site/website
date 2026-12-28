@@ -11,8 +11,13 @@ FEEDS = [
     ("RSGB", "https://rsgb.org/main/feed/", "en"),
     ("Hackaday", "https://hackaday.com/category/radio-hacks/feed/", "en"),
     ("DX World", "https://www.dx-world.net/feed/", "en"),
+    ("DXZone", "https://feeds.feedburner.com/dxzone/xml", "en"),
+    ("Southgate ARN", "https://feeds.feedburner.com/amateurradionews", "en"),
 ]
-PER_FEED, TOTAL = 15, 60
+# Manufacturers rarely publish feeds, so new-model news is found by keyword in every feed above.
+# Matching items get "g": true and show under the "New gear" filter on the site.
+GEAR = re.compile(r"\b(icom|yaesu|kenwood|elecraft|flexradio|flex radio|xiegu|alinco|anytone|baofeng|radioddity|tyt|retevis|qrp labs|sdrplay|airspy|hardrock|expert electronics|sunsdr|apache labs|lab599|munin|zumspot|openrtx|ic-\d{3,4}|ft-\d{2,4}|ts-\d{3,4}|tm-[a-z]?\d{3}|kx[23]|g90|x6100)\b|\b(new|launch(?:es|ed)?|unveil(?:s|ed)?|introduc(?:es|ed)|announc(?:es|ed)|premiere|release[sd]?)\b.{0,60}\b(transceiver|handheld|radio|rig|amplifier|antenna|receiver|sdr)\b", re.I)
+PER_FEED, TOTAL = 15, 80
 UA = {"User-Agent": "lz1reb.com news collector (+https://lz1reb.com)"}
 
 def get(url, timeout=25):
@@ -68,6 +73,8 @@ def parse_feed(data, source, lang):
                     "d": (d or datetime.now(timezone.utc)).strftime("%Y-%m-%d"),
                     "ts": (d or datetime.now(timezone.utc)).isoformat(timespec="minutes"),
                     "x": clean(body, 220)})
+        if GEAR.search(out[-1]["t"] + " " + out[-1]["x"]):
+            out[-1]["g"] = True
         if len(out) >= PER_FEED:
             break
     return out
