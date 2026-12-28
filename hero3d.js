@@ -184,7 +184,7 @@ var LANE = .8, STANDZ = .5, FAR = 2.0, XMAX = 7.2, XVIS = 6.2;
 var pos = { x: -8.4, z: 1.3 }, yaw = .5, by = 0, bvy = 0, grounded = true, standOn = null, land = 0;
 var mv = null, speed = 0, gait = 0, faceYaw = null, mode = "idle", speakT = 0, talkAmt = 0, keyAmt = 0, time = 0, dtLast = .016;
 var reach = null, rw = 0, ptr = { x: 0, in: false };
-var co = null, coWait = 0, coFn = null, idleT = .6, auto = !RM, lastR = "";
+var userRun = false, through = false, co = null, coWait = 0, coFn = null, idleT = .6, auto = !RM, lastR = "";
 var REST = [1.5, -.85, .4];
 var cur = null;
 
@@ -214,10 +214,10 @@ function recolor(L) {
   L.ci = (L.ci + 1 + ((rnd() * (PAL.length - 1)) | 0)) % PAL.length; L.tgt.set(PAL[L.ci]);
 }
 function hit(L, quiet) {
-  recolor(L); L.ryT += TAU; L.vy = 3.4; L.sqv += 1.2; L.m0 = time; if (!quiet) beep(L);
+  recolor(L); L.ryT += TAU; L.vy = 3.4; L.sqv += 1.2; L.m0 = time; if (userRun && !quiet) beep(L);
 }
 function waveLetters(spin) {
-  order.slice().forEach(function (L, i) { setTimeout(function () { L.vy = 5.6; recolor(L); if (spin) L.ryT += TAU; L.m0 = time; beep(L); }, i * 130); });
+  order.slice().forEach(function (L, i) { setTimeout(function () { L.vy = 5.6; recolor(L); if (spin) L.ryT += TAU; }, i * 130); });
 }
 function applyOrder(no, cheerAfter) {
   var oldTx = {}; order.forEach(function (L) { oldTx[L.c] = L.tx; });
@@ -227,7 +227,7 @@ function applyOrder(no, cheerAfter) {
 function canonical() { return order.map(function (l) { return l.c; }).join("") === CALL; }
 
 /* ---------- brain: a tiny coroutine runner ---------- */
-function run(g) { co = g; coWait = 0; coFn = null; reach = null; faceYaw = null; mode = "idle"; mv = null; if (standOn) { standOn = null; } }
+function run(g, user) { userRun = !!user; through = false; co = g; coWait = 0; coFn = null; reach = null; faceYaw = null; mode = "idle"; mv = null; if (standOn) { standOn = null; } }
 function tickBrain(dt) {
   if (!co) { idleT -= dt; if (idleT <= 0 && auto) run(pickRoutine()); return; }
   if (coWait > 0) { coWait -= dt; return; }
@@ -309,6 +309,13 @@ function* rPeek() {
   faceYaw = 0; yield .5; say("Peek-a-boo!", "Ку-ку!", 1600); hop(.9); mode = "cheer"; yield 1.6; mode = "idle";
   yield* go(e, -1.3); yield* go(e, LANE);
 }
+function* rThrough() {
+  var dir = pos.x < 0 ? 1 : -1, x0 = -dir * (TOTAL / 2 + 1.3), x1 = dir * (TOTAL / 2 + 1.3);
+  say("Excuse me, coming through!", "Извинете, минавам!", 2400);
+  yield* travel(x0, LANE); yield* go(x0, 0); faceYaw = dir * .7; through = true;
+  yield* go(x1, 0); through = false; faceYaw = null; yield* go(x1, LANE);
+  faceYaw = 0; mode = "cheer"; hop(.5); yield .9; mode = "idle"; faceYaw = null;
+}
 function* rParty() {
   say("Party time!", "Купон!", 1800); yield* travel(clamp((rnd() - .5) * 8, -4, 4), 1.4); faceYaw = 0;
   mode = "dance"; for (var k = 0; k < 3; k++) { waveLetters(false); yield 1.3; } mode = "idle"; faceYaw = null;
@@ -317,7 +324,7 @@ function* rWave() {
   yield* travel(clamp((rnd() - .5) * 9, -5, 5), 1.5); faceYaw = 0; mode = "wave";
   say(rnd() < .5 ? "CQ CQ de LZ1REB" : "Tap a letter!", rnd() < .5 ? "CQ CQ de LZ1REB" : "Докосни буква!", 2200); yield 2.2; mode = "idle"; faceYaw = null;
 }
-var ROUT = [[rVisit, 3], [rPlay, 2], [rPush, 1.5], [rShuffle, 1.6], [rSpell, 1.2], [rClimb, 1.3], [rPeek, 1], [rParty, 1], [rWave, .8]];
+var ROUT = [[rVisit, 3], [rPlay, 2], [rPush, 1.5], [rShuffle, 1.4], [rThrough, 1.6], [rSpell, 1.2], [rClimb, 1.3], [rPeek, 1], [rParty, 1], [rWave, .8]];
 function pickRoutine() {
   var list = ROUT.slice();
   if (!canonical()) list.push([rReset, 3]);
@@ -337,6 +344,7 @@ function pose(t) {
     var w = gait; p.y = 1.06 + abs(cos(w)) * .08; p.rz = sin(w) * .07; p.ry = sin(w) * .12; p.rx = .05;
     p.f = [0, 1].map(function (i) { var q = w + i * PI, l = max(0, cos(q)); return [.45, .26 + l * .32, sin(q) * .46, -sin(q) * .25 + l * .25]; });
     p.h = [0, 1].map(function (i) { return [1.38, -.62 + abs(sin(w)) * .1, .15 - sin(w + i * PI) * .75]; });
+    if (through) { p.h = [[1.2, .1, 1.05], [1.2, .1, 1.05]]; p.rx = .16; p.happy = 1; }
   } else if (mode === "wave") {
     p.rz = -.07 + sin(t * 3) * .03; p.h[1] = [1.78 + sin(t * 9) * .27, 1.02 - abs(sin(t * 9)) * .05, .4]; p.h[0] = [1.32, -.62, .35]; p.m = .95; p.happy = 1;
   } else if (mode === "dance") {
@@ -358,7 +366,11 @@ cur = pose(0); cur.hp = 0;
 var last = V(), lv = V(), tmp = V(), first = true, inv = new T.Matrix4(), qInv = new T.Quaternion(), tipP = V(), bubP = V();
 function loc(o, v) { return v.applyMatrix4(o.matrixWorld).applyMatrix4(inv); }
 function updLetter(L, dt) {
-  var tx = L.drag ? L.dragX : L.tx, zt = L.drag ? .9 : (abs(L.tx - L.x) > .45 ? L.side * 1.05 : 0);
+  var psh = through && !L.drag && abs(pos.x - L.x) < L.w / 2 + .65;
+  if (psh && !L.pushed) { L.vy = 2.2; L.rzv += (rnd() - .5) * 8; }
+  L.pushed = psh;
+  var tx = L.drag ? L.dragX : L.tx, zt = L.drag ? .9 : psh ? -1.15 : (abs(L.tx - L.x) > .45 ? L.side * 1.05 : 0);
+  L.rxv += (((psh ? -.38 : 0) - L.rx) * 90 - L.rxv * 11) * dt; L.rx += L.rxv * dt;
   L.vx += ((tx - L.x) * 70 - L.vx * 14) * dt; L.x += L.vx * dt;
   L.vz += ((zt - L.z) * 70 - L.vz * 14) * dt; L.z += L.vz * dt;
   if (L.drag) { L.vy += ((.45 - L.y) * 90 - L.vy * 14) * dt; L.y += L.vy * dt; }
@@ -374,10 +386,10 @@ function updLetter(L, dt) {
   L.key = key; L.glow += ((key ? 1 : (tl < L.dur + .5 && tl > 0 ? .25 : 0)) - L.glow) * (1 - exp(-dt * 14));
   L.fm.color.copy(L.cur); L.sm.color.copy(L.cur).multiplyScalar(.82);
   L.fm.emissive.copy(L.cur); L.sm.emissive.copy(L.cur); L.fm.emissiveIntensity = L.sm.emissiveIntensity = .06 + .6 * L.glow;
-  L.g.position.set(L.x, max(L.y, 0), L.z); L.g.rotation.set(0, L.ry, L.rz);
+  L.g.position.set(L.x, max(L.y, 0), L.z); L.g.rotation.set(L.rx, L.ry, L.rz);
   var s = clamp(L.sq, -.3, .4); L.g.scale.set(1 + s * .5, 1 - s, 1 + s * .5);
 }
-LET.forEach(function (L) { L.glow = 0; L.key = 0; });
+LET.forEach(function (L) { L.glow = 0; L.key = 0; L.rx = 0; L.rxv = 0; L.pushed = false; });
 
 function step(dt) {
   dtLast = dt; time += dt; if (speakT > 0) speakT -= dt;
@@ -519,10 +531,8 @@ function finish(e, cancel) {
     return;
   }
   if (cancel) return;
-  if (d.u && d.u.L) { var L2 = d.u.L; L2.vy = 3; run((function* () { yield* touchL(L2, 0, false, true); })()); }
-  else if (d.u && d.u.mascot) {
-    run((function* () { faceYaw = 0; mode = "cheer"; hop(.9); say(rnd() < .5 ? "73!" : "Hi there!", rnd() < .5 ? "73!" : "Здрасти!", 1800); waveLetters(false); yield 1.4; mode = "idle"; })());
-  } else {
+  if (d.u && d.u.L) { var L2 = d.u.L; L2.vy = 3; run((function* () { yield* touchL(L2, 0, false, true); })(), true); }
+  else if (d.u && d.u.mascot) { run(canonical() ? rShuffle() : rReset());   } else {
     var f = floorPt(); if (!f) return; var tx = clamp(f.x, -XVIS, XVIS), tz = clamp(f.z, LANE + .1, 2.3);
     run((function* () { yield* travel(tx, tz, true); faceYaw = 0; mode = "wave"; yield 1.2; mode = "idle"; faceYaw = null; })());
   }
@@ -532,7 +542,7 @@ cv.addEventListener("pointercancel", function (e) { if (drag && drag.moved && dr
 
 // buttons
 function bind(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener("click", function () { unlock(); fn(); }); }
-bind("h3-spell", function () { run(rSpell()); });
+bind("h3-spell", function () { run(rSpell(), true); });
 bind("h3-shuf", function () { run(rShuffle()); });
 bind("h3-sort", function () { run(rReset()); });
 if (sndBtn) sndBtn.addEventListener("click", function () { unlock.done = true; sndOn = !sndOn; if (sndOn) audio(); syncSnd(); });
@@ -540,5 +550,5 @@ syncSnd();
 
 // first scene: the mascot runs in and says hello
 run(rIntro());
-window.__hero3d = { order: function () { return order.map(function (l) { return l.c; }).join(""); }, LET: LET, pos: pos, state: function () { return { mode: mode, reach: !!reach, speed: speed, by: by, busy: !!co, sound: sndOn }; }, run: run, routines: { rSpell: rSpell, rShuffle: rShuffle, rReset: rReset, rClimb: rClimb, rPeek: rPeek, rParty: rParty, rPush: rPush, rVisit: rVisit }, say: say, camera: cam, project: function (L, dx) { var p = V(L.x + (dx || 0), LH / 2, L.z).project(cam); var r = cv.getBoundingClientRect(); return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height }; }, mascotScreen: function () { var p = V(pos.x, by + 1, pos.z).project(cam); var r = cv.getBoundingClientRect(); return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height }; } };
+window.__hero3d = { order: function () { return order.map(function (l) { return l.c; }).join(""); }, LET: LET, pos: pos, state: function () { return { mode: mode, reach: !!reach, speed: speed, by: by, busy: !!co, sound: sndOn }; }, run: run, routines: { rSpell: rSpell, rShuffle: rShuffle, rThrough: rThrough, rReset: rReset, rClimb: rClimb, rPeek: rPeek, rParty: rParty, rPush: rPush, rVisit: rVisit }, say: say, camera: cam, project: function (L, dx) { var p = V(L.x + (dx || 0), LH / 2, L.z).project(cam); var r = cv.getBoundingClientRect(); return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height }; }, mascotScreen: function () { var p = V(pos.x, by + 1, pos.z).project(cam); var r = cv.getBoundingClientRect(); return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height }; } };
 })();
