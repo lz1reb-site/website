@@ -585,10 +585,20 @@ function lmv(b){b=b||$("#lnav .lgb.on");if(!b)return;lpill.style.left=b.offsetLe
 LG.forEach(function(L){var b=document.createElement("button");b.type="button";b.className="lgb";b.dataset.l=L[0];b.textContent=L[1];b.title=L[2];b.setAttribute("aria-label",L[2]);b.setAttribute("lang",L[0]);
   b.onclick=function(){apply(L[0])};b.onmouseenter=function(){lmv(b)};lnav.appendChild(b)});
 lnav.addEventListener("mouseleave",function(){lmv()});
+/* country -> language, from the device time zone (no IP lookup, no external service) */
+var TZL={"Europe/Sofia":"bg","Europe/Warsaw":"pl","Europe/Berlin":"de","Europe/Vienna":"de","Europe/Busingen":"de","Europe/Vaduz":"de","Europe/Paris":"fr","Europe/Monaco":"fr","Europe/Lisbon":"pt","Atlantic/Azores":"pt","Atlantic/Madeira":"pt","Europe/Madrid":"es","Atlantic/Canary":"es","Africa/Ceuta":"es","Europe/Rome":"it","Europe/Vatican":"it","Europe/San_Marino":"it","Europe/Athens":"el","Europe/Istanbul":"tr","Asia/Istanbul":"tr","Europe/Bucharest":"ro","Europe/Chisinau":"ro","Europe/Minsk":"ru","Europe/Moscow":"ru","Europe/Kaliningrad":"ru","Europe/Samara":"ru","Europe/Volgograd":"ru","Europe/Kirov":"ru","Europe/Astrakhan":"ru","Europe/Saratov":"ru","Europe/Ulyanovsk":"ru"};
+"Yekaterinburg Omsk Novosibirsk Barnaul Tomsk Novokuznetsk Krasnoyarsk Irkutsk Chita Yakutsk Khandyga Vladivostok Ust-Nera Magadan Sakhalin Srednekolymsk Kamchatka Anadyr".split(" ").forEach(function(c){TZL["Asia/"+c]="ru"});
+"Sao_Paulo Bahia Fortaleza Recife Manaus Belem Cuiaba Campo_Grande Porto_Velho Rio_Branco Noronha Araguaina Maceio Boa_Vista Santarem Eirunepe".split(" ").forEach(function(c){TZL["America/"+c]="pt"});
+"Mexico_City Cancun Merida Monterrey Chihuahua Hermosillo Mazatlan Tijuana Bogota Santiago Lima Caracas Montevideo Guayaquil La_Paz Asuncion Havana Panama Costa_Rica Guatemala Tegucigalpa El_Salvador Managua Santo_Domingo".split(" ").forEach(function(c){TZL["America/"+c]="es"});
+"Buenos_Aires Cordoba Salta Jujuy Tucuman Catamarca La_Rioja San_Juan Mendoza San_Luis Rio_Gallegos Ushuaia".split(" ").forEach(function(c){TZL["America/Argentina/"+c]="es"});
+"Buenos_Aires Cordoba Catamarca Jujuy Mendoza Rosario".split(" ").forEach(function(c){TZL["America/"+c]="es"});
+function tzLang(){try{return TZL[Intl.DateTimeFormat().resolvedOptions().timeZone]||null}catch(e){return null}}
+/* 1) ?lang=xx  2) saved choice  3) browser language when it is a supported non-English one  4) country from the time zone  5) English */
 function pickLang(){var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],sup=LG.map(function(x){return x[0]});
   if(q&&sup.indexOf(q)>-1)return q;var sv=null;try{sv=localStorage.getItem(LS)}catch(e){}if(sv&&sup.indexOf(sv)>-1)return sv;
   var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
-  for(var i=0;i<L.length;i++){var c=String(L[i]).toLowerCase().slice(0,2);if(sup.indexOf(c)>-1)return c}return"en"}
+  for(var i=0;i<L.length;i++){var c=String(L[i]).toLowerCase().slice(0,2);if(c==="en")break;if(sup.indexOf(c)>-1)return c}
+  var z=tzLang();return z&&sup.indexOf(z)>-1?z:"en"}
 
 /* ---------- theme ---------- */
 $("#theme").onclick=function(){var c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.setAttribute("data-theme",c==="dark"?"light":"dark")};
