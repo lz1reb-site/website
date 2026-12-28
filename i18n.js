@@ -179,7 +179,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Болгарские соревнования (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Ближайшие соревнования пока не загружены. Список обновляется автоматически."
 },
-"to_top": "В начало"
+"to_top": "В начало",
+"wx_aria": "Погода"
 },
 "pl": {
 "title": "LZ1REB – Krótkofalarstwo, elektronika i technologie kreatywne",
@@ -358,7 +359,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Zawody bułgarskie (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Nie wczytano jeszcze nadchodzących zawodów. Lista odświeża się automatycznie."
 },
-"to_top": "Na górę"
+"to_top": "Na górę",
+"wx_aria": "Pogoda"
 },
 "de": {
 "title": "LZ1REB – Amateurfunk, Elektronik und kreative Technik",
@@ -537,7 +539,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Bulgarische Contests (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Noch keine anstehenden Contests geladen. Die Liste aktualisiert sich automatisch."
 },
-"to_top": "Nach oben"
+"to_top": "Nach oben",
+"wx_aria": "Wetter"
 },
 "fr": {
 "title": "LZ1REB – Radioamateurisme, électronique et technologies créatives",
@@ -716,7 +719,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Concours bulgares (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Aucun concours à venir chargé pour le moment. La liste s’actualise automatiquement."
 },
-"to_top": "Retour en haut"
+"to_top": "Retour en haut",
+"wx_aria": "Météo"
 },
 "pt": {
 "title": "LZ1REB – Radioamadorismo, eletrónica e tecnologia criativa",
@@ -895,7 +899,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Concursos búlgaros (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Ainda não há concursos carregados. A lista atualiza-se automaticamente."
 },
-"to_top": "Voltar ao topo"
+"to_top": "Voltar ao topo",
+"wx_aria": "Tempo"
 },
 "es": {
 "title": "LZ1REB – Radioafición, electrónica y tecnología creativa",
@@ -1074,7 +1079,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Concursos búlgaros (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Aún no se han cargado concursos próximos. La lista se actualiza automáticamente."
 },
-"to_top": "Volver arriba"
+"to_top": "Volver arriba",
+"wx_aria": "El tiempo"
 },
 "it": {
 "title": "LZ1REB – Radioamatore, elettronica e tecnologia creativa",
@@ -1253,7 +1259,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Contest bulgari (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Nessun contest in programma ancora caricato. L’elenco si aggiorna automaticamente."
 },
-"to_top": "Torna su"
+"to_top": "Torna su",
+"wx_aria": "Meteo"
 },
 "el": {
 "title": "LZ1REB – Ραδιοερασιτεχνισμός, ηλεκτρονικά και δημιουργική τεχνολογία",
@@ -1432,7 +1439,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Βουλγαρικοί διαγωνισμοί (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Δεν έχουν φορτωθεί ακόμη επερχόμενοι διαγωνισμοί. Η λίστα ανανεώνεται αυτόματα."
 },
-"to_top": "Επιστροφή στην κορυφή"
+"to_top": "Επιστροφή στην κορυφή",
+"wx_aria": "Καιρός"
 },
 "tr": {
 "title": "LZ1REB – Amatör telsizcilik, elektronik ve yaratıcı teknoloji",
@@ -1611,7 +1619,8 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Bulgar yarışmaları (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Yaklaşan yarışma henüz yüklenmedi. Liste otomatik yenilenir."
 },
-"to_top": "Başa dön"
+"to_top": "Başa dön",
+"wx_aria": "Hava durumu"
 },
 "ro": {
 "title": "LZ1REB – Radioamatorism, electronică și tehnologie creativă",
@@ -1790,6 +1799,7 @@ window.I18N={
 "Bulgarian contests (BFRA) →": "Concursuri bulgare (BFRA) →",
 "No upcoming contests loaded yet. The list refreshes automatically.": "Încă nu s-au încărcat concursuri viitoare. Lista se actualizează automat."
 },
-"to_top": "Înapoi sus"
+"to_top": "Înapoi sus",
+"wx_aria": "Vremea"
 }
 };
