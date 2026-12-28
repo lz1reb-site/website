@@ -15,7 +15,7 @@ it:{ti:"Stazione Spaziale Internazionale",sub:"Posizione e orbita in diretta",la
 el:{ti:"Διεθνής Διαστημικός Σταθμός",sub:"Ζωντανή θέση και τροχιά",lat:"Γεωγραφικό πλάτος",lon:"Γεωγραφικό μήκος",alt:"Ύψος",vel:"Ταχύτητα",vis:"Φωτισμός",v_daylight:"Στο φως του ήλιου",v_eclipsed:"Στη σκιά της Γης",v_visible:"Ορατός από το έδαφος",over:"Πετάει πάνω από",land:"Ξηρά",sea:"Νερό",dist:"Απόσταση από εσάς",abv:"Πάνω από τον ορίζοντά σας",blw:"Κάτω από τον ορίζοντά σας",per:"Περίοδος τροχιάς",perv:"92,9 λεπτά",orb:"Τροχιές ανά ημέρα",follow:"Ακολούθηση ISS",hint:"Σύρετε για να γυρίσετε τη Γη",tp:"Τελευταία 45 λεπτά",tf:"Επόμενα 90 λεπτά",me:"Εσείς",live:"LIVE",off:"Δεν φορτώνουν τα δεδομένα. Νέα προσπάθεια…",upd:"Ενημερώθηκε",inc:"Κλίση τροχιάς"},
 tr:{ti:"Uluslararası Uzay İstasyonu",sub:"Canlı konum ve yörünge",lat:"Enlem",lon:"Boylam",alt:"Yükseklik",vel:"Hız",vis:"Aydınlanma",v_daylight:"Güneş ışığında",v_eclipsed:"Dünya'nın gölgesinde",v_visible:"Yerden görülebilir",over:"Üzerinden geçiyor",land:"Kara",sea:"Su",dist:"Size uzaklık",abv:"Ufkunuzun üzerinde",blw:"Ufkunuzun altında",per:"Yörünge periyodu",perv:"92,9 dk",orb:"Günlük tur sayısı",follow:"ISS'yi takip et",hint:"Küreyi döndürmek için sürükleyin",tp:"Son 45 dk",tf:"Sonraki 90 dk",me:"Siz",live:"CANLI",off:"Canlı veri alınamıyor. Yeniden deneniyor…",upd:"Güncellendi",inc:"Yörünge eğimi"},
 ro:{ti:"Stația Spațială Internațională",sub:"Poziție și orbită în direct",lat:"Latitudine",lon:"Longitudine",alt:"Altitudine",vel:"Viteză",vis:"Iluminare",v_daylight:"În lumina soarelui",v_eclipsed:"În umbra Pământului",v_visible:"Vizibilă de la sol",over:"Zboară deasupra",land:"Uscat",sea:"Apă",dist:"Distanța față de tine",abv:"Deasupra orizontului tău",blw:"Sub orizontul tău",per:"Perioada orbitei",perv:"92,9 min",orb:"Orbite pe zi",follow:"Urmărește ISS",hint:"Trage pentru a roti globul",tp:"Ultimele 45 min",tf:"Următoarele 90 min",me:"Tu",live:"LIVE",off:"Date live indisponibile. Reîncerc…",upd:"Actualizat",inc:"Înclinarea orbitei"}};
-var ME=null;
+var ME=null,SKEW=0;function nowMs(){return Date.now()+SKEW}
 function loadGeo(){var c=lsGet("lz-geo");if(c&&c.g&&Date.now()-c.t<6*36e5){ME=c.g;return}
   if(window.ISS_DEMO){ME={lat:42.7,lon:23.3};return}
   function save(g){ME=g;try{localStorage.setItem("lz-geo",JSON.stringify({t:Date.now(),g:g}))}catch(e){}stats()}
@@ -87,7 +87,7 @@ function trackPath(ctx,t0,t1,step,R,cxm,cym){
     var X=cxm+q.x*R,Y=cym-q.y*R;if(!open){ctx.moveTo(X,Y);open=true}else ctx.lineTo(X,Y);n++}
   ctx.stroke()}
 function draw(){
-  if(!cv)return;var c=cx,S=cv.width,dpr=cv.dpr,R=S/2*.86,m=S/2,now=Date.now();
+  if(!cv)return;var c=cx,S=cv.width,dpr=cv.dpr,R=S/2*.86,m=S/2,now=nowMs();
   c.clearRect(0,0,S,S);
   /* atmosphere glow */
   var g=c.createRadialGradient(m,m,R*.98,m,m,R*1.16);g.addColorStop(0,"rgba(90,170,255,.55)");g.addColorStop(1,"rgba(90,170,255,0)");c.fillStyle=g;c.beginPath();c.arc(m,m,R*1.16,0,7);c.fill();
@@ -116,25 +116,28 @@ function draw(){
       c.font="700 "+13*dpr+"px 'JetBrains Mono',monospace";c.fillStyle="#fff";c.fillText("ISS",sx+14*dpr,sy-10*dpr)}}
   c.restore();dirty=false}
 function loop(){
-  if(A&&follow){var p=at(Date.now()/1000),tl=p.lat*RAD*.6,tn=p.lon*RAD;view.lat+=(tl-view.lat)*.06;var dl=wrap((tn-view.lon)/RAD)*RAD;view.lon+=dl*.06;dirty=true}
+  if(A&&follow){var p=at(nowMs()/1000),tl=p.lat*RAD*.6,tn=p.lon*RAD;view.lat+=(tl-view.lat)*.06;var dl=wrap((tn-view.lon)/RAD)*RAD;view.lon+=dl*.06;dirty=true}
   draw();
   requestAnimationFrame(loop)}
 
 /* ----- data ----- */
 var last=0,failed=0;
 function fetchFix(){
-  var t=Math.floor(Date.now()/1000);
-  if(window.ISS_DEMO){if(!A)anchor(t,28*RAD,24*RAD,28.2*RAD,24.2*RAD,{alt:421,vel:27580,vis:"daylight",fp:4560});last=Date.now();stats();return}
-  fetch(API+"/positions?timestamps="+t+","+(t+20)+"&units=kilometers",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-    if(!j||!j[0]||j.length<2)throw 0;
-    var a=j[0],b=j[1];anchor(a.timestamp,a.latitude*RAD,a.longitude*RAD,b.latitude*RAD,b.longitude*RAD,{alt:a.altitude,vel:a.velocity,vis:a.visibility,fp:a.footprint});
-    failed=0;last=Date.now();$("off").hidden=true;stats()}).catch(function(){failed++;if(!A)$("off").hidden=false})}
+  if(window.ISS_DEMO){if(!A)anchor(Math.floor(Date.now()/1000),28*RAD,24*RAD,28.2*RAD,24.2*RAD,{alt:421,vel:27580,vis:"daylight",fp:4560});last=Date.now();stats();return}
+  var t1=Date.now();
+  fetch(API+"?units=kilometers",{cache:"no-store"}).then(function(r){return r.json()}).then(function(a){
+    if(!a||a.latitude==null||!a.timestamp)throw 0;
+    var lat=Date.now()-t1;SKEW=a.timestamp*1000+lat/2-Date.now();
+    return fetch(API+"/positions?timestamps="+(a.timestamp+20)+"&units=kilometers",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j[0])throw 0;var b=j[0];
+      anchor(a.timestamp,a.latitude*RAD,a.longitude*RAD,b.latitude*RAD,b.longitude*RAD,{alt:a.altitude,vel:a.velocity,vis:a.visibility,fp:a.footprint});
+      failed=0;last=Date.now();$("off").hidden=true;stats()})}).catch(function(){failed++;if(!A)$("off").hidden=false})}
 function fmtC(v,pos,neg){return Math.abs(v).toFixed(2)+"° "+(v>=0?pos:neg)}
 function nf(v){return Math.round(v).toLocaleString(lang())}
 function dist(a,b,c,d){a*=RAD;b*=RAD;c*=RAD;d*=RAD;var x=Math.sin((c-a)/2)**2+Math.cos(a)*Math.cos(c)*Math.sin((d-b)/2)**2;return 2*6371*Math.asin(Math.sqrt(x))}
 function stats(){
   if(!A){return}
-  var p=at(Date.now()/1000),h="",tiles=[];
+  var p=at(nowMs()/1000),h="",tiles=[];
   var vis=A.vis||"daylight",me=ME;
   tiles.push([t("lat"),fmtC(p.lat,"N","S")],[t("lon"),fmtC(p.lon,"E","W")],[t("alt"),nf(A.alt||420)+" km"],[t("vel"),nf(A.vel||27600)+" km/h"],[t("vis"),t("v_"+vis)||vis],[t("over"),isLand(p.lat,p.lon)?t("land"):t("sea")]);
   if(me){var dk=dist(p.lat,p.lon,me.lat,me.lon),hz=Math.acos(6371/(6371+(A.alt||420)))*6371;tiles.push([t("dist"),nf(dk)+" km",dk<hz?t("abv"):t("blw"),dk<hz])}
@@ -154,5 +157,6 @@ window.initISS=function(){
   $("fol").onclick=function(){follow=true;$("fol").classList.add("on")};$("fol").classList.add("on");
   loadGeo();labels();fetchFix();setInterval(function(){if(!document.hidden)fetchFix()},30000);setInterval(function(){if(A)stats()},1000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-last>30000)fetchFix()});
+  if(window.ISS_DEMO)$("demo").hidden=false;
   requestAnimationFrame(loop)};
 })();

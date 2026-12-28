@@ -38,6 +38,7 @@ a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",ui-monos
 .dl li{display:grid;grid-template-columns:minmax(52px,.7fr) 28px 44px 34px minmax(60px,2fr) 34px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem;font-variant-numeric:tabular-nums}
 .dl li:first-child{border-top:0}.dl .dn{font-weight:500;text-transform:capitalize}.dl .pp{color:#2b86d6;font-size:.8rem;text-align:right}.dl .lo{color:var(--mut);text-align:right}.dl .hi{font-weight:600;text-align:right}
 .dl .rg{height:6px;border-radius:3px;background:var(--line);position:relative}.dl .rg i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#4aa3ff,#ffb020)}
+.demo{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;background:rgba(255,176,32,.18);border:1px solid rgba(255,176,32,.6);color:#ffd9a0;border-radius:12px;padding:8px 12px;font-size:.8rem}
 .note{color:var(--mut);font-size:.8rem;text-align:center;margin-top:8px}
 .loading{padding:40px 0;color:var(--mut);text-align:center}
 @media(max-width:520px){.dl li{grid-template-columns:minmax(44px,.8fr) 24px 38px 30px minmax(40px,1.4fr) 30px;gap:6px;font-size:.84rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -111,6 +112,7 @@ h1{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.1;margin:0 0 .3em;letter-spa
       <div class="leg mono"><span><i class="d"></i><em id="lg1" style="font-style:normal"></em></span><span><i></i><em id="lg2" style="font-style:normal"></em></span><span><i class="m"></i><em id="lg3" style="font-style:normal"></em></span></div>
       <div class="hint mono" id="hint"></div>
       <div class="off mono" id="off" hidden></div>
+      <div class="demo mono" id="demo" hidden>DEMO · not the real position</div>
     </div>
     <div><div class="sg" id="sg"></div><p class="note mono">wheretheiss.at · NORAD 25544</p></div>
   </div>
