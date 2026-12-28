@@ -17,14 +17,12 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.wp-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .back{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;font-weight:500;transition:border-color .25s,color .25s}.back:hover,.back:focus-visible{border-color:var(--ac);color:var(--ac);outline:none}
-.logo{font-weight:700;letter-spacing:.08em}.logo b{color:var(--ac)}
 .wp{max-width:1280px;margin:0 auto;padding:36px max(18px,env(safe-area-inset-right,0px)) 80px max(18px,env(safe-area-inset-left,0px))}
 .wp h1{margin:0 0 4px;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15;text-wrap:balance}
 .wp .sub{margin:0 0 28px;color:var(--mut);font-size:.95rem}
 .wg{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media(min-width:1000px){.wg{grid-template-columns:minmax(0,460px) minmax(0,1fr)}.wl{position:sticky;top:84px}}
+@media(min-width:1000px){.wg{grid-template-columns:minmax(0,460px) minmax(0,1fr)}.wl{position:sticky;top:130px}}
 .wl,.wr{display:flex;flex-direction:column;gap:20px;min-width:0}
 .wl .wx,.wl .glx{width:100%}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;min-width:0}
@@ -44,10 +42,42 @@ a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",ui-monos
 .note{color:var(--mut);font-size:.8rem;text-align:center;margin-top:8px}
 .loading{padding:40px 0;color:var(--mut);text-align:center}
 @media(max-width:520px){.dl li{grid-template-columns:minmax(44px,.8fr) 24px 38px 30px minmax(40px,1.4fr) 30px;gap:6px;font-size:.84rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+header{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+nav{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+nav.hide{transform:translateY(-140%)}
+.logo{font-weight:700;letter-spacing:.08em;margin-right:12px}.logo b{color:var(--ac)}
+.links{display:flex;position:relative}
+.links a{padding:8px 12px;border-radius:999px;font-size:.9rem;color:var(--mut);position:relative;z-index:1;transition:color .3s;white-space:nowrap}
+.links a.on,.links a:hover{color:var(--tx)}
+.pill{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;font-size:1rem}
+.burger{display:none}
+.lnav{pointer-events:auto;position:relative;display:flex;align-items:center;gap:2px;padding:3px;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lnav::-webkit-scrollbar{display:none}nav.hide~.lnav{transform:translateY(calc(-100% - 120px))}
+.lpill{position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.lgb{position:relative;z-index:1;flex:none;font:inherit;font-size:.72rem;letter-spacing:.08em;padding:5px 10px;border:0;border-radius:999px;background:transparent;color:var(--mut);cursor:pointer;transition:color .3s}
+.lgb:hover,.lgb.on{color:var(--tx)}.lgb.on{font-weight:700}.lgb:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.ib{position:relative;z-index:70}
+@media(max-width:1100px){
+nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2,var(--bg));width:calc(100% - 24px);justify-content:space-between}
+.links{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:var(--bg);transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.links.open{transform:none}.links a{font-size:1.8rem;color:var(--tx)}.pill{display:none}
+.burger{display:block}.lnav{width:calc(100% - 24px)}}
+main.wp{padding-top:calc(118px + env(safe-area-inset-top,0px))!important}
+.back{display:none}
 </style>
 </head>
 <body>
-<header class="wp-top"><a class="logo mono" href="index.html" aria-label="LZ1REB">LZ<b>1</b>REB</a><a class="back" id="back" href="index.html">← LZ1REB</a></header>
+<header><nav id="nav">
+  <a class="logo mono" href="index.html">LZ<b>1</b>REB</a>
+  <div class="links" id="links">
+    <a href="index.html#about" data-n="about">About</a><a href="index.html#projects" data-n="projects">Projects</a><a href="index.html#gallery" data-n="gallery">Gallery</a><a href="index.html#shack" data-n="shack">Shack</a><a href="index.html#news" data-n="news">News</a><a href="index.html#ref" data-n="ref">Reference</a><a href="index.html#locator" data-n="loc">Map</a><a href="index.html#notes" data-n="notes">Notes</a><a href="index.html#contact" data-n="contact">Contact</a>
+  </div>
+  <button class="ib" id="theme" type="button" aria-label="Toggle theme">◐</button>
+  <button class="ib burger" id="burger" type="button" aria-label="Menu">☰</button>
+</nav>
+<div class="lnav mono" id="lnav" role="group" aria-label="Language / Език"></div></header>
+<a class="back" id="back" href="index.html" hidden>← LZ1REB</a>
 <main class="wp">
   <h1 id="ttl">Weather &amp; radio conditions</h1>
   <p class="sub mono" id="sub"></p>
@@ -72,5 +102,38 @@ document.documentElement.lang=l})();
 <script src="weather.js"></script>
 <script src="wxpage.js"></script>
 <script>initWeather(function(f){window.__wxHook=f});initWeatherPage();</script>
+<script>
+(function(){
+var NB={about:"За мен",projects:"Проекти",gallery:"Галерия",shack:"Радиостанция",news:"Новини",ref:"Справочник",loc:"Карта",notes:"Бележки",contact:"Контакти"},
+NE={about:"About",projects:"Projects",gallery:"Gallery",shack:"Shack",news:"News",ref:"Reference",loc:"Map",notes:"Notes",contact:"Contact"},
+AR={bg:["Смени темата","Меню"],en:["Toggle theme","Menu"]};
+function nv(l,k){if(l==="bg")return NB[k];var d=window.I18N&&I18N[l];return(d&&d["nav_"+k])||NE[k]}
+function $(s){return document.querySelector(s)}
+var lnav=$("#lnav"),lp=document.createElement("span");lp.className="lpill";lnav.appendChild(lp);
+function lmv(b){b=b||$("#lnav .lgb.on");if(!b)return;lp.style.left=b.offsetLeft+"px";lp.style.width=b.offsetWidth+"px";
+ var x=b.offsetLeft-(lnav.clientWidth-b.offsetWidth)/2;if(lnav.scrollWidth>lnav.clientWidth)lnav.scrollLeft=Math.max(0,x)}
+function apply(l,save){
+ document.documentElement.lang=l;
+ try{localStorage.setItem("lz-lnow",l);if(save)localStorage.setItem("lz1reb-lang",l)}catch(e){}
+ document.querySelectorAll("[data-n]").forEach(function(a){a.textContent=nv(l,a.getAttribute("data-n"))});
+ var d=window.I18N&&I18N[l];
+ $("#theme").setAttribute("aria-label",l==="bg"?AR.bg[0]:(d&&d.aria_theme)||AR.en[0]);
+ $("#burger").setAttribute("aria-label",l==="bg"?AR.bg[1]:(d&&d.aria_menu)||AR.en[1]);
+ document.querySelectorAll("#lnav .lgb").forEach(function(b){var on=b.dataset.l===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ setTimeout(lmv,60);
+ if(window.__wxHook)window.__wxHook();
+ if(window.WXDATA)document.dispatchEvent(new CustomEvent("wx:data",{detail:window.WXDATA}));
+}
+window.__wpApply=apply;
+(window.LANGS||[["en","EN","English"],["bg","BG","Български"]]).forEach(function(L){var b=document.createElement("button");b.type="button";b.className="lgb";b.dataset.l=L[0];b.textContent=L[1];b.title=L[2];b.setAttribute("aria-label",L[2]);b.setAttribute("lang",L[0]);
+ b.onclick=function(){apply(L[0],true)};b.onmouseenter=function(){lmv(b)};lnav.appendChild(b)});
+lnav.addEventListener("mouseleave",function(){lmv()});
+$("#theme").onclick=function(){var r=document.documentElement,c=r.getAttribute("data-theme")||"light";r.setAttribute("data-theme",c==="dark"?"light":"dark")};
+$("#burger").onclick=function(){$("#links").classList.toggle("open")};
+document.querySelectorAll("#links a").forEach(function(a){a.addEventListener("click",function(){$("#links").classList.remove("open")})});
+window.addEventListener("load",function(){apply(document.documentElement.lang||"en",false)});
+window.addEventListener("resize",function(){lmv()});
+})();
+</script>
 </body>
 </html>
