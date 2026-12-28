@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collects amateur-radio news headlines (title, short excerpt, link) and space-weather
 numbers into news.json. Standard library only. Runs from .github/workflows/news.yml."""
-import json, re, sys, html, urllib.request, xml.etree.ElementTree as ET
+import json, re, sys, html, time, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 
@@ -16,7 +16,18 @@ FEEDS = [
 ]
 # Manufacturers rarely publish feeds, so new-model news is found by keyword in every feed above.
 # Matching items get "g": true and show under the "New gear" filter on the site.
-GEAR = re.compile(r"\b(icom|yaesu|kenwood|elecraft|flexradio|flex radio|xiegu|alinco|anytone|baofeng|radioddity|tyt|retevis|qrp labs|sdrplay|airspy|hardrock|expert electronics|sunsdr|apache labs|lab599|munin|zumspot|openrtx|ic-\d{3,4}|ft-\d{2,4}|ts-\d{3,4}|tm-[a-z]?\d{3}|kx[23]|g90|x6100)\b|\b(new|launch(?:es|ed)?|unveil(?:s|ed)?|introduc(?:es|ed)|announc(?:es|ed)|premiere|release[sd]?)\b.{0,60}\b(transceiver|handheld|radio|rig|amplifier|antenna|receiver|sdr)\b", re.I)
+BRAND = re.compile(r"\b(icom|yaesu|kenwood|elecraft|flexradio|flex radio|xiegu|alinco|anytone|baofeng|radioddity|tyt|retevis|qrp labs|sdrplay|airspy|hardrock|expert electronics|sunsdr|apache labs|lab599|munin|zumspot|openrtx|ic-\d{3,4}[a-z]?|ft-\d{2,4}[a-z]?|ts-\d{3,4}|tm-[a-z]?\d{3}|kx[23]|g90|x6100)\b", re.I)
+VERB = re.compile(r"\b(new|launch(?:es|ed)?|unveil(?:s|ed)?|introduc(?:es|ed|ing)|announc(?:es|ed)|premiere|releas(?:es|ed)|debut(?:s|ed)?|ships?|available)\b", re.I)
+PRODUCT = re.compile(r"\b(transceiver|handheld|hf rig|sdr|amplifier|receiver|transmitter|antenna analy[sz]er|vna|dmr radio|walkie)\b", re.I)
+
+def is_gear(title, summary=""):
+    """New-equipment news: a brand/model in the title, a brand in the text next to a launch word, or a launch word next to a product type in the title."""
+    if BRAND.search(title):
+        return True
+    if BRAND.search(summary) and VERB.search(title + " " + summary[:200]):
+        return True
+    return bool(VERB.search(title) and PRODUCT.search(title))
+
 # Bulgarian sources: (name, feed to try first, page to scrape if there is no working feed, link regex, language).
 # The link regex must capture the article path/URL in group 1.
 SITES = [
@@ -26,9 +37,18 @@ SITES = [
 PER_FEED, TOTAL = 15, 80
 UA = {"User-Agent": "lz1reb.com news collector (+https://lz1reb.com)"}
 
+UA2 = {"User-Agent": "Mozilla/5.0 (compatible; lz1reb-news/1.0; +https://lz1reb.com)", "Accept": "*/*"}
+
 def get(url, timeout=25):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read()
+    last = None
+    for n, h in enumerate((UA, UA2, UA2)):  # a few sites drop the connection on the first try or on an unusual agent
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            time.sleep(2 * n)
+    raise last
 
 def clean(s, n=None):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
@@ -79,7 +99,7 @@ def parse_feed(data, source, lang):
                     "d": (d or datetime.now(timezone.utc)).strftime("%Y-%m-%d"),
                     "ts": (d or datetime.now(timezone.utc)).isoformat(timespec="minutes"),
                     "x": clean(body, 220)})
-        if GEAR.search(out[-1]["t"] + " " + out[-1]["x"]):
+        if is_gear(out[-1]["t"], out[-1]["x"]):
             out[-1]["g"] = True
         if len(out) >= PER_FEED:
             break
@@ -215,6 +235,11 @@ def main():
         seen.add(i["u"])
         merged.append(i)
     merged = merged[:TOTAL]
+    for i in merged:  # re-check old items too, so a tightened rule also fixes earlier flags
+        if is_gear(i["t"], i.get("x", "")):
+            i["g"] = True
+        else:
+            i.pop("g", None)
     prop = space_weather() or old.get("prop", {})
     new = {"items": merged, "prop": prop}
     if new["items"] == old.get("items") and new["prop"] == old.get("prop"):
