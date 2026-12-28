@@ -28,17 +28,19 @@ function seq(text,o,cb,done){stopSeq();var c=AC();if(!c)return null;var s=Math.m
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function pat(code){var s=el("span","mp");code.split("").forEach(function(x){s.appendChild(el("i",x==="."?"dd":"dl"))});return s}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
-var S={c:+ls("lz-mc")||18,s:+ls("lz-ms")||12,f:+ls("lz-mf")||600,alpha:ls("lz-ma")||"lat",n:+ls("lz-mn")||5};
+var S={c:+ls("lz-mc")||18,s:+ls("lz-ms")||12,f:+ls("lz-mf")||600,alpha:"lat",n:+ls("lz-mn")||5};
 function save(){ls("lz-mc",S.c);ls("lz-ms",S.s);ls("lz-mf",S.f);ls("lz-ma",S.alpha);ls("lz-mn",S.n)}
-function build(){var host=document.getElementById("pcb");if(!host)return;stopSeq();var bg=document.documentElement.lang==="bg",T=function(e,b){return bg?b:e};host.innerHTML="";
+function build(){var host=document.getElementById("pcb");if(!host)return;stopSeq();var bg=document.documentElement.lang==="bg";S.alpha=bg?"cyr":"lat";var T=function(e,b){return bg?b:e};host.innerHTML="";
   /* ---- tables ---- */
   var h1=el("h3","mh",T("Morse code","Морзова азбука"));host.appendChild(h1);
   host.appendChild(el("p","lead sm",T("Press any character to hear it. A dash is three times as long as a dot.","Натисни знак, за да го чуеш. Тирето е три пъти по-дълго от точката.")));
   var tw=el("div","tws");
   function grid(title,groups){var box=el("div","tw mbox");box.appendChild(el("div","mt",title));groups.forEach(function(g){if(g[0])box.appendChild(el("div","ms",g[0]));var gr=el("div","mg");g[1].forEach(function(ch){var b=el("button","mc");b.type="button";b.setAttribute("aria-label",ch+" "+ALL[ch]);b.appendChild(el("b",null,ch));b.appendChild(pat(ALL[ch]));b.onclick=function(){seq(ch,S,null)};gr.appendChild(b)});box.appendChild(gr)});return box}
   var L=("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?/=+-@()'\"").split("");
-  tw.appendChild(grid(T("Latin","Латиница"),[[T("Letters","Букви"),L.slice(0,26)],[T("Digits","Цифри"),L.slice(26,36)],[T("Punctuation","Препинателни знаци"),L.slice(36)]]));
-  tw.appendChild(grid(T("Cyrillic","Кирилица"),[[T("Bulgarian letters","Български букви"),Object.keys(CYR)]]));
+  var dg=L.slice(26,36),pn=L.slice(36);
+  if(bg)tw.appendChild(grid("Кирилица",[["Български букви",Object.keys(CYR)],["Цифри",dg],["Препинателни знаци",pn]]));
+  else tw.appendChild(grid("Latin",[["Letters",L.slice(0,26)],["Digits",dg],["Punctuation",pn]]));
+  tw.classList.add("mone");
   host.appendChild(tw);
   /* ---- abbreviations ---- */
   host.appendChild(el("h3","mh",T("Abbreviations used in CW","Съкращения в морза")));
@@ -59,7 +61,6 @@ function build(){var host=document.getElementById("pcb");if(!host)return;stopSeq
   cfg.appendChild(slider(T("Character speed","Скорост на знаците"),"m_c",8,35,S.c," WPM",function(v){S.c=v;if(S.s>v){S.s=v;var e=document.getElementById("m_s");e.value=v;e.previousSibling.lastChild.textContent=v+" WPM"}save()}));
   cfg.appendChild(slider(T("Effective speed (gaps)","Ефективна скорост (паузи)"),"m_s",4,35,Math.min(S.s,S.c)," WPM",function(v){S.s=v;save()}));
   cfg.appendChild(slider(T("Tone","Тон"),"m_f",400,1000,S.f," Hz",function(v){S.f=v;save()}));
-  var al=el("label","cf");al.appendChild(el("span",null,T("Alphabet","Азбука")));var sel=el("select");sel.id="m_a";[["lat",T("Latin","Латиница")],["cyr",T("Cyrillic","Кирилица")]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];sel.appendChild(op)});sel.value=S.alpha;sel.onchange=function(){S.alpha=sel.value;S.n=Math.min(S.n,order().length);save();refreshN()};al.appendChild(sel);cfg.appendChild(al);
   var nl=el("label","cf"),nsp=el("span",null,T("Characters learned: ","Научени знаци: ")),nv=el("b");nsp.appendChild(nv);var nin=el("input");nin.type="range";nin.id="m_n";nin.min=2;nl.appendChild(nsp);nl.appendChild(nin);cfg.appendChild(nl);
   function order(){return S.alpha==="cyr"?KOCH_C:KOCH_L}
   function set(){return order().slice(0,S.n)}
@@ -89,7 +90,7 @@ function build(){var host=document.getElementById("pcb");if(!host)return;stopSeq
   function next(){tgt=set()[Math.floor(Math.random()*S.n)];fb.textContent="";seq(tgt,S,null)}
   b2.onclick=function(){next()};b2r.onclick=function(){if(tgt)seq(tgt,S,null);else next()};
   function drawAns(){ans.innerHTML="";set().forEach(function(ch){var b=el("button","mc",null);b.type="button";b.appendChild(el("b",null,ch));b.onclick=function(){if(!tgt){next();return}sn++;if(ch===tgt){sc++;streak++;fb.innerHTML="";fb.appendChild(el("div","mnote",T("Correct!","Вярно!")+" "+tgt+" "));fb.lastChild.appendChild(pat(ALL[tgt]));var t=tgt;tgt="";setTimeout(next,700)}else{streak=0;fb.innerHTML="";var d=el("div","mnote bad",T("Not quite. It was ","Не точно. Беше ")+tgt+" ");d.appendChild(pat(ALL[tgt]));fb.appendChild(d);var t2=tgt;setTimeout(function(){seq(t2,S,null)},600)}st2.textContent=T("Score: ","Резултат: ")+sc+"/"+sn+"  ·  "+T("streak ","серия ")+streak};ans.appendChild(b)})}
-  drawAns();nin.addEventListener("input",function(){drawAns();tgt=""});sel.addEventListener("change",function(){drawAns();tgt=""});
+  drawAns();nin.addEventListener("input",function(){drawAns();tgt=""});
   P2.appendChild(r2);P2.appendChild(ans);P2.appendChild(fb);P2.appendChild(st2);tr_.appendChild(P2);
   /* send with a key */
   var P3=el("div","mp3");P3.hidden=true;panes.send=P3;

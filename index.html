@@ -159,7 +159,7 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 .mod:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 20px 50px -28px var(--ac)}
 .mod .pic{aspect-ratio:16/11;background:var(--bg2);display:grid;place-items:center;border-bottom:1px solid var(--line);padding:8px}
 .mod .pic svg,.mod .pic img{width:100%;height:100%;object-fit:contain;display:block}
-.tws{display:grid;grid-template-columns:3fr 2fr;gap:18px;margin-top:22px;align-items:start}.tws .tw{margin-top:0;min-width:0}@media(max-width:820px){.tws{grid-template-columns:1fr}}
+.tws{display:grid;grid-template-columns:3fr 2fr;gap:18px;margin-top:22px;align-items:start}.tws .tw{margin-top:0;min-width:0}.tws.one{grid-template-columns:minmax(0,520px)}.tws.mone{grid-template-columns:minmax(0,1fr)}@media(max-width:820px){.tws{grid-template-columns:1fr}}
 .pt th small{display:block;text-transform:none;letter-spacing:0;font-size:.68rem;font-weight:400;margin-top:3px;opacity:.85}
 .tw{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .pt{width:100%;border-collapse:collapse;font-size:.95rem;min-width:0}.pt th{text-align:left;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -335,11 +335,11 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
     <div class="mods" id="ants"></div>
   </div>
   <div id="pf" role="tabpanel" aria-labelledby="tab-pf" hidden>
-    <p class="lead sm" data-i18n="ph_p">The ITU phonetic alphabet for spelling callsigns, and the Bulgarian names that may be used only between Bulgarian radio amateurs. Type a callsign or a name to see it spelled.</p>
+    <p class="lead sm" data-i18n="ph_p">The ITU phonetic alphabet for spelling callsigns. Type a callsign or a name to see it spelled.</p>
     <div class="spl"><input class="inp" id="phq" type="text" value="LZ1REB" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Text to spell" data-i18n-aria="ph_aria" placeholder="LZ1REB" data-i18n-ph="ph_ph"><div class="spo" id="pho" aria-live="polite"></div></div>
-    <div class="tws">
-      <div class="tw"><table class="pt"><thead><tr><th data-i18n="ph_lat">Latin</th><th data-i18n="ph_itu">ITU word</th><th data-i18n="ph_pr">Pronounced</th></tr></thead><tbody id="pht"></tbody></table></div>
-      <div class="tw"><table class="pt"><thead><tr><th data-i18n="ph_cy">Cyrillic</th><th><span data-i18n="ph_bgn">Bulgarian name</span><small data-i18n="ph_bgs">(only between Bulgarian amateurs)</small></th></tr></thead><tbody id="phk"></tbody></table></div>
+    <div class="tws" id="phw">
+      <div class="tw" id="phl"><table class="pt"><thead><tr><th data-i18n="ph_lat">Latin</th><th data-i18n="ph_itu">ITU word</th></tr></thead><tbody id="pht"></tbody></table></div>
+      <div class="tw" id="phc"><table class="pt"><thead><tr><th data-i18n="ph_cy">Cyrillic</th><th><span data-i18n="ph_bgn">Bulgarian name</span><small data-i18n="ph_bgs">(only between Bulgarian amateurs)</small></th></tr></thead><tbody id="phk"></tbody></table></div>
     </div>
   </div>
   <div id="pc" role="tabpanel" aria-labelledby="tab-pc" hidden><div id="pcb"></div></div>
@@ -448,7 +448,7 @@ co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"><
 fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
 lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
 ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от ",
-nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_ref:"Справочник",rf_tf:"Фонетична азбука",rf_tc:"Морзова азбука",ph_p:"Международната фонетична азбука (ITU) за предаване на позивни и българските имена, допустими само при връзка между български радиолюбители. Въведи позивна или име и виж как се изписва.",ph_aria:"Текст за изписване",ph_ph:"LZ1REB",ph_lat:"Латиница",ph_itu:"Поясняваща дума",ph_pr:"Произнасяне",ph_cy:"Кирилица",ph_bgn:"Българско име",ph_bgs:"(само между български радиолюбители)",rf_tag:"// справочник",rf_h:"Справочник",rf_p:"Това, което най-често търся: готовите модули за проекти, видовете антени с калкулатор, фонетичната и морзовата азбука.",rf_tm:"Модули",rf_ta:"Антени",an_calc:"Калкулатор",an_calc_x:"Скрий калкулатора",an_band:"Диапазон",an_bad:"Въведи положителни числа.",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите. Натисни „Калкулатор“ на картата, за да получиш размерите за твоята честота. Рисунките са опростени; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
+nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_ref:"Справочник",rf_tf:"Фонетична азбука",rf_tc:"Морзова азбука",ph_p:"Българските имена за буквите, допустими само при връзка между български радиолюбители. Въведи позивна или име и виж как се изписва.",ph_aria:"Текст за изписване",ph_ph:"LZ1REB",ph_lat:"Латиница",ph_itu:"Поясняваща дума",ph_pr:"Произнасяне",ph_cy:"Кирилица",ph_bgn:"Българско име",ph_bgs:"(само между български радиолюбители)",rf_tag:"// справочник",rf_h:"Справочник",rf_p:"Това, което най-често търся: готовите модули за проекти, видовете антени с калкулатор, фонетичната и морзовата азбука.",rf_tm:"Модули",rf_ta:"Антени",an_calc:"Калкулатор",an_calc_x:"Скрий калкулатора",an_band:"Диапазон",an_bad:"Въведи положителни числа.",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите. Натисни „Калкулатор“ на картата, за да получиш размерите за твоята честота. Рисунките са опростени; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
 md_tag:"// модули",md_h:"Популярни модули",md_p:"Готовите платки, които радиолюбителите и майсторите ползват почти във всеки проект: какво представлява всяка и за какво служи. Рисунките са опростени и не са в мащаб.",md_ph:"Търси модул…",md_ph_aria:"Търси в модулите",md_mcu:"Платки",md_radio:"Радио",md_sens:"Сензори",md_ui:"Дисплеи и управление",md_pwr:"Захранване",md_use:"Типично приложение",md_empty:"Няма модули по това търсене.",
 lc_tag:"// локатор",lc_h:"Къде съм на картата",
 lc_p:"Азимутална карта с център моя локатор: разстояние и посока към известни DX места, и калкулатор за всяка станция, с която си работил.",
@@ -693,14 +693,15 @@ function mkCat(cfg){
   return render}
 mkCat({box:"#mods",data:"MODS",pre:"md_",empty:"md_empty",filt:"#mf",inp:"#mq"});
 mkCat({box:"#ants",data:"ANTS",pre:"an_",empty:"an_empty",filt:"#af",inp:"#aq",calc:true});
-function renderPhon(){var P=window.PHON;if(!P||!$("#pht"))return;var tb=$("#pht"),tk=$("#phk");tb.innerHTML="";tk.innerHTML="";
+function renderPhon(){var P=window.PHON;if(!P||!$("#pht"))return;var bg=lang==="bg",tb=$("#pht"),tk=$("#phk");tb.innerHTML="";tk.innerHTML="";
+  $("#phl").hidden=bg;$("#phc").hidden=!bg;$("#phw").classList.add("one");
   function row(box,cells){var r=document.createElement("tr");cells.forEach(function(c){var td=document.createElement("td");td.textContent=c;r.appendChild(td)});box.appendChild(r)}
-  P.rows.forEach(function(r){if(r[0])row(tb,[r[0],r[1],r[2]]);if(r[3])row(tk,[r[3],r[4]])});spell()}
-function spell(){var o=$("#pho"),t=($("#phq").value||"").toUpperCase();o.innerHTML="";if(!window.PHON)return;var L={},K={};PHON.rows.forEach(function(r){if(r[0])L[r[0]]=r;if(r[3])K[r[3]]=r});
-  t.split("").forEach(function(ch){if(ch===" "||ch==="-"){return}var d=document.createElement("div");d.className="sp";var a=document.createElement("b"),b=document.createElement("span"),c=document.createElement("i");a.textContent=ch;
-    if(L[ch]){b.textContent=lang==="bg"?L[ch][2]:L[ch][1];c.textContent=lang==="bg"?L[ch][1]:L[ch][2]}else if(K[ch]){b.textContent=K[ch][4];c.textContent=" "}else{b.textContent=ch;c.textContent=" "}
+  P.rows.forEach(function(r){if(!bg&&r[0])row(tb,[r[0],r[1]]);if(bg&&r[3])row(tk,[r[3],r[4]])});spell()}
+function spell(){var o=$("#pho"),t=($("#phq").value||"").toUpperCase(),bg=lang==="bg";o.innerHTML="";if(!window.PHON)return;var L={},K={};PHON.rows.forEach(function(r){if(r[0])L[r[0]]=r;if(r[3])K[r[3]]=r});
+  t.split("").forEach(function(ch){if(ch===" "||ch==="-")return;var d=document.createElement("div");d.className="sp";var a=document.createElement("b"),b=document.createElement("span"),c=document.createElement("i");a.textContent=ch;c.textContent=" ";
+    if(bg){var r=K[ch]||L[ch];b.textContent=r?r[4]:ch}else{b.textContent=L[ch]?L[ch][1]:ch}
     d.appendChild(a);d.appendChild(b);d.appendChild(c);o.appendChild(d)})}
-if($("#phq")){$("#phq").oninput=spell;renderPhon();hooks.push(spell)}
+if($("#phq")){$("#phq").oninput=spell;renderPhon();hooks.push(renderPhon)}
 if(window.initMorse)initMorse(function(f){hooks.push(f)});
 $$("#rtabs button").forEach(function(b){b.onclick=function(){$$("#rtabs button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);$("#"+x.dataset.t).hidden=!on})}});
 function refTab(id){var b=$("#rtabs [data-t="+id+"]");if(b)b.click()}
