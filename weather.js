@@ -27,13 +27,13 @@ var SKY={ /* top, bottom, [day,night] */
   8:[["#262b44","#555c78"],["#080a18","#1c2038"]]};
 var IMP={US:1,BS:1,BZ:1,KY:1,LR:1,PW:1,FM:1,MH:1};
 var DEMO=[
-  {city:"London, GB",la:51.5,lo:-0.12,code:1,day:1,t:14,f:12,h:72,w:19,wd:240,cc:"GB",hi:[15,14,13,16,12],lo:[8,7,6,9,5],fc:[1,2,61,0,3],rise:6,set:18},
-  {city:"Sofia, BG",la:42.7,lo:23.3,code:95,day:1,t:24,f:25,h:68,w:34,wd:200,cc:"BG",hi:[24,22,20,23,25],lo:[16,15,13,14,16],fc:[95,80,3,1,0],rise:5.5,set:20},
-  {city:"Oslo, NO",la:59.9,lo:10.75,code:73,day:1,t:-4,f:-9,h:88,w:14,wd:320,cc:"NO",hi:[-2,-3,0,-1,1],lo:[-8,-9,-6,-5,-4],fc:[73,71,3,2,71],rise:9,set:15},
-  {city:"Singapore, SG",la:1.35,lo:103.8,code:82,day:1,t:29,f:35,h:84,w:11,wd:90,cc:"SG",hi:[31,30,31,32,30],lo:[25,25,26,26,25],fc:[82,80,63,2,95],rise:7,set:19},
-  {city:"Reykjavik, IS",la:64.1,lo:-21.9,code:0,day:0,t:1,f:-4,h:79,w:26,wd:10,cc:"IS",hi:[3,2,4,1,2],lo:[-2,-3,-1,-4,-3],fc:[0,1,3,71,2],rise:11,set:15.5},
-  {city:"Beijing, CN",la:39.9,lo:116.4,code:45,day:1,t:7,f:5,h:93,w:5,wd:150,cc:"CN",hi:[9,10,8,11,12],lo:[2,3,1,4,5],fc:[45,3,2,0,0],rise:7,set:17},
-  {city:"Madrid, ES",la:40.4,lo:-3.7,code:2,gl:1,day:1,t:19,f:18,h:41,w:12,wd:280,cc:"ES",hi:[20,21,19,22,23],lo:[9,10,8,11,12],fc:[2,1,0,0,2],rise:7.5,set:18.5}];
+  {city:"London, GB",la:51.5,lg:-0.12,code:1,day:1,t:14,f:12,h:72,w:19,wd:240,cc:"GB",hi:[15,14,13,16,12],lo:[8,7,6,9,5],fc:[1,2,61,0,3],rise:6,set:18},
+  {city:"Sofia, BG",la:42.7,lg:23.3,code:95,day:1,t:24,f:25,h:68,w:34,wd:200,cc:"BG",hi:[24,22,20,23,25],lo:[16,15,13,14,16],fc:[95,80,3,1,0],rise:5.5,set:20},
+  {city:"Oslo, NO",la:59.9,lg:10.75,code:73,day:1,t:-4,f:-9,h:88,w:14,wd:320,cc:"NO",hi:[-2,-3,0,-1,1],lo:[-8,-9,-6,-5,-4],fc:[73,71,3,2,71],rise:9,set:15},
+  {city:"Singapore, SG",la:1.35,lg:103.8,code:82,day:1,t:29,f:35,h:84,w:11,wd:90,cc:"SG",hi:[31,30,31,32,30],lo:[25,25,26,26,25],fc:[82,80,63,2,95],rise:7,set:19},
+  {city:"Reykjavik, IS",la:64.1,lg:-21.9,code:0,day:0,t:1,f:-4,h:79,w:26,wd:10,cc:"IS",hi:[3,2,4,1,2],lo:[-2,-3,-1,-4,-3],fc:[0,1,3,71,2],rise:11,set:15.5},
+  {city:"Beijing, CN",la:39.9,lg:116.4,code:45,day:1,t:7,f:5,h:93,w:5,wd:150,cc:"CN",hi:[9,10,8,11,12],lo:[2,3,1,4,5],fc:[45,3,2,0,0],rise:7,set:17},
+  {city:"Madrid, ES",la:40.4,lg:-3.7,code:2,gl:1,day:1,t:19,f:18,h:41,w:12,wd:280,cc:"ES",hi:[20,21,19,22,23],lo:[9,10,8,11,12],fc:[2,1,0,0,2],rise:7.5,set:18.5}];
 var root,cv,cx,raf=0,W=0,H=0,P=[],st=null,data=null,imp=false,demoI=0,vis=true,RM=false,CLOUDS=[];
 function $(s,r){return(r||document).querySelector(s)}
 function lang(){var l=document.documentElement.lang||"en";return L[l]?l:"en"}
@@ -72,7 +72,7 @@ function demoData(i){
   for(var k=0;k<5;k++)days.push(new Date(n.getTime()+k*864e5).toISOString().slice(0,10));
   function hm(h){var H0=Math.floor(h),M=Math.round((h-H0)*60);return day+"T"+("0"+H0).slice(-2)+":"+("0"+M).slice(-2)}
   var off=0,nowH=s.gl?s.set-.3:s.day?(s.rise+s.set)/2+1.5:(s.set+2.5);
-  return{city:s.city,lat:s.la,lon:s.lo,cc:s.cc,tz:"UTC",off:0,fake:nowH,code:s.code,day:s.day,t:s.t,f:s.f,h:s.h,w:s.w,wd:s.wd,hi:s.hi,lo:s.lo,fc:s.fc,days:days,rise:hm(s.rise),set:hm(s.set),demo:1}}
+  return{city:s.city,lat:s.la,lon:s.lg,cc:s.cc,tz:"UTC",off:0,fake:nowH,code:s.code,day:s.day,t:s.t,f:s.f,h:s.h,w:s.w,wd:s.wd,hi:s.hi,lo:s.lo,fc:s.fc,days:days,rise:hm(s.rise),set:hm(s.set),demo:1}}
 /* ---------- time helpers ---------- */
 function localMs(d){return d.fake!=null?Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z")+d.fake*36e5:Date.now()+d.off*1000}
 function parseL(s){return Date.parse(s+(s.length<=16?":00":"")+"Z")}
@@ -202,8 +202,8 @@ function glDraw(){
   /* sun */
   var sx=px(sp.lon/RAD),sy=py(sp.dec/RAD),sg=c.createRadialGradient(sx,sy,1,sx,sy,22);sg.addColorStop(0,"rgba(255,225,130,.95)");sg.addColorStop(1,"rgba(255,200,60,0)");c.fillStyle=sg;c.fillRect(sx-24,sy-24,48,48);c.fillStyle="#ffe08a";c.beginPath();c.arc(sx,sy,4.5,0,7);c.fill();
   /* visitor pin */
-  if(pin){var x2=px(pin.lon),y2=py(pin.lat),ph=RM?.35:(ms/1200)%1;c.strokeStyle="rgba(255,176,32,"+(1-ph)+")";c.lineWidth=1.6;c.beginPath();c.arc(x2,y2,4+ph*12,0,7);c.stroke();
-    c.fillStyle="#ffb020";c.beginPath();c.arc(x2,y2,4,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke();
+  if(pin){var x2=px(pin.lon),y2=py(pin.lat),ph=RM?.35:(ms/1200)%1;c.strokeStyle="rgba(255,176,32,"+(1-ph)+")";c.lineWidth=2;c.beginPath();c.arc(x2,y2,5+ph*17,0,7);c.stroke();
+    c.fillStyle="#ffb020";c.beginPath();c.arc(x2,y2,5,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke();
     c.font='600 9px "JetBrains Mono",ui-monospace,monospace';c.textAlign=x2>gW-50?"right":"left";c.fillStyle="#fff";c.shadowColor="rgba(0,0,0,.8)";c.shadowBlur=4;c.fillText("QTH",x2+(x2>gW-50?-9:9),y2-7);c.shadowBlur=0}
   var t=gx.querySelector("#glt");if(t){var n=new Date();t.textContent=("0"+n.getUTCHours()).slice(-2)+":"+("0"+n.getUTCMinutes()).slice(-2)+":"+("0"+n.getUTCSeconds()).slice(-2)+" UTC"}}
 function glTick(){if(!gx||gx.hidden||!gvis||document.hidden)return;glDraw();
