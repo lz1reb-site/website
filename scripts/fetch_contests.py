@@ -75,9 +75,40 @@ def world():
             print("world html:", e, file=sys.stderr)
     return out
 
+_D = r"(\d{1,2})\s+([A-Za-z\u0410-\u044f]+)\.?,?\s+(20\d{2})"
+RANGE = re.compile(_D + r"\s*[-\u2013\u2014,]?\s*(\d{1,2}):(\d{2})\s*[-\u2013\u2014]\s*[^\d]{0,30}?" + _D + r"\s*[-\u2013\u2014,]?\s*(\d{1,2}):(\d{2})")
+
+def _mon(name):
+    return MON.get(name[:3].lower()) or BGMON.get(name.lower())
+
+def _zone(text, pos, end):
+    """The page line says LZT/EET (local) or the rules say UTC: pick the zone for the times found at text[pos:end]."""
+    near = text[end:end + 25]
+    if re.search(r"LZT|EET|EEST|\u043c\u0435\u0441\u0442\u043d", near, re.I):
+        return SOFIA
+    if re.search(r"UTC|GMT|Z\b", near):
+        return timezone.utc
+    if re.search(r"UTC|GMT", text[pos:pos + 1500]):
+        return timezone.utc
+    return SOFIA
+
 def parse_bg_range(text):
-    """Finds a date (dd.mm.yyyy, yyyy-mm-dd, '8 February 2026', '8 февруари 2026') and optional HH:MM-HH:MM in Sofia time."""
-    d = None
+    """BFRA event page text -> (start, end, all_day). Handles
+    '21 November 2026 - 12:00 - \u043d\u0435\u0434\u0435\u043b\u044f, 22 November 2026 - 11:59', '8 February 2026, 15:00-18:59 (LZT)',
+    dd.mm.yyyy and yyyy-mm-dd with optional HH:MM-HH:MM."""
+    m = RANGE.search(text)
+    if m:
+        mo1, mo2 = _mon(m.group(2)), _mon(m.group(7))
+        if mo1 and mo2:
+            tz = _zone(text, m.start(), m.end())
+            try:
+                s = datetime(int(m.group(3)), mo1, int(m.group(1)), int(m.group(4)), int(m.group(5)), tzinfo=tz)
+                e = datetime(int(m.group(8)), mo2, int(m.group(6)), int(m.group(9)), int(m.group(10)), tzinfo=tz)
+                if e > s:
+                    return s, e, False
+            except ValueError:
+                pass
+    d, pos, endpos = None, 0, 0
     m = re.search(r"\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b", text)
     if m:
         d = (int(m.group(3)), int(m.group(2)), int(m.group(1)))
@@ -86,25 +117,28 @@ def parse_bg_range(text):
         if m:
             d = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
     if not d:
-        m = re.search(r"\b(\d{1,2})\s+([A-Za-zА-Яа-я]+)\.?,?\s+(20\d{2})\b", text)
+        m = re.search(r"\b" + _D + r"\b", text)
         if m:
-            mo = MON.get(m.group(2)[:3].lower()) or BGMON.get(m.group(2).lower())
+            mo = _mon(m.group(2))
             if mo:
                 d = (int(m.group(3)), mo, int(m.group(1)))
     if not d:
         return None
-    t = re.search(r"\b(\d{1,2}):(\d{2})\s*[-\u2013\u2014]\s*(\d{1,2}):(\d{2})\b", text)
+    pos = m.start()
+    t = re.search(r"\b(\d{1,2}):(\d{2})\s*[-\u2013\u2014]\s*(\d{1,2}):(\d{2})\b", text[m.end():m.end() + 80])
     h1, m1, h2, m2 = (int(t.group(1)), int(t.group(2)), int(t.group(3)), int(t.group(4))) if t else (0, 0, 23, 59)
+    tz = _zone(text, pos, m.end() + (t.end() if t else 0)) if t else SOFIA
     try:
-        s = datetime(d[0], d[1], d[2], h1, m1, tzinfo=SOFIA)
-        e = datetime(d[0], d[1], d[2], h2, m2, tzinfo=SOFIA)
+        s = datetime(d[0], d[1], d[2], h1, m1, tzinfo=tz)
+        e = datetime(d[0], d[1], d[2], h2, m2, tzinfo=tz)
     except ValueError:
         return None
     return s, e, not t
 
 def bulgaria():
     out, ids = [], []
-    for page_url in ("https://bfra.bg/", "https://bfra.bg/full-calendar", "https://bfra.bg/event-type/hf-contest"):
+    pages = ["https://bfra.bg/", "https://bfra.bg/full-calendar"] + ["https://bfra.bg/full-calendar?page=%d" % n for n in (1, 2)] + ["https://bfra.bg/event-type/hf-contest"]
+    for page_url in pages:
         try:
             page = fn.get(page_url).decode("utf-8", "replace")
             for i in re.findall(r"/event/(\d+)", page):
@@ -112,15 +146,22 @@ def bulgaria():
                     ids.append(i)
         except Exception as e:
             print("bg list", page_url, e, file=sys.stderr)
-    for i in ids[:40]:
-        url = "https://bfra.bg/event/" + i
+    for i in sorted(ids, key=int, reverse=True)[:40]:
+        page, url = None, "https://bfra.bg/index.php/event/" + i
+        for u in (url, "https://bfra.bg/event/" + i):
+            try:
+                page, url = fn.get(u).decode("utf-8", "replace"), u
+                break
+            except Exception as e:
+                print("bg event", u, e, file=sys.stderr)
+        if page is None:
+            continue
         try:
-            page = fn.get(url).decode("utf-8", "replace")
             title = fn.meta(page, "og:title") or ""
             if not title:
                 mt = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I)
                 title = fn.clean(mt.group(1)) if mt else ""
-            title = re.sub(r"\s*[|\u2013\u2014-]\s*(БФРС|BFRA).*$", "", title, flags=re.I)
+            title = re.sub(r"\s*[|\u2013\u2014-]\s*(\u0411\u0424\u0420\u0421|BFRA|\u0411\u0424\u0420\u041b).*$", "", title, flags=re.I)
             body = fn.clean(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I))
             r = parse_bg_range(body)
             if title and r:
