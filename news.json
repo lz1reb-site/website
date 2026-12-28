@@ -1,78 +1,709 @@
 {
- "updated": "2026-12-28T12:00+00:00",
  "items": [
   {
+   "t": "DX-World Memories",
+   "u": "https://www.dx-world.net/dx-world-memories-32/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T08:51+00:00",
+   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
+  },
+  {
+   "t": "Watching the Geminids By Radio",
+   "u": "https://hackaday.com/2026/12/27/watching-the-geminids-by-radio/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T00:00+00:00",
+   "x": "Radio waves reflect off of a lot of things. Sometimes that’s to our detriment, like trying to get good WiFi coverage in a big house or receive accurate GPS signals …read more"
+  },
+  {
+   "t": "SSTV Studio by HB9IIH",
+   "u": "https://www.dxzone.com/dx37445/sstv-studio-by-hb9iih.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T00:00+00:00",
+   "x": "SSTV Studio is an open-source slow-scan television application hosted on GitHub by HB9IIH. According to the repository metadata, the program is designed as an easy-to-use SSTV software solution for Windows ... - Listed…"
+  },
+  {
+   "t": "TicoPacketAPRS: Android APRS App From Costa Rica in Seven Languages",
+   "u": "https://daily.hamweekly.com/2026/12/ticopacketaprs-android-aprs-app-android/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T00:00+00:00",
+   "x": "The following is a message from TicoPacketAPRS: I am Francisco, TI2LX, a radio amateur in Costa Rica. I have developed TicoPacketAPRS , a free APRS app for Android, now available on Google Play . Map objects: mark an…"
+  },
+  {
+   "t": "HK3JJH/HK0M & HK3JJH/0M – Malpelo Island",
+   "u": "https://www.dx-world.net/qsl-hk3jjh-hk0m-hk3jjh-0m-malpelo-island/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T22:09+00:00",
+   "x": "[INFO] provided by Pedro Allina, HK3JJH / HK3X. “I would like to share a DX news update for publication on DX-World regarding historical QSL confirmations for Malpelo Island (Colombia), operated by HK3JJH. Here are the…"
+  },
+  {
+   "t": "CT8/DM9EE – Azores",
+   "u": "https://www.dx-world.net/ct8-dm9ee-azores/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T20:53+00:00",
+   "x": "[QRV / SOUNDBITE] – Carsten, DM9EE lets us know that he will be active from the Azores as CT8/DM9EE during December 25, 2026 to January 9, 2027. Activity is planned on 80-10m, unlikely 160m as the QTH garden is too…"
+  },
+  {
+   "t": "DXpedition Timeline – JANUARY",
+   "u": "https://www.dx-world.net/dxpedition-timeline-january/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T15:07+00:00",
+   "x": "The Featured DXpedition Timeline is now updated and available for January 2027 – right side top. The timeline will be updated regularly throughout the month. Note 1: XR0Z not listed due to tentative dates. Note 2: 3Y0L…"
+  },
+  {
+   "t": "9T0ZM – Democratic Republic of the Congo",
+   "u": "https://www.dx-world.net/9t0zm-democratic-republic-of-the-congo/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T14:59+00:00",
+   "x": "[INFO] by Peter, DL6LZM. 9T0ZM is my callsign to operate from the Democratic Republic of the Congo. I’m staying there sometimes throughout the coming year to visit family, friends and doing some help. Any donation to…"
+  },
+  {
+   "t": "V73JD – Marshall Islands",
+   "u": "https://www.dx-world.net/v73jd-marshall-islands/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T14:30+00:00",
+   "x": "Pacific-traveller, Dareen VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group…"
+  },
+  {
+   "t": "DX-World Memories",
+   "u": "https://www.dx-world.net/dx-world-memories-31/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T09:04+00:00",
+   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
+  },
+  {
+   "t": "Shack Atlas Station Maps",
+   "u": "https://www.dxzone.com/dx37266/shack-atlas-station-maps.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T00:00+00:00",
+   "x": "Shack Atlas creates custom azimuthal equidistant station maps centered on Maidenhead locators, printed as physical desk mats and wall displays. - Listed in Manufacturers/Amateur Radio Maps"
+  },
+  {
+   "t": "HamQSO",
+   "u": "https://www.dxzone.com/dx37315/hamqso.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T00:00+00:00",
+   "x": "HamQSO is a cross-platform logging and DX spotting app for iOS, Android, and web, featuring automated eQSL generation and award activity tracking. - Listed in Software/Logging"
+  },
+  {
+   "t": "Pi and T Attenuator Pad Calculator",
+   "u": "https://www.dxzone.com/dx37327/pi-and-t-attenuator-pad-calculator.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T00:00+00:00",
+   "x": "Online RF attenuator calculator for symmetric Pi and T pads. Computes resistor values, power dissipation, and stage-by-stage chain attenuation. - Listed in Software/RF Design"
+  },
+  {
+   "t": "Lowestoft District & Pye Amateur Radio Club",
+   "u": "https://www.dxzone.com/dx37431/lowestoft-district-pye-amateur-radio-club.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T00:00+00:00",
+   "x": "Lowestoft District and Pye Amateur Radio Club operates in East Anglia, running local repeaters, regular on-air nets, and maintaining a club station. - Listed in Ham Radio/Clubs/Europe/UK/Southern England"
+  },
+  {
+   "t": "Zarescope is a Free RTL-SDR Receiver App for the Mac",
+   "u": "https://daily.hamweekly.com/2026/12/zarescope-rtl-sdr-receiver-app-mac-for-beginners/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T00:00+00:00",
+   "x": "The following is a message from Zarescope: Zarescope is a free RTL-SDR receiver app for the Mac, made for beginners. It plays FM radio from a clickable waterfall, shows ADS-B aircraft on a radar, and predicts and…"
+  },
+  {
+   "t": "Open Source, Modern Vehicle Tracking",
+   "u": "https://hackaday.com/2026/12/26/open-source-modern-vehicle-tracking/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T21:00+00:00",
+   "x": "The ESP32 first released around a decade ago, unleashing an avalanche of low-power, wireless-enabled hacks and projects that would have been expensive, complicated, or impractical without such a microcontroller. But…"
+  },
+  {
+   "t": "CP/WJ2O & CP/KQ7W – Bolivia",
+   "u": "https://www.dx-world.net/cp-wj2o-cp-kq7w-bolivia/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T19:07+00:00",
+   "x": "[INFO] by Dave, WJ2O. Matt KQ7W and I will be operating from Bolivia during February 17-23, 2027. QRV as CP/WJ2O and CP/KQ7W. We hope to be participating in the ARRL DX CW Contest. We have a mixture of equipment and…"
+  },
+  {
+   "t": "DX-WORLD – Memories on this Day",
+   "u": "https://www.dx-world.net/dx-world-memories-on-this-day-20/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T08:54+00:00",
+   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
+  },
+  {
+   "t": "S79/OL1T – Seychelles",
+   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T06:27+00:00",
+   "x": "[UPCOMING] David, OK6DJ says he’s ready to go! A reminder this DXpedition begins on December 28th, with full details below. Pics by OK6DJ. [NOVEMBER 25] by David, OK6DJ. Small group of HAM radio friends – David OK6DJ…"
+  },
+  {
+   "t": "6O6X – Somaliland",
+   "u": "https://www.dx-world.net/6o6x-somalia/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T06:14+00:00",
+   "x": "[UPDATE] – Recently, IREF, NDXF and NCDXC have become sponsors of the 6O6X DXpedition. [DECEMBER 20] – by DX-Adventure team. The DX-Adventure team is busy preparing for the upcoming 6O6X DXpedition! We’ve been keeping…"
+  },
+  {
+   "t": "E51A – Cook Islands",
+   "u": "https://www.dx-world.net/e51a-cook-islands/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T04:41+00:00",
+   "x": "[INFO] – Hrane, YT5A (ex-YT1AD) visited Rarotonga, Cook Islands during November 15-22, 2026 and was QRV as E51A holiday-style; CW and FT8. The goal of that activity was to prepare for a DXpedition to North Cook Islands…"
+  },
+  {
+   "t": "VP8TOG – Falkland Islands",
+   "u": "https://www.dx-world.net/vp8tog-falkland-islands/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T02:03+00:00",
+   "x": "[CANCELLED] Santiago LU2DUR let’s us know that unfortunately his planned trip to the Falkland Islands next month has been cancelled. [SEPTEMBER 22] by Santiago, LU2DUR. My temporary Falkland Islands amateur radio…"
+  },
+  {
+   "t": "CloudHamSuite - FT8 station in the browser",
+   "u": "https://www.dxzone.com/dx37117/cloudhamsuite-ft8-station-in-the-browser.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T00:00+00:00",
+   "x": "CloudHamSuite is an installation-free browser app operating FT8, FT4, and WSPR via Web Serial CAT control and Web Audio for transceivers like the IC-7300. - Listed in Software/Weak Signal",
+   "g": true
+  },
+  {
+   "t": "HamFirst",
+   "u": "https://www.dxzone.com/dx37264/hamfirst.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T00:00+00:00",
+   "x": "HamFirst provides US amateur radio practice exams for Technician, General, and Extra classes, alongside antenna calculators and operating utilities. - Listed in Ham Radio/Exams/Exam Practice"
+  },
+  {
+   "t": "HB9HBY OS - Ham Radio Operating System",
+   "u": "https://www.dxzone.com/dx37302/hb9hby-os-ham-radio-operating-system.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T00:00+00:00",
+   "x": "HB9HBY OS is a lightweight, custom amateur radio operating system running Windows radio software natively, featuring CAT control and signed updates. - Listed in Software/Utilities"
+  },
+  {
+   "t": "Magdir Toroid Inductor Calculator",
+   "u": "https://www.dxzone.com/dx37338/magdir-toroid-inductor-calculator.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T00:00+00:00",
+   "x": "Calculate toroid turns, winding space, and DC resistance from core AL values. Features physical fit estimates and practical design guidance. - Listed in Technical Reference/Components/Toroids"
+  },
+  {
+   "t": "Ham Radio Satellite Tracker",
+   "u": "https://www.dxzone.com/dx37348/ham-radio-satellite-tracker.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T00:00+00:00",
+   "x": "Browser-based satellite tracking tool providing real-time footprints, pass predictions, Doppler frequency shifts, and live AMSAT operational status. - Listed in Software/Satellite tracking"
+  },
+  {
+   "t": "KOGGE Chat Opens Public Beta for Text QSOs Over Radio",
+   "u": "https://daily.hamweekly.com/2026/12/kogge-chat-opens-public-beta-for-text-qsos-over-radio/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-26",
+   "ts": "2026-12-26T00:00+00:00",
+   "x": "The following is a press release from Richard Hendriksen (PD3RAH): Free Windows software for keyboard-to-keyboard amateur radio contacts Dutch radio amateur Richard Hendriksen, PD3RAH, is inviting operators to try KOGGE…"
+  },
+  {
+   "t": "IT work complete!",
+   "u": "https://www.dx-world.net/it-work-complete/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-25",
+   "ts": "2026-12-25T17:12+00:00",
+   "x": "Here at DX-World we don’t take days off over Christmas. Well, IT man Max IK8LOV doesn’t! 😀 Overnight, he gave a pretty radical overhaul behind the scenes. Readers would have seen no changes as everything looks the same…"
+  },
+  {
+   "t": "OJ0Q – Market Reef",
+   "u": "https://www.dx-world.net/oj0q-market-reef/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-25",
+   "ts": "2026-12-25T10:58+00:00",
+   "x": "With full details to follow, OG2M, DL4SVA, DL4BBH and DL2VFR will be active from Market Reef (EU-053) as OJ0Q sometime in the summer of 2027. They plan to run CW, SSB, FT8 & RTTY. QSL via LoTW, Club Log OQRS. Side…"
+  },
+  {
+   "t": "LZ0HQ - 3 то място на IARU Contest 2026",
+   "u": "https://bfra.bg/en/news/607",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-12-24",
+   "ts": "2026-12-24T16:09+00:00",
+   "x": "LZ0HQ - 3 то място на IARU Contest 2026 lz3nn Вт., 24 Dec 2026 - 18:09"
+  },
+  {
+   "t": "A New General-Class Amateur Radio License Exam Question Pool Takes Effect July 1, 2027",
+   "u": "http://www.arrl.org/news/view/a-new-general-class-amateur-radio-license-exam-question-pool-takes-effect-july-1-2027",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-24",
+   "ts": "2026-12-24T14:17+00:00",
+   "x": "A New General-Class Amateur Radio License Exam Question Pool Takes Effect July 1, 2027 Radio amateurs planning to upgrade to a General-class license should be aware that a revised General-class (Element 3) examination…",
+   "g": true
+  },
+  {
+   "t": "Winners of the 2027 HamCation Awards Announced",
+   "u": "https://daily.hamweekly.com/2026/12/hamcation-announces-2027-award-winners/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-24",
+   "ts": "2026-12-24T00:00+00:00",
+   "x": "The following is an announcement from HamCation: HamCation 2027 will present three awards : the Carole Perry Educator of the Year, the Gordon West Ham Ambassador of the Year, and the Amateur Radio Hero of the Year. The…"
+  },
+  {
+   "t": "Closest Full Moon Since 2018 Gives Moonbounce a Small Boost",
+   "u": "https://daily.hamweekly.com/2026/12/closest-full-moon-since-2018-gives-moonbounce-a-boost/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-24",
+   "ts": "2026-12-24T00:00+00:00",
+   "x": "By Sandesh (VU22DX) The full Moon on 24 December at 01:28 UTC is the closest since January 2018, at about 356,650 km. For EME operators, that makes the echo about 1.3 dB stronger than at the Moon's mean distance, and…"
+  },
+  {
    "t": "New LQ8 Digital Mode: How It Compares with FT8",
-   "u": "https://www.dxzone.com/lq8-digital-mode-vs-ft8/",
+   "u": "https://www.dxzone.com/lq8-digital-mode-vs-ft8",
    "s": "DXZone",
    "l": "en",
    "d": "2026-12-23",
-   "ts": "2026-12-23T12:00+00:00",
-   "x": ""
+   "ts": "2026-12-23T22:34+00:00",
+   "x": "LQ8 is a new weak-signal mode that matches FT8’s stated sensitivity but completes a contact in four transmissions. Here is how the LQ family differs from FT8, FT4 and FT2, where LQ8 makes sense, which software supports…"
   },
   {
    "t": "LQ8 Frequencies",
-   "u": "https://www.dxzone.com/lq8-frequencies/",
+   "u": "https://www.dxzone.com/lq8-frequencies",
    "s": "DXZone",
    "l": "en",
    "d": "2026-12-23",
-   "ts": "2026-12-23T11:00+00:00",
+   "ts": "2026-12-23T22:31+00:00",
+   "x": "LQ8 has suggested dial frequencies on seven HF bands, with 14.084 MHz on 20 meters. This page lists them all, shows where they overlap with FT2 and FT4, and is updated as the project publishes changes."
+  },
+  {
+   "t": "QSL Shack Releases a Free Club Management System for Amateur Radio Clubs",
+   "u": "https://daily.hamweekly.com/2026/12/qsl-shack-releases-club-management-system-for-ham-radio-clubs/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-23",
+   "ts": "2026-12-23T00:00+00:00",
+   "x": "The following is a press release from QSL Shack : Clubs get a public page hams can find, with their repeaters, events, photos and documents, plus the tools to run membership and dues behind the scenes, all at no cost…",
+   "g": true
+  },
+  {
+   "t": "Dr. Jerry Wheeler's Code Quick Morse Course Returns as Animated Lessons, Taught in His Own Voice",
+   "u": "https://daily.hamweekly.com/2026/12/code-quick-learn-morse-code-animated-lessons-jerry-wheeler/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-23",
+   "ts": "2026-12-23T00:00+00:00",
+   "x": "The following is a press release from Code Quick: OCEANSIDE, Calif. (December 2026) - Code Quick , the sound-alike Morse code method created by Dr. Jerry Wheeler, W6TJP, is back as a full animated video course at…"
+  },
+  {
+   "t": "ARRL Appoints Two New Division Vice Directors",
+   "u": "http://www.arrl.org/news/view/arrl-appoints-two-new-division-vice-directors",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-22",
+   "ts": "2026-12-22T14:17+00:00",
+   "x": "ARRL The National Association for Amateur Radio® has announced the appointment of Randy Thompson, K5ZD, of Belmont, Ohio, as Vice Director for the ARRL Great Lakes Division. The appointment was made by ARRL President…"
+  },
+  {
+   "t": "SpottedHam.com Marks its First Year with Operator Profiles, Club Pages, a Net Directory and a Spotting API",
+   "u": "https://daily.hamweekly.com/2026/12/spottedham-operator-profiles-club-pages-net-directory-spotting-api/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-22",
+   "ts": "2026-12-22T00:00+00:00",
+   "x": "The following is a press release from SpottedHam.com: SAN JOSE, CA: SpottedHam.com , the free spotting and alert site for POTA, SOTA, DX and net chasers, is marking its first year with its biggest update yet. The site…"
+  },
+  {
+   "t": "LoRA Module? How about NoRA — MeshCore on the LibreSDR",
+   "u": "https://hackaday.com/2026/12/21/lora-module-how-about-nora-meshcore-on-the-libresdr/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-21",
+   "ts": "2026-12-21T19:30+00:00",
+   "x": "Mesh networks are great, and LoRA is a great vehicle for them. Usually that means adding a dedicated LoRa radio to your project, but [KD2NFC] had other ideas, he’s using …read more"
+  },
+  {
+   "t": "Активация по дипломата WWA",
+   "u": "https://bfra.bg/en/news/606",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-12-21",
+   "ts": "2026-12-21T13:39+00:00",
+   "x": "Активация по дипломата WWA lz3nn Пон., 21 Dec 2026 - 15:39"
+  },
+  {
+   "t": "AirBear: A Free Offline APRS and ADS-B Map for Mac, iPhone, iPad and Apple Vision Pro",
+   "u": "https://daily.hamweekly.com/2026/12/airbear-offline-aprs-and-ads-b-map-for-mac/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-21",
+   "ts": "2026-12-21T00:00+00:00",
+   "x": "The following is a message from ACGAO: You're parked at a trailhead or driving through the hills, the cell signal is gone, and you still want to see which APRS stations, vehicles and aircraft are around you. Most…"
+  },
+  {
+   "t": "CQ Deck: A Free Playing-Card Award Programme",
+   "u": "https://daily.hamweekly.com/2026/12/cq-deck-playing-card-award-programme/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-20",
+   "ts": "2026-12-20T00:00+00:00",
+   "x": "The following is a message from DX QSL: DX QSL has launched CQ Deck , a free award programme built on a deck of playing cards. Every licensed radio amateur who applies is dealt one card at random and keeps it for good…"
+  },
+  {
+   "t": "Изменение и допълнение на Правилата за използване на радиочестотен спектър за радиосъоръжения от любителска радиослужба",
+   "u": "https://bfra.bg/en/news/605",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-12-19",
+   "ts": "2026-12-19T09:53+00:00",
+   "x": "Изменение и допълнение на Правилата за използване на радиочестотен спектър за радиосъоръжения от любителска радиослужба lz3nn Съб., 19 Dec 2026 - 11:53"
+  },
+  {
+   "t": "Morse Console: a 10-Round Morse Listening Game in Your Browser",
+   "u": "https://daily.hamweekly.com/2026/12/morse-console-morse-browser-listening-game/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-19",
+   "ts": "2026-12-19T00:00+00:00",
+   "x": "The following is a message from Morse Console: I built Morse Console , a free browser-based Morse code tool. Its listening game gives you ten rounds at a time, with separate sets for letters, numbers, common words, and…"
+  },
+  {
+   "t": "ESP32 SDR Breaks Into LTE — Just Beware the FCC",
+   "u": "https://hackaday.com/2026/12/17/esp32-sdr-breaks-into-lte-just-beware-the-fcc/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-17",
+   "ts": "2026-12-17T21:00+00:00",
+   "x": "Now that the ESP32 has given up its radio secrets and become a viable software defined radio (SDR) module, we’ve been watching with great interest the projects it enables. This …read more"
+  },
+  {
+   "t": "All States On Board for ARRL America250 Grand Finale, December 23 – 31",
+   "u": "http://www.arrl.org/news/view/all-states-on-board-for-arrl-america250-grand-finale-december-23-31",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-17",
+   "ts": "2026-12-17T20:29+00:00",
    "x": ""
   },
   {
-   "t": "All States On Board for Final Nine Days of 2026",
-   "u": "https://america250.arrl.org",
-   "s": "ARRL",
+   "t": "Quasar-SDR Brings Live Voice Captions and Built-in FT8 to Icom Radios",
+   "u": "https://daily.hamweekly.com/2026/12/quasar-sdr-live-voice-captions-ft8-icom-radios/",
+   "s": "Southgate ARN",
    "l": "en",
-   "d": "2026-12-10",
-   "ts": "2026-12-10T12:59+00:00",
-   "x": "ARRL is inviting W1AW/portable stations in all 50 states to return to the air from December 23 to 31, 2026, so operators can finish their America250 Worked All States awards."
+   "d": "2026-12-17",
+   "ts": "2026-12-17T00:00+00:00",
+   "x": "Quasar-SDR is a Windows rig-control app built by Phil Farmer, KQ4ZNB, for the Icom IC-7300, IC-7300MK2, IC-7610, and other compatible Icom radios. It puts tuning, 2D and 3D waterfall displays, FT8, and contact logging…",
+   "g": true
   },
   {
-   "t": "FCC Increases Amateur Application Fees to $45",
-   "u": "https://www.fcc.gov/document/2026-application-fee-order",
+   "t": "ARRL Scholarship Application Deadline Extended",
+   "u": "http://www.arrl.org/news/view/arrl-scholarship-application-deadline-extended",
    "s": "ARRL",
    "l": "en",
-   "d": "2026-12-10",
-   "ts": "2026-12-10T12:58+00:00",
-   "x": "The FCC raised the fee for new or renewed amateur licenses and vanity call signs from $35 to $45, effective 30 days after Federal Register publication."
+   "d": "2026-12-16",
+   "ts": "2026-12-16T20:59+00:00",
+   "x": "The ARRL Foundation Scholarship Committee has extended the application deadline for 2027 scholarships to 12 PM EST on December 31, 2026 , giving students an additional 10 days in which to submit their applications. More…"
+  },
+  {
+   "t": "ARRL Seeks Information on Amateur Radio Use of 2390 – 2400 MHz",
+   "u": "http://www.arrl.org/news/view/arrl-seeks-information-on-amateur-radio-use-of-2390-2400-mhz",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-16",
+   "ts": "2026-12-16T19:48+00:00",
+   "x": ""
+  },
+  {
+   "t": "FCC Cites Pennsylvania Man for Interference to Emergency Services",
+   "u": "http://www.arrl.org/news/view/fcc-cites-pennsylvania-man-for-interference-to-emergency-services",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-16",
+   "ts": "2026-12-16T18:42+00:00",
+   "x": "The Federal Communications Commission (FCC) has issued a violation notice to John Martinez of Dormont, Pennsylvania, a Pittsburgh suburb, for allegedly using a Mirkit Baofeng handheld radio to illegally transmit on…",
+   "g": true
+  },
+  {
+   "t": "A Modern Alternative to RTL-SDR",
+   "u": "https://hackaday.com/2026/12/16/a-modern-alternative-to-rtl-sdr/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-16",
+   "ts": "2026-12-16T12:00+00:00",
+   "x": "Some time over a decade and a half ago it was discovered that a digital TV chipset using an RTL2832U demodulator could be persuaded to act as software-defined radio (SDR) …read more"
+  },
+  {
+   "t": "Zero Retries Digital Conference 2026 Releases Complete Conference Materials: Proceedings, Papers, Slide Decks and Talk Videos",
+   "u": "https://daily.hamweekly.com/2026/12/zero-retries-digital-conference-2026-conference-materials/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-16",
+   "ts": "2026-12-16T00:00+00:00",
+   "x": "The following is a press release from Zero Retries Digital Conference courtesy of Ham Radio Newswire : BELLINGHAM, Wash., December 9, 2026 — Zero Retries has released the complete materials from the Zero Retries Digital…",
+   "g": true
+  },
+  {
+   "t": "LZ DX CONTEST 2026 РЕЗУЛТАТИ",
+   "u": "https://bfra.bg/en/news/604",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-12-15",
+   "ts": "2026-12-15T12:49+00:00",
+   "x": "LZ DX CONTEST 2026 РЕЗУЛТАТИ lz3nn Вт., 15 Dec 2026 - 14:49"
+  },
+  {
+   "t": "Technology Veteran’s Personal Journey to Earn a Ham Radio License Inspires Launch of Free Amateur Radio Platform",
+   "u": "https://daily.hamweekly.com/2026/12/ham-radio-u-community-platform-for-amateur-radio/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-15",
+   "ts": "2026-12-15T00:00+00:00",
+   "x": "The following is a press release from Ham Radio U: BEND, OREGON — December 15, 2026 — What began as a personal project to help one individual learn amateur radio more quickly and efficiently has evolved into Ham Radio U…",
+   "g": true
+  },
+  {
+   "t": "Your Atari ST Can Now Speak MeshCore",
+   "u": "https://hackaday.com/2026/12/14/your-atari-st-can-now-speak-meshcore/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-14",
+   "ts": "2026-12-14T21:00+00:00",
+   "x": "As far as LoRa mesh protocols go, MeshCore is quietly establishing itself as a solid competitor to its Meshtastic rival. All you need is a companion device, usually a small …read more"
   },
   {
    "t": "FCC Amateur Radio License Processing Delays",
-   "u": "https://www.arrl.org/news/fcc-amateur-radio-license-processing-delays",
+   "u": "http://www.arrl.org/news/view/fcc-amateur-radio-license-processing-delays",
    "s": "ARRL",
    "l": "en",
-   "d": "2026-12-10",
-   "ts": "2026-12-10T12:57+00:00",
-   "x": "An FCC electronic filing system outage has halted license application submissions from volunteer examiner coordinators, with no estimated time for a fix."
+   "d": "2026-12-14",
+   "ts": "2026-12-14T19:15+00:00",
+   "x": "Updated Monday, December 14, 2026 The Federal Communications Commission (FCC) resumed accepting application filings through its Electronic Batch Filing (EBF) system late Thursday, December 10, 2026, following several…"
   },
   {
-   "t": "Tying the Ribbons on VK9XY",
-   "u": "https://vk9xy2026.com/",
-   "s": "ARRL",
+   "t": "Antennaut 0.8: A Radio Workspace with 297 Decoders",
+   "u": "https://daily.hamweekly.com/2026/12/antennaut-radio-workspace-297-decoders/",
+   "s": "Southgate ARN",
    "l": "en",
-   "d": "2026-12-10",
-   "ts": "2026-12-10T12:56+00:00",
-   "x": "The youth-led VK9XY DXpedition to Christmas Island made over 74,000 contacts with nearly 20,000 hams in 17.5 days on the air."
+   "d": "2026-12-14",
+   "ts": "2026-12-14T00:00+00:00",
+   "x": "The following is a message from the creator of Antennaut: Antennaut is a free radio app that runs in Chrome and Edge, with desktop builds for Windows, macOS and Linux. It drives an RTL-SDR, HackRF and other SDRs, and…"
   },
   {
-   "t": "YOTA Camp 2027 Applications Open",
-   "u": "https://youthontheair.org/cincinnati2027/",
-   "s": "ARRL",
+   "t": "Radio Direction Finding with RTL-SDR and GPS Timing",
+   "u": "https://hackaday.com/2026/12/13/radio-direction-finding-with-rtl-sdr-and-gps-timing/",
+   "s": "Hackaday",
    "l": "en",
-   "d": "2026-12-10",
-   "ts": "2026-12-10T12:55+00:00",
-   "x": "Licensed amateurs aged 15 to 25 in the Americas can apply for the July 2027 camp in West Chester, Ohio, with the best chance for selection by February 15."
+   "d": "2026-12-13",
+   "ts": "2026-12-13T15:00+00:00",
+   "x": "Time-delay-of-arrival direction finding is conceptually simple: determine the delay in a signal’s arrival between two or more antennas, use this with its speed of propagation to find the difference in …read more"
   },
   {
-   "t": "ARRL Foundation Scholarships",
-   "u": "https://www.arrl.org/scholarship-program",
+   "t": "The ARRL Solar Update",
+   "u": "http://www.arrl.org/news/view/the-arrl-solar-update-52",
    "s": "ARRL",
    "l": "en",
-   "d": "2026-12-10",
-   "ts": "2026-12-10T12:54+00:00",
-   "x": "The ARRL Foundation offers more than 150 scholarships from $500 to $25,000 to licensed hams, with the application deadline set for December 21, 2026."
+   "d": "2026-12-11",
+   "ts": "2026-12-11T19:26+00:00",
+   "x": "Solar activity has been low this week and is expected to remain that way in the coming days, according to NOAA’s Space Weather Prediction Center (SWPC). The largest flare observed in recent days was a C2.5, emanating…"
+  },
+  {
+   "t": "Top Amateur Radio Websites - Issue 2649",
+   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2649",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-08",
+   "ts": "2026-12-08T11:45+00:00",
+   "x": "Struggling with high urban noise floors on 160 meters or trying to pull weak CW out of the mud during a regional net often demands a fresh look at our station accessories. This installment collects a few practical items…"
+  },
+  {
+   "t": "The ARRL Solar Update",
+   "u": "http://www.arrl.org/news/view/the-arrl-solar-update-51",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-04",
+   "ts": "2026-12-04T20:58+00:00",
+   "x": "Solar activity has been low this week and is expected to remain that way in the coming days, but some good DX remains possible, even (occasionally) on the higher HF bands. NOAA’s Space Weather Prediction Center (SWPC)…"
+  },
+  {
+   "t": "FCC Increases Amateur Application Fees for Inflation",
+   "u": "http://www.arrl.org/news/view/fcc-increases-amateur-application-fees-for-inflation",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-04",
+   "ts": "2026-12-04T19:42+00:00",
+   "x": "The FCC released an Order on December 3 adjusting application fees based upon inflation, including those applicable to Amateur applications, as required by Congress. Application fees for a new or renewed amateur license…"
+  },
+  {
+   "t": "New Book from ARRL! VOACAP: Unlocking the Ionosphere",
+   "u": "http://www.arrl.org/news/view/new-book-from-arrl-voacap-unlocking-the-ionosphere",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-04",
+   "ts": "2026-12-04T16:23+00:00",
+   "x": "Turn HF propagation predictions into practical operating strategies. Is the band open? When is the best time to make a contact? Which band offers the best chance of success? VOACAP: Unlocking the Ionosphere shows you…"
+  },
+  {
+   "t": "Top Amateur Radio Websites - Issue 2648",
+   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2648",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-04",
+   "ts": "2026-12-04T15:26+00:00",
+   "x": "This week, we’ve gathered some interesting tools for the shack, focusing on how we interact with our radios and the airwaves. There’s a good mix of software, from browser-based SDR interfaces like SDRcom that bring a…"
+  },
+  {
+   "t": "150+ College Scholarships from the Amateur Radio Community",
+   "u": "http://www.arrl.org/news/view/150-college-scholarships-from-the-amateur-radio-community",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-12-03",
+   "ts": "2026-12-03T19:29+00:00",
+   "x": "Students who hold an amateur (ham) radio license have until December 21, 2026, to apply for the ARRL Foundation’s 2027 Scholarship Program. More than 150 scholarships, ranging from $500 to $25,000, are available to…"
+  },
+  {
+   "t": "Top Amateur Radio Websites - Issue 2647",
+   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2647",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-11-28",
+   "ts": "2026-11-28T13:26+00:00",
+   "x": "This week, we've gathered a few interesting items that touch on everything from digital voice net coordination to remote weak-signal operation. There's also a handy utility for managing those ever-growing ADIF logs…"
+  },
+  {
+   "t": "The ARRL Solar Update",
+   "u": "http://www.arrl.org/news/view/the-arrl-solar-update-50",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-11-20",
+   "ts": "2026-11-20T20:15+00:00",
+   "x": "Solar activity reached moderate levels this week, according to NOAA’s Space Weather Prediction Center (SWPC), but is expected to return to low levels in the coming days. There were two M-class flares from Region 4578 on…"
+  },
+  {
+   "t": "2026 ARRL Board of Directors Election Results",
+   "u": "http://www.arrl.org/news/view/2026-arrl-board-of-directors-election-results",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-11-20",
+   "ts": "2026-11-20T18:28+00:00",
+   "x": "ARRL The National Association for Amateur Radio® announces the results of the 2026 ARRL Division elections. In the Delta Division, incumbent Director David Norris, K5UZ (861 votes), of Redfield, Arkansas, was declared…"
+  },
+  {
+   "t": "Radio Club of Honduras Requests Protection for Emergency Frequencies",
+   "u": "http://www.arrl.org/news/view/radio-club-of-honduras-requests-protection-for-emergency-frequencies",
+   "s": "ARRL",
+   "l": "en",
+   "d": "2026-11-19",
+   "ts": "2026-11-19T19:06+00:00",
+   "x": "Updated : Honduras Releases Frequencies from Flooding Emergency The frequencies have since been returned to normal amateur use, with thanks from the Honduran amateur radio community. Updated Friday, November 20, 2026…"
+  },
+  {
+   "t": "LZ DX CONTEST 2026",
+   "u": "https://bfra.bg/en/news/603",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-10-31",
+   "ts": "2026-10-31T14:25+00:00",
+   "x": "LZ DX CONTEST 2026 lz3nn Съб., 31 Oct 2026 - 16:25"
+  },
+  {
+   "t": "Световно първенство по скоростна телеграфия",
+   "u": "https://bfra.bg/en/news/602",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-10-15",
+   "ts": "2026-10-15T08:13+00:00",
+   "x": "Световно първенство по скоростна телеграфия lz3nn Вт., 15 Oct 2026 - 11:13"
+  },
+  {
+   "t": "ГЕНЕРАЛНА КОНФЕРЕНЦИЯ НА IARU - R1",
+   "u": "https://bfra.bg/en/news/601",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-09-28",
+   "ts": "2026-09-28T20:16+00:00",
+   "x": "ГЕНЕРАЛНА КОНФЕРЕНЦИЯ НА IARU - R1 lz3nn Пон., 28 Sep 2026 - 23:16"
+  },
+  {
+   "t": "Призив за помощ на Николай Икономов, LZ1JY",
+   "u": "https://bfra.bg/en/news/600",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-09-28",
+   "ts": "2026-09-28T15:21+00:00",
+   "x": "Призив за помощ на Николай Икономов, LZ1JY lz3nn Пон., 28 Sep 2026 - 18:21"
+  },
+  {
+   "t": "25-то ЕВропейско първенство по радиозасичане",
+   "u": "https://bfra.bg/en/news/599",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-08-23",
+   "ts": "2026-08-23T12:37+00:00",
+   "x": "25-то ЕВропейско първенство по радиозасичане lz3nn Нед., 23 Aug 2026 - 15:37"
+  },
+  {
+   "t": "ТРАДИЦИОННА РАДИОЛЮБИТЕЛСКА СРЕЩА HAM RADIO 2026",
+   "u": "https://bfra.bg/en/news/598",
+   "s": "БФРС",
+   "l": "bg",
+   "d": "2026-06-18",
+   "ts": "2026-06-18T17:16+00:00",
+   "x": "ТРАДИЦИОННА РАДИОЛЮБИТЕЛСКА СРЕЩА HAM RADIO 2026 lz3nn Вт., 18 Jun 2026 - 20:16"
   }
  ],
- "prop": {}
+ "prop": {
+  "sfi": 120,
+  "ssn": 67
+ },
+ "updated": "2026-12-28T12:35+00:00"
 }
