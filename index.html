@@ -159,6 +159,10 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 .mod:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 20px 50px -28px var(--ac)}
 .mod .pic{aspect-ratio:16/11;background:var(--bg2);display:grid;place-items:center;border-bottom:1px solid var(--line);padding:8px}
 .mod .pic svg,.mod .pic img{width:100%;height:100%;object-fit:contain;display:block}
+.mod .pic svg .a_l,.mod .pic svg .a_a,.mod .pic svg .a_g,.mod .pic svg .a_m{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mod .pic svg .a_l{stroke:var(--tx);stroke-width:1.6}.mod .pic svg .a_a{stroke:var(--ac);stroke-width:3}.mod .pic svg .a_g{stroke:var(--ac2);stroke-width:1.6}.mod .pic svg .a_m{stroke:var(--mut);stroke-width:1.2}
+.mod .pic svg .a_fb{fill:var(--card);stroke:var(--tx);stroke-width:1.4}.mod .pic svg .a_fg{fill:var(--ac2);stroke:none}.mod .pic svg .a_t{fill:var(--mut);font:600 7px "JetBrains Mono",ui-monospace,monospace;stroke:none}
+
 .mod .bd{display:flex;flex-direction:column;gap:9px;padding:18px 20px 22px;flex:1}
 .mod .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .mod .chip{margin:0}
@@ -207,7 +211,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <a class="logo mono" href="#hero">LZ<b>1</b>REB</a>
   <div class="links" id="links">
     <span class="pill" id="pill"></span>
-    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#modules" data-i18n="nav_mod">Modules</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#modules" data-i18n="nav_mod">Modules</a><a href="#antennas" data-i18n="nav_ant">Antennas</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
   </div>
   <button class="ib" id="theme" aria-label="Toggle theme" data-i18n-aria="aria_theme">◐</button>
   <button class="lang mono" id="lang" aria-label="Language / Език" title="Language / Език"><span data-l="en" class="on">EN</span><span data-l="bg">BG</span></button>
@@ -275,6 +279,16 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <div class="mods" id="mods"></div>
 </section>
 
+<section id="antennas">
+  <div class="rv"><span class="tag mono" data-i18n="an_tag">// antennas</span><h2 data-i18n="an_h">Types of antennas</h2>
+  <p class="lead" data-i18n="an_p">The main antenna types used by radio amateurs: what each one is called, how it is built and what it is good for. Drawings are simplified and not to scale; the gold part radiates, the teal part is the feed line.</p></div>
+  <div class="nbar rv">
+    <input class="inp" id="aq" type="search" placeholder="Search antennas…" data-i18n-ph="an_ph" aria-label="Search antennas" data-i18n-aria="an_ph_aria">
+    <div class="filters" id="af"><button class="on" data-m="all" data-i18n="f_all">All</button><button data-m="wire" data-i18n="an_wire">Wire</button><button data-m="vert" data-i18n="an_vert">Vertical</button><button data-m="beam" data-i18n="an_beam">Directional</button><button data-m="spec" data-i18n="an_spec">Special</button></div>
+  </div>
+  <div class="mods" id="ants"></div>
+</section>
+
 <section id="locator">
   <div class="rv"><span class="tag mono" data-i18n="lc_tag">// locator</span><h2 data-i18n="lc_h">Where I am on the map</h2>
   <p class="lead" data-i18n="lc_p">A beam-heading chart centred on my grid square: distance and bearing to well-known DX locations, plus a calculator for any station you have worked.</p></div>
@@ -330,6 +344,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 
 <script src="land.js"></script>
 <script src="modules.js"></script>
+<script src="antennas.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script defer src="hero3d.js"></script>
 <script>
@@ -374,7 +389,7 @@ co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"><
 fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
 lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
 ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от ",
-nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",
+nav_loc:"Карта",nav_notes:"Бележки",nav_mod:"Модули",nav_ant:"Антени",an_tag:"// антени",an_h:"Видове антени",an_p:"Основните антени при радиолюбителите: как се казва всяка, как е устроена и за какво служи. Рисунките са опростени и не са в мащаб; златистото излъчва, а тюркоазеното е захранващият кабел.",an_ph:"Търси антени…",an_ph_aria:"Търсене на антени",an_empty:"Няма антени по това търсене.",an_wire:"Жични",an_vert:"Вертикални",an_beam:"Насочени",an_spec:"Специални",
 md_tag:"// модули",md_h:"Популярни модули",md_p:"Готовите платки, които радиолюбителите и майсторите ползват почти във всеки проект: какво представлява всяка и за какво служи. Рисунките са опростени и не са в мащаб.",md_ph:"Търси модул…",md_ph_aria:"Търси в модулите",md_mcu:"Платки",md_radio:"Радио",md_sens:"Сензори",md_ui:"Дисплеи и управление",md_pwr:"Захранване",md_use:"Типично приложение",md_empty:"Няма модули по това търсене.",
 lc_tag:"// локатор",lc_h:"Къде съм на картата",
 lc_p:"Азимутална карта с център моя локатор: разстояние и посока към известни DX места, и калкулатор за всяка станция, с която си работил.",
@@ -388,7 +403,7 @@ nt_p:"Кратки статии от работния плот и от ради�
 nt_ph:"Търси в бележките…",nt_ph_aria:"Търси в бележките",nt_ant:"Антени",nt_dig:"Цифрови режими",nt_ele:"Електроника",
 nt_back:"Назад към бележките",nt_read:"Прочети",nt_min:"мин",nt_sample:"Пример",nt_empty:"Няма бележки по това търсене."
 };
-var EN_X={md_mcu:"Boards",md_radio:"Radio",md_sens:"Sensors",md_ui:"Display & control",md_pwr:"Power",md_use:"Typical use",md_empty:"No modules match your search.",lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
+var EN_X={an_empty:"No antennas match your search.",an_wire:"Wire",an_vert:"Vertical",an_beam:"Directional",an_spec:"Special",md_mcu:"Boards",md_radio:"Radio",md_sens:"Sensors",md_ui:"Display & control",md_pwr:"Power",md_use:"Typical use",md_empty:"No modules match your search.",lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
 lc_err:"Enter a 4 or 6 character locator, e.g. KN12 or KN12ab.",lc_sp:"short path",lc_lp:"long path",lc_card:"N,E,S,W",
 nt_read:"Read",nt_min:"min",nt_sample:"Sample",nt_empty:"No notes match this search."};
 var LS="lz1reb-lang",lang="en",hooks=[];
@@ -596,23 +611,27 @@ $("#rdc").onclick=closePost;$("#rd").addEventListener("click",function(e){if(e.t
 addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#rd").classList.contains("show"))closePost()});
 $("#nq").addEventListener("input",function(){nq=this.value.trim().toLowerCase();renderPosts()});
 $$("#nf button").forEach(function(b){b.onclick=function(){$$("#nf button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");ntag=b.dataset.t;renderPosts()}});
-/* ---------- modules ---------- */
-var mcat="all",mq="",PHOTOS={};
-function mcl(k){return tr("md_"+k)}
-function renderMods(){
-  var box=$("#mods");if(!box||!window.MODS)return;box.innerHTML="";var n=0,bg=lang==="bg";
-  MODS.forEach(function(m){var o=bg?m.bg:m.en,hay=(m.n+" "+m.s+" "+o.w+" "+o.u).toLowerCase();
-    if((mcat!=="all"&&m.c!==mcat)||(mq&&hay.indexOf(mq)<0))return;n++;
-    var a=document.createElement("article");a.className="mod";
-    a.innerHTML='<div class="pic"></div><div class="bd"><span class="top"><span class="chip"></span></span><h3></h3><div class="spec mono"></div><p class="w"></p><p class="u"><b></b><span></span></p></div>';
-    var pic=a.querySelector(".pic");
-    if(PHOTOS[m.id]){var im=document.createElement("img");im.src=PHOTOS[m.id];im.alt=m.n;im.loading="lazy";pic.appendChild(im)}else pic.innerHTML=m.svg;
-    a.querySelector(".chip").textContent=mcl(m.c);a.querySelector("h3").textContent=m.n;a.querySelector(".spec").textContent=m.s;
-    a.querySelector(".w").textContent=o.w;a.querySelector(".u b").textContent=tr("md_use");a.querySelector(".u span").textContent=o.u;
-    box.appendChild(a)});
-  if(!n){var e=document.createElement("div");e.className="empty";e.textContent=tr("md_empty");box.appendChild(e)}}
-if($("#mf")){$$("#mf button").forEach(function(b){b.onclick=function(){mcat=b.getAttribute("data-m");$$("#mf button").forEach(function(x){x.classList.toggle("on",x===b)});renderMods()}});
-$("#mq").oninput=function(){mq=this.value.trim().toLowerCase();renderMods()};renderMods();hooks.push(renderMods)}
+/* ---------- modules & antennas ---------- */
+var PHOTOS={};
+function mkCat(cfg){
+  var cat="all",q="";
+  function render(){
+    var box=$(cfg.box),data=window[cfg.data];if(!box||!data)return;box.innerHTML="";var n=0,bg=lang==="bg";
+    data.forEach(function(m){var o=bg?m.bg:m.en,hay=(m.n+" "+m.s+" "+o.w+" "+o.u).toLowerCase();
+      if((cat!=="all"&&m.c!==cat)||(q&&hay.indexOf(q)<0))return;n++;
+      var a=document.createElement("article");a.className="mod";
+      a.innerHTML='<div class="pic"></div><div class="bd"><span class="top"><span class="chip"></span></span><h3></h3><div class="spec mono"></div><p class="w"></p><p class="u"><b></b><span></span></p></div>';
+      var pic=a.querySelector(".pic");
+      if(PHOTOS[m.id]){var im=document.createElement("img");im.src=PHOTOS[m.id];im.alt=m.n;im.loading="lazy";pic.appendChild(im)}else pic.innerHTML=m.svg;
+      a.querySelector(".chip").textContent=tr(cfg.pre+m.c);a.querySelector("h3").textContent=m.n;a.querySelector(".spec").textContent=m.s;
+      a.querySelector(".w").textContent=o.w;a.querySelector(".u b").textContent=tr("md_use");a.querySelector(".u span").textContent=o.u;
+      box.appendChild(a)});
+    if(!n){var e=document.createElement("div");e.className="empty";e.textContent=tr(cfg.empty);box.appendChild(e)}}
+  if($(cfg.filt)){$$(cfg.filt+" button").forEach(function(b){b.onclick=function(){cat=b.getAttribute("data-m");$$(cfg.filt+" button").forEach(function(x){x.classList.toggle("on",x===b)});render()}});
+  $(cfg.inp).oninput=function(){q=this.value.trim().toLowerCase();render()};render();hooks.push(render)}
+  return render}
+mkCat({box:"#mods",data:"MODS",pre:"md_",empty:"md_empty",filt:"#mf",inp:"#mq"});
+mkCat({box:"#ants",data:"ANTS",pre:"an_",empty:"an_empty",filt:"#af",inp:"#aq"});
 renderPosts();hooks.push(function(){renderPosts();fillReader()});
 
 setTimeout(function(){if(!window.__hero3d)$("#hero").classList.remove("has3d")},7000);
