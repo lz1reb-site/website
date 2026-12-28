@@ -46,6 +46,15 @@
    "x": "Radio waves reflect off of a lot of things. Sometimes that’s to our detriment, like trying to get good WiFi coverage in a big house or receive accurate GPS signals …read more"
   },
   {
+   "t": "MC SDR Memory Scanner",
+   "u": "https://www.dxzone.com/dx37441/mc-sdr-memory-scanner.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-28",
+   "ts": "2026-12-28T00:00+00:00",
+   "x": "MC SDR Memory Scanner is a dual-receiver Windows SDR scanning application for RTL-SDR and SDRplay devices featuring memory banks and waterfall display. - Listed in Software/Software Defined Radio"
+  },
+  {
    "t": "SSTV Studio by HB9IIH",
    "u": "https://www.dxzone.com/dx37445/sstv-studio-by-hb9iih.html",
    "s": "DXZone",
@@ -116,6 +125,15 @@
    "d": "2026-12-27",
    "ts": "2026-12-27T09:04+00:00",
    "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
+  },
+  {
+   "t": "Ohmlet 3D Breadboard Simulator",
+   "u": "https://www.dxzone.com/dx37434/ohmlet-3d-breadboard-simulator.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-27",
+   "ts": "2026-12-27T00:00+00:00",
+   "x": "Ohmlet is a browser-based 3D breadboard simulator offering 32 components including 555 timers, LM358 op-amps, logic ICs, and an oscilloscope probe. - Listed in Software/Circuit Design"
   },
   {
    "t": "Shack Atlas Station Maps",
@@ -242,24 +260,6 @@
    "d": "2026-12-26",
    "ts": "2026-12-26T00:00+00:00",
    "x": "HB9HBY OS is a lightweight, custom amateur radio operating system running Windows radio software natively, featuring CAT control and signed updates. - Listed in Software/Utilities"
-  },
-  {
-   "t": "Magdir Toroid Inductor Calculator",
-   "u": "https://www.dxzone.com/dx37338/magdir-toroid-inductor-calculator.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T00:00+00:00",
-   "x": "Calculate toroid turns, winding space, and DC resistance from core AL values. Features physical fit estimates and practical design guidance. - Listed in Technical Reference/Components/Toroids"
-  },
-  {
-   "t": "Ham Radio Satellite Tracker",
-   "u": "https://www.dxzone.com/dx37348/ham-radio-satellite-tracker.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T00:00+00:00",
-   "x": "Browser-based satellite tracking tool providing real-time footprints, pass predictions, Doppler frequency shifts, and live AMSAT operational status. - Listed in Software/Satellite tracking"
   },
   {
    "t": "KOGGE Chat Opens Public Beta for Text QSOs Over Radio",
@@ -726,5 +726,5 @@
   "sfi": 120,
   "ssn": 67
  },
- "updated": "2026-12-28T16:04+00:00"
+ "updated": "2026-12-28T17:37+00:00"
 }
