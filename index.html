@@ -60,7 +60,7 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 6px 
 nav.hide{transform:translateY(-140%)}
 .logo{font-weight:700;letter-spacing:.08em;margin-right:12px}.logo b{color:var(--ac)}
 .links{display:flex;position:relative}
-.links a{padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--mut);position:relative;z-index:1;transition:color .3s;white-space:nowrap}
+.links a{padding:8px 12px;border-radius:999px;font-size:.9rem;color:var(--mut);position:relative;z-index:1;transition:color .3s;white-space:nowrap}
 .links a.on,.links a:hover{color:var(--tx)}
 .pill{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
 .ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;font-size:1rem}
@@ -68,7 +68,7 @@ nav.hide{transform:translateY(-140%)}
 .lang span{padding:5px 9px;border-radius:999px;transition:background .3s,color .3s}
 .lang span.on{background:var(--ac);color:#111}
 .burger{display:none}
-@media(max-width:820px){
+@media(max-width:1020px){
 nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);width:calc(100% - 24px);justify-content:space-between}
 .links{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:var(--bg);transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .links.open{transform:none}.links a{font-size:1.8rem;color:var(--tx)}.pill{display:none}
@@ -122,6 +122,48 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);widt
 .row{display:grid;grid-template-columns:110px 1fr auto;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:.9rem;transition:background .3s}
 .row:last-child{border:0}.row:hover{background:var(--card)}.row em{font-style:normal;color:var(--ac2)}
 @media(max-width:600px){.row{grid-template-columns:1fr auto}.row .mono:first-child{grid-column:1/-1;color:var(--mut)}}
+/* locator */
+.loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;margin-top:34px;align-items:start}
+@media(max-width:900px){.loc{grid-template-columns:minmax(0,1fr)}}
+.mapbox{border:1px solid var(--line);border-radius:26px;background:radial-gradient(circle at 50% 50%,var(--bg2),var(--bg));padding:10px;width:100%;max-width:640px;aspect-ratio:1/1}
+#map{width:100%;height:100%;display:block}
+.panel{display:grid;gap:14px;min-width:0}
+.qth{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.lab{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+.inp{flex:1 1 130px;min-width:0;padding:11px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;outline:none;transition:border-color .3s,box-shadow .3s}
+.inp.up{text-transform:uppercase;letter-spacing:.1em}
+.inp:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.inrow .btn{padding:11px 22px}
+.qinfo{margin-top:12px;font-size:.85rem;color:var(--tx);min-height:1.4em;overflow-wrap:anywhere}
+.qinfo.err{color:var(--ac)}
+.hint{font-size:.8rem;color:var(--mut);margin:0}
+.dx{border:1px solid var(--line);border-radius:18px;overflow:hidden;max-height:310px;overflow-y:auto}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:.82rem;cursor:pointer;transition:background .25s}
+.row2:last-child{border:0}.row2:hover,.row2.hl{background:var(--card)}.row2 b{color:var(--ac2);display:inline-block;min-width:2.4em}.row2 span:nth-child(n+2){color:var(--mut);text-align:right}
+/* notes */
+.nbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.nbar .inp{flex:0 1 260px}.nbar .filters{margin:0}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.post{display:flex;flex-direction:column;gap:10px;text-align:left;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.post:hover,.post:focus-visible{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 20px 50px -25px var(--ac);outline:none}
+.post .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.post .chip{margin:0}.badge{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:2px 9px}
+.post time{font-size:.75rem;color:var(--mut)}
+.post h3{margin:.1em 0 0;font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.post p{margin:0;color:var(--mut);flex:1}
+.post .more{color:var(--ac);font-size:.85rem}
+.empty{grid-column:1/-1;padding:34px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:22px}
+.rd{position:fixed;inset:0;z-index:95;display:flex;justify-content:flex-end;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.rd.show{opacity:1;pointer-events:auto}
+.rd article{width:min(720px,100%);height:100%;overflow-y:auto;background:var(--bg2);border-left:1px solid var(--line);padding:clamp(22px,5vw,48px);padding-top:calc(clamp(22px,5vw,48px) + env(safe-area-inset-top,0px));padding-bottom:calc(clamp(22px,5vw,48px) + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.rd.show article{transform:none}
+.rd .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 4px;color:var(--mut);font-size:.8rem}
+.rd .meta .chip{margin:0}
+.rd h3{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:.2em 0 .6em;letter-spacing:-.02em;text-wrap:balance}
+.rd p{max-width:62ch;margin:0 0 1em}.rd h4{margin:1.8em 0 .5em;font-size:1.05rem;color:var(--ac)}
+.rd pre{margin:1.2em 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-x:auto;font-size:.85rem;line-height:1.6}
+.rd aside{margin:1.6em 0;padding:14px 18px;border-left:3px solid var(--ac2);background:var(--card);border-radius:0 12px 12px 0;color:var(--mut);font-size:.9rem}
 /* contact */
 .cwrap{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;margin-top:34px}
 @media(max-width:820px){.cwrap{grid-template-columns:1fr}}
@@ -143,7 +185,7 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   <a class="logo mono" href="#hero">LZ<b>1</b>REB</a>
   <div class="links" id="links">
     <span class="pill" id="pill"></span>
-    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#shack" data-i18n="nav_shack">Shack</a><a href="#locator" data-i18n="nav_loc">Map</a><a href="#notes" data-i18n="nav_notes">Notes</a><a href="#contact" data-i18n="nav_contact">Contact</a>
   </div>
   <button class="ib" id="theme" aria-label="Toggle theme" data-i18n-aria="aria_theme">◐</button>
   <button class="lang mono" id="lang" aria-label="Language / Език" title="Language / Език"><span data-l="en" class="on">EN</span><span data-l="bg">BG</span></button>
@@ -194,6 +236,39 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
   </div>
 </section>
 
+<section id="locator">
+  <div class="rv"><span class="tag mono" data-i18n="lc_tag">// locator</span><h2 data-i18n="lc_h">Where I am on the map</h2>
+  <p class="lead" data-i18n="lc_p">A beam-heading chart centred on my grid square: distance and bearing to well-known DX locations, plus a calculator for any station you have worked.</p></div>
+  <div class="loc">
+    <div class="mapbox rv"><canvas id="map" role="img" aria-label="Azimuthal map centred on my grid square" data-i18n-aria="lc_aria"></canvas></div>
+    <div class="panel rv">
+      <div class="qth">
+        <div class="lab mono" data-i18n="lc_my">My grid square</div>
+        <div class="inrow"><input class="inp up mono" id="qin" value="KN12" maxlength="6" spellcheck="false" autocomplete="off" aria-label="Grid square" data-i18n-aria="lc_in_aria"><button class="btn" id="qset" data-i18n="lc_set">Set</button></div>
+        <div class="qinfo mono" id="qinfo"></div>
+        <p class="hint" data-i18n="lc_ex">Example locator, I will replace it with the real one.</p>
+      </div>
+      <div class="qth">
+        <div class="lab mono" data-i18n="lc_chk">Check a station</div>
+        <div class="inrow"><input class="inp up mono" id="tin" placeholder="JO31" maxlength="6" spellcheck="false" autocomplete="off" aria-label="Station locator" data-i18n-aria="lc_tin_aria"><button class="btn" id="tset" data-i18n="lc_calc">Calculate</button></div>
+        <div class="qinfo mono" id="tinfo"></div>
+      </div>
+      <div class="dx mono" id="dx"></div>
+      <p class="hint" data-i18n="lc_hint">A straight line from the centre is the great-circle path. Rings mark 2 500, 5 000, 10 000 and 15 000 km.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="rv"><span class="tag mono" data-i18n="nt_tag">// notes</span><h2 data-i18n="nt_h">Notes &amp; guides</h2>
+  <p class="lead" data-i18n="nt_p">Short write-ups from the bench and the shack: what I built, what worked and what I would do differently. The three below are samples.</p></div>
+  <div class="nbar rv">
+    <input class="inp" id="nq" type="search" placeholder="Search notes…" data-i18n-ph="nt_ph" aria-label="Search notes" data-i18n-aria="nt_ph_aria">
+    <div class="filters" id="nf"><button class="on" data-t="all" data-i18n="f_all">All</button><button data-t="ant" data-i18n="nt_ant">Antennas</button><button data-t="dig" data-i18n="nt_dig">Digital modes</button><button data-t="ele" data-i18n="nt_ele">Electronics</button></div>
+  </div>
+  <div class="posts" id="posts"></div>
+</section>
+
 <section id="contact">
   <div class="rv"><span class="tag mono" data-i18n="co_tag">// contact</span><h2 data-i18n="co_h">Let’s make a QSO</h2></div>
   <div class="cwrap">
@@ -212,6 +287,9 @@ footer{text-align:center;padding:50px 6vw 70px;color:var(--mut);border-top:1px s
 
 <div class="lb" id="lb"><div class="box"><div class="art" id="lba"></div><div class="cap"><span id="lbt"></span><button class="btn" id="lbc" data-i18n="lb_close">Close</button></div></div></div>
 
+<div class="rd" id="rd"><article role="dialog" aria-modal="true" aria-labelledby="rdt" id="rda"><button class="btn" id="rdc" data-i18n="nt_back">Back to notes</button><div class="meta mono" id="rdm"></div><h3 id="rdt"></h3><div id="rdb"></div></article></div>
+
+<script src="land.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -252,13 +330,28 @@ co_p:"Въпроси, идеи за проекти или просто иска�
 co_info:"<b>Позивна:</b> LZ1REB<br><b>Имейл:</b> <span id=\"mail\"></span><br><b>QSL:</b> LoTW · eQSL · Директно",
 fm_n:"Име или позивна",fm_e:"Имейл",fm_m:"Съобщение",fm_s:"Изпрати съобщение",
 lb_close:"Затвори",lb_sfx:" — сложи твоя снимка",
-ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от "
+ok_msg:"Отварям имейл приложението… 73!",mail_subj:"Съобщение от ",
+nav_loc:"Карта",nav_notes:"Бележки",
+lc_tag:"// локатор",lc_h:"Къде съм на картата",
+lc_p:"Азимутална карта с център моя локатор: разстояние и посока към известни DX места, и калкулатор за всяка станция, с която си работил.",
+lc_aria:"Азимутална карта с център моя локатор",lc_in_aria:"Локатор",lc_tin_aria:"Локатор на станция",
+lc_my:"Моят локатор",lc_set:"Задай",lc_ex:"Примерен локатор, ще го сменя с истинския.",
+lc_chk:"Провери станция",lc_calc:"Изчисли",
+lc_hint:"Правата линия от центъра е пътят по голяма окръжност. Кръговете са на 2 500, 5 000, 10 000 и 15 000 km.",
+lc_err:"Въведи локатор от 4 или 6 знака, напр. KN12 или KN12ab.",lc_sp:"къс път",lc_lp:"дълъг път",lc_card:"С,И,Ю,З",
+nt_tag:"// бележки",nt_h:"Бележки и наръчници",
+nt_p:"Кратки статии от работния плот и от радиостанцията: какво направих, какво проработи и какво бих променил. Трите по-долу са примери.",
+nt_ph:"Търси в бележките…",nt_ph_aria:"Търси в бележките",nt_ant:"Антени",nt_dig:"Цифрови режими",nt_ele:"Електроника",
+nt_back:"Назад към бележките",nt_read:"Прочети",nt_min:"мин",nt_sample:"Пример",nt_empty:"Няма бележки по това търсене."
 };
-var EN_X={lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from "};
-var LS="lz1reb-lang",lang="en";
-var els=$$("[data-i18n]"),aels=$$("[data-i18n-aria]");
+var EN_X={lb_sfx:" — replace with your photo",ok_msg:"Opening your email app… 73!",mail_subj:"Message from ",
+lc_err:"Enter a 4 or 6 character locator, e.g. KN12 or KN12ab.",lc_sp:"short path",lc_lp:"long path",lc_card:"N,E,S,W",
+nt_read:"Read",nt_min:"min",nt_sample:"Sample",nt_empty:"No notes match this search."};
+var LS="lz1reb-lang",lang="en",hooks=[];
+var els=$$("[data-i18n]"),aels=$$("[data-i18n-aria]"),pels=$$("[data-i18n-ph]");
 els.forEach(function(el){el.setAttribute("data-en",el.innerHTML)});
 aels.forEach(function(el){el.setAttribute("data-en-aria",el.getAttribute("aria-label"))});
+pels.forEach(function(el){el.setAttribute("data-en-ph",el.getAttribute("placeholder"))});
 var TITLE_EN=document.title,descM=$('meta[name="description"]'),DESC_EN=descM.getAttribute("content");
 function tr(k){return lang==="bg"&&BG[k]!==undefined?BG[k]:EN_X[k]}
 function renderMail(){var m=$("#mail");if(m)m.innerHTML='<a href="mailto:'+EMAIL+'" style="color:var(--ac)">'+EMAIL+'</a>'}
@@ -276,6 +369,7 @@ function apply(l){
   lang=l;
   els.forEach(function(el){var k=el.getAttribute("data-i18n");el.innerHTML=(l==="bg"&&BG[k]!==undefined)?BG[k]:el.getAttribute("data-en")});
   aels.forEach(function(el){var k=el.getAttribute("data-i18n-aria");el.setAttribute("aria-label",(l==="bg"&&BG[k]!==undefined)?BG[k]:el.getAttribute("data-en-aria"))});
+  pels.forEach(function(el){var k=el.getAttribute("data-i18n-ph");el.setAttribute("placeholder",(l==="bg"&&BG[k]!==undefined)?BG[k]:el.getAttribute("data-en-ph"))});
   root.setAttribute("lang",l);
   document.title=l==="bg"?BG.title:TITLE_EN;
   descM.setAttribute("content",l==="bg"?BG.desc:DESC_EN);
@@ -283,6 +377,7 @@ function apply(l){
   $$(".g").forEach(function(g,i){g.querySelector("span").textContent=cap(i)});
   if(cur>=0&&$("#lb").classList.contains("show"))$("#lbt").textContent=cap(cur)+tr("lb_sfx");
   renderMail();
+  hooks.forEach(function(f){f()});
   try{localStorage.setItem(LS,l)}catch(e){}
   setTimeout(function(){mv($(".links a.on")||links[0])},60);
 }
@@ -316,6 +411,149 @@ $("#lbc").onclick=function(){$("#lb").classList.remove("show")};$("#lb").onclick
 addEventListener("keydown",function(e){if(e.key==="Escape")$("#lb").classList.remove("show")});
 /* ---------- contact form -> mailto ---------- */
 $("#form").addEventListener("submit",function(e){e.preventDefault();var s=tr("mail_subj")+$("#n").value,b=$("#m").value+"\n\n— "+$("#n").value+" ("+$("#e").value+")";$("#ok").textContent=tr("ok_msg");location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)});
+/* ---------- locator map (azimuthal equidistant, centred on my grid square) ---------- */
+var CITIES=[["W","New York","Ню Йорк",40.71,-74.01],["W6","Los Angeles","Лос Анджелис",34.05,-118.24],["PY","São Paulo","Сао Пауло",-23.55,-46.63],["JA","Tokyo","Токио",35.68,139.69],["VK","Sydney","Сидни",-33.87,151.21],["ZS","Cape Town","Кейптаун",-33.92,18.42],["VU","Delhi","Делхи",28.61,77.21],["UA","Moscow","Москва",55.76,37.62],["TF","Reykjavik","Рейкявик",64.15,-21.94],["SU","Cairo","Кайро",30.04,31.24],["ZL","Wellington","Уелингтън",-41.29,174.78],["9V","Singapore","Сингапур",1.35,103.82]];
+var RAD=Math.PI/180,KMR=6371,Q=null,TG=null,hl=-1,landPath=null,rows=[],mapOn=false,qErr=false,tErr=false;
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loc2ll(s){s=(s||"").trim().toUpperCase();if(!/^[A-R]{2}\d{2}([A-X]{2})?$/.test(s))return null;
+  var lon=(s.charCodeAt(0)-65)*20-180+(+s.charAt(2))*2,lat=(s.charCodeAt(1)-65)*10-90+(+s.charAt(3));
+  if(s.length===6){lon+=(s.charCodeAt(4)-65)*5/60+2.5/60;lat+=(s.charCodeAt(5)-65)*2.5/60+1.25/60}else{lon+=1;lat+=.5}
+  return{lat:lat,lon:lon,loc:s.length===6?s.slice(0,4)+s.slice(4).toLowerCase():s}}
+function geo(a,b){var p1=a.lat*RAD,p2=b.lat*RAD,dl=(b.lon-a.lon)*RAD,s1=Math.sin((p2-p1)/2),s2=Math.sin(dl/2);
+  var h=s1*s1+Math.cos(p1)*Math.cos(p2)*s2*s2,c=2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+  var th=Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl));
+  return{c:c,d:c*KMR,br:(th/RAD+360)%360}}
+function proj(g){var r=g.c/Math.PI,t=g.br*RAD;return[r*Math.sin(t),-r*Math.cos(t)]}
+function nf(n){return Math.round(n).toLocaleString(lang==="bg"?"bg-BG":"en-US")}
+function ll2s(o){var bg=lang==="bg";return Math.abs(o.lat).toFixed(1)+"° "+(o.lat<0?(bg?"Ю":"S"):(bg?"С":"N"))+" · "+Math.abs(o.lon).toFixed(1)+"° "+(o.lon<0?(bg?"З":"W"):(bg?"И":"E"))}
+function mkT(ll){var g=geo(Q,ll);return{ll:ll,g:g,p:proj(g)}}
+function buildMap(){
+  landPath=new Path2D();
+  (window.LAND||[]).forEach(function(r){for(var i=0;i<r.length;i+=2){var p=proj(geo(Q,{lat:r[i+1],lon:r[i]}));if(i)landPath.lineTo(p[0],p[1]);else landPath.moveTo(p[0],p[1])}landPath.closePath()});
+  rows=CITIES.map(function(c){var g=geo(Q,{lat:c[3],lon:c[4]});return{c:c,g:g,p:proj(g)}}).filter(function(o){return o.g.d>300}).sort(function(a,b){return a.g.d-b.g.d});
+  if(TG)TG=mkT(TG.ll);
+  hl=-1;renderLoc()}
+function renderLoc(){
+  var qi=$("#qinfo"),ti=$("#tinfo");
+  qi.textContent=qErr?tr("lc_err"):Q.loc+" · "+ll2s(Q);qi.classList.toggle("err",qErr);
+  ti.textContent=tErr?tr("lc_err"):(TG?TG.ll.loc+" · "+nf(TG.g.d)+" km · "+tr("lc_sp")+" "+Math.round(TG.g.br)+"° · "+tr("lc_lp")+" "+Math.round((TG.g.br+180)%360)+"°":"");ti.classList.toggle("err",tErr);
+  var dx=$("#dx");dx.innerHTML="";
+  rows.forEach(function(o,i){var r=document.createElement("div");r.className="row2";r.innerHTML='<span><b></b><i style="font-style:normal"></i></span><span></span><span></span>';
+    r.querySelector("b").textContent=o.c[0];r.querySelector("i").textContent=lang==="bg"?o.c[2]:o.c[1];
+    r.children[1].textContent=nf(o.g.d)+" km";r.children[2].textContent=Math.round(o.g.br)+"°";
+    r.onclick=function(){setHl(hl===i?-1:i)};dx.appendChild(r)})}
+function setHl(i){hl=i;$$("#dx .row2").forEach(function(r,k){r.classList.toggle("hl",k===i)})}
+function setQ(){var ll=loc2ll($("#qin").value);if(!ll){qErr=true;renderLoc();return}qErr=false;Q=ll;buildMap()}
+function setT(){var v=$("#tin").value;if(!v.trim()){TG=null;tErr=false;renderLoc();return}var ll=loc2ll(v);if(!ll){tErr=true;renderLoc();return}tErr=false;TG=mkT(ll);renderLoc()}
+$("#qset").onclick=setQ;$("#tset").onclick=setT;
+$("#qin").addEventListener("keydown",function(e){if(e.key==="Enter")setQ()});$("#tin").addEventListener("keydown",function(e){if(e.key==="Enter")setT()});
+var mc=$("#map");
+mc.addEventListener("mousemove",function(e){var r=mc.getBoundingClientRect(),c=r.width/2,R=c-24,mx=e.clientX-r.left,my=e.clientY-r.top,best=-1,bd=16;rows.forEach(function(o,i){var d=Math.hypot(c+o.p[0]*R-mx,c+o.p[1]*R-my);if(d<bd){bd=d;best=i}});if(best!==hl)setHl(best)});
+mc.addEventListener("mouseleave",function(){setHl(-1)});
+new IntersectionObserver(function(en){mapOn=en[0].isIntersecting},{rootMargin:"120px"}).observe(mc);
+function drawMap(ts){
+  requestAnimationFrame(drawMap);
+  if(!mapOn||!Q)return;
+  var dpr=Math.min(devicePixelRatio||1,2),w=mc.clientWidth;if(!w)return;
+  var px=Math.round(w*dpr);if(mc.width!==px){mc.width=px;mc.height=px}
+  var g=mc.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,w);
+  var cs=getComputedStyle(root),ac=cs.getPropertyValue("--ac").trim(),ac2=cs.getPropertyValue("--ac2").trim(),tx=cs.getPropertyValue("--tx").trim(),mut=cs.getPropertyValue("--mut").trim(),ln=cs.getPropertyValue("--line").trim(),cd=cs.getPropertyValue("--card").trim();
+  var c=w/2,R=c-24,i,t=RM?0:ts;
+  g.beginPath();g.arc(c,c,R,0,7);g.fillStyle=cd;g.fill();g.strokeStyle=ln;g.lineWidth=1.5;g.stroke();
+  g.save();g.translate(c,c);g.scale(R,R);g.lineWidth=1/R;g.fillStyle=ac2;g.strokeStyle=ac2;
+  g.globalAlpha=.17;g.fill(landPath);g.globalAlpha=.6;g.stroke(landPath);g.restore();g.globalAlpha=1;
+  g.font="10px ui-monospace,monospace";g.textAlign="center";g.textBaseline="middle";
+  [2500,5000,10000,15000].forEach(function(d){var r=R*d/20015;g.beginPath();g.arc(c,c,r,0,7);g.strokeStyle=ln;g.lineWidth=1;g.stroke();g.fillStyle=mut;g.fillText(nf(d/1000)+"k",c,c-r+8)});
+  var cardinals=tr("lc_card").split(",");
+  for(i=0;i<12;i++){var a=i*30*RAD,sx=Math.sin(a),sy=-Math.cos(a);g.beginPath();g.moveTo(c+sx*R*.04,c+sy*R*.04);g.lineTo(c+sx*R,c+sy*R);g.strokeStyle=ln;g.lineWidth=i%3?.5:1;g.stroke();
+    if(i%3===0){g.fillStyle=tx;g.font="bold 12px ui-monospace,monospace";g.fillText(cardinals[i/3],c+sx*(R+13),c+sy*(R+13))}}
+  g.font="10px ui-monospace,monospace";
+  if(!RM){var sw=(t/1000*.7)%(Math.PI*2);for(i=0;i<36;i++){g.beginPath();g.moveTo(c,c);g.arc(c,c,R,sw-(i+1)*.028-Math.PI/2,sw-i*.028-Math.PI/2);g.closePath();g.globalAlpha=.16*(1-i/36);g.fillStyle=ac;g.fill()}g.globalAlpha=1}
+  if(TG){var tx2=c+TG.p[0]*R,ty2=c+TG.p[1]*R;g.beginPath();g.moveTo(c,c);g.lineTo(tx2,ty2);g.setLineDash([5,4]);g.strokeStyle=tx;g.lineWidth=1.2;g.stroke();g.setLineDash([]);
+    g.beginPath();g.arc(tx2,ty2,5,0,7);g.strokeStyle=tx;g.lineWidth=2;g.stroke();g.fillStyle=tx;g.font="bold 11px ui-monospace,monospace";g.fillText(TG.ll.loc,tx2,ty2-15)}
+  g.font="bold 11px ui-monospace,monospace";
+  rows.forEach(function(o,k){var x=c+o.p[0]*R,y=c+o.p[1]*R,on=k===hl;g.beginPath();g.arc(x,y,on?6:3.5,0,7);g.fillStyle=ac;g.fill();if(on){g.strokeStyle=tx;g.lineWidth=2;g.stroke()}
+    g.fillStyle=on?tx:mut;g.fillText(o.c[0],x,y-(on?13:10))});
+  var ph=RM?.3:(t/1100)%1;g.beginPath();g.arc(c,c,5+ph*18,0,7);g.strokeStyle=ac;g.globalAlpha=1-ph;g.lineWidth=2;g.stroke();g.globalAlpha=1;
+  g.beginPath();g.arc(c,c,5.5,0,7);g.fillStyle=ac;g.fill();g.strokeStyle=cs.getPropertyValue("--bg").trim();g.lineWidth=2;g.stroke()}
+Q=loc2ll("KN12");buildMap();hooks.push(renderLoc);requestAnimationFrame(drawMap);
+
+/* ---------- notes (sample posts; EN/BG) ---------- */
+var TAGN={ant:["Antennas","Антени"],dig:["Digital modes","Цифрови режими"],ele:["Electronics","Електроника"]};
+var POSTS=[
+{id:"dipole40",tag:"ant",date:"2026-12-20",min:6,
+ en:{t:"A 40 m wire dipole in one afternoon",x:"Two wires, a feed point and a rope: the most honest antenna there is, and a good first build.",b:[
+  ["p","A half-wave dipole is still the most honest antenna: two wires, a feed point and a bit of rope. For 7.1 MHz the starting length is about 142.6 ÷ 7.1 ≈ 20.1 m in total, so roughly 10 m per leg."],
+  ["h","What you need"],
+  ["p","Two 10.5 m pieces of insulated wire (the extra half metre is for trimming), a 1:1 current balun, three insulators, 20 to 30 m of coax and enough rope to reach your supports."],
+  ["code","L (total, m) = 142.6 / f (MHz)\n7.100 MHz  →  20.08 m\n7.150 MHz  →  19.94 m"],
+  ["h","Trim with an analyzer"],
+  ["p","Hoist it as high as you can, measure the SWR across the band and shorten both legs equally, a few centimetres at a time, until the minimum sits where you operate. Wire stretches during the first weeks, so measure again."],
+  ["note","Sample post. Replace it with your own notes and photos."]]},
+ bg:{t:"Дипол за 40 m за един следобед",x:"Две жици, захранваща точка и въже: най-честната антена и добра първа конструкция.",b:[
+  ["p","Полувълновият дипол си остава най-честната антена: две жици, захранваща точка и малко въже. За 7,1 MHz началната дължина е около 142,6 ÷ 7,1 ≈ 20,1 m общо, тоест около 10 m на рамо."],
+  ["h","Какво ти трябва"],
+  ["p","Две парчета изолирана жица по 10,5 m (допълнителните половин метър са за подрязване), 1:1 токов балун, три изолатора, 20 до 30 m коаксиален кабел и достатъчно въже до опорите."],
+  ["code","L (общо, m) = 142,6 / f (MHz)\n7,100 MHz  →  20,08 m\n7,150 MHz  →  19,94 m"],
+  ["h","Настройка с анализатор"],
+  ["p","Вдигни го възможно най-високо, измери КСВ в целия диапазон и скъсявай двете рамена поравно, по няколко сантиметра, докато минимумът дойде там, където работиш. Жицата се разтяга през първите седмици, затова измери отново."],
+  ["note","Примерна статия. Замени я със собствени бележки и снимки."]]}},
+{id:"ft8first",tag:"dig",date:"2026-12-12",min:5,
+ en:{t:"FT8: your first QSO in ten minutes",x:"Short messages in fixed 15-second slots: a precise clock matters more than a big antenna.",b:[
+  ["p","FT8 sends short messages in fixed 15-second slots, so an accurate clock matters more than a big antenna. Let your computer sync its time automatically and let WSJT-X do the rest."],
+  ["h","Quick start"],
+  ["p","Install WSJT-X, choose your radio and sound card in Settings, pick 20 m (14.074 MHz, USB) and set the audio level so the ALC barely moves."],
+  ["code","20 m   14.074 MHz  USB\n40 m    7.074 MHz  USB\n 2 m  144.174 MHz  USB"],
+  ["p","Double-click a CQ in the right-hand window, wait for the report and answer in turn. Most contacts finish within four to six slots."],
+  ["note","Sample post. Replace it with your own notes and photos."]]},
+ bg:{t:"FT8: първото ти QSO за десет минути",x:"Кратки съобщения в фиксирани 15-секундни слотове: точният часовник е по-важен от голямата антена.",b:[
+  ["p","FT8 изпраща кратки съобщения във фиксирани 15-секундни слотове, затова точният часовник е по-важен от голямата антена. Остави компютъра да синхронизира часа автоматично, а WSJT-X ще свърши останалото."],
+  ["h","Бърз старт"],
+  ["p","Инсталирай WSJT-X, избери радиостанцията и звуковата карта в Settings, настрой 20 m (14,074 MHz, USB) и нивото на звука така, че ALC почти да не помръдва."],
+  ["code","20 m   14,074 MHz  USB\n40 m    7,074 MHz  USB\n 2 m  144,174 MHz  USB"],
+  ["p","Кликни два пъти върху CQ в десния прозорец, изчакай рапорта и отговаряй на ред. Повечето контакти приключват за четири до шест слота."],
+  ["note","Примерна статия. Замени я със собствени бележки и снимки."]]}},
+{id:"firstpcb",tag:"ele",date:"2026-12-05",min:4,
+ en:{t:"Lessons from my first PCB",x:"The checklist I wish I had before ordering my first board.",b:[
+  ["p","My first board worked on the third try. This is the checklist I wish I had before ordering."],
+  ["code","1. Check every footprint against the real part\n2. Leave a test point on each supply rail\n3. Put decoupling capacitors next to the pins\n4. Print at 1:1 and lay the parts on the paper"],
+  ["p","Printing the layout at actual size and placing the parts on it catches more mistakes than any design-rule check."],
+  ["note","Sample post. Replace it with your own notes and photos."]]},
+ bg:{t:"Какво научих от първата си платка",x:"Списъкът, който ми се иска да имах преди да поръчам първата си платка.",b:[
+  ["p","Първата ми платка заработи от третия опит. Ето списъка, който ми се иска да имах преди да поръчам."],
+  ["code","1. Сверявай всеки footprint с истинския елемент\n2. Остави контролна точка на всяко захранване\n3. Слагай блокиращите кондензатори до изводите\n4. Разпечатай в мащаб 1:1 и наредѝ елементите върху листа"],
+  ["p","Разпечатката в реален размер с наредени върху нея елементи хваща повече грешки от всяка проверка на правилата за дизайн."],
+  ["note","Примерна статия. Замени я със собствени бележки и снимки."]]}}
+];
+var ntag="all",nq="",opener=null;
+function pl(p){return lang==="bg"?p.bg:p.en}
+function pdate(d){return new Date(d+"T12:00:00Z").toLocaleDateString(lang==="bg"?"bg-BG":"en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+function tagn(k){return TAGN[k][lang==="bg"?1:0]}
+function renderPosts(){
+  var box=$("#posts");box.innerHTML="";var n=0;
+  POSTS.forEach(function(p){var o=pl(p),hay=(o.t+" "+o.x+" "+o.b.map(function(b){return b[1]}).join(" ")).toLowerCase();
+    if((ntag!=="all"&&p.tag!==ntag)||(nq&&hay.indexOf(nq)<0))return;n++;
+    var b=document.createElement("button");b.type="button";b.className="post";
+    b.innerHTML='<span class="top"><span class="chip"></span><span class="badge mono"></span></span><time class="mono"></time><h3></h3><p></p><span class="more mono"></span>';
+    b.querySelector(".chip").textContent=tagn(p.tag);b.querySelector(".badge").textContent=tr("nt_sample");
+    b.querySelector("time").textContent=pdate(p.date)+" · "+p.min+" "+tr("nt_min");b.querySelector("time").setAttribute("datetime",p.date);
+    b.querySelector("h3").textContent=o.t;b.querySelector("p").textContent=o.x;b.querySelector(".more").textContent=tr("nt_read")+" →";
+    b.onclick=function(){openPost(p,b)};box.appendChild(b)});
+  if(!n){var e=document.createElement("div");e.className="empty";e.textContent=tr("nt_empty");box.appendChild(e)}}
+var curPost=null;
+function fillReader(){
+  if(!curPost)return;var p=curPost,o=pl(p),m=$("#rdm");m.innerHTML='<span class="chip"></span><time></time>';
+  m.querySelector(".chip").textContent=tagn(p.tag);m.querySelector("time").textContent=pdate(p.date)+" · "+p.min+" "+tr("nt_min");
+  $("#rdt").textContent=o.t;var bd=$("#rdb");bd.innerHTML="";
+  o.b.forEach(function(x){var el=document.createElement({p:"p",h:"h4",code:"pre",note:"aside"}[x[0]]);if(x[0]==="code"){var cc=document.createElement("code");cc.className="mono";cc.textContent=x[1];el.appendChild(cc)}else el.textContent=x[1];bd.appendChild(el)})}
+function openPost(p,btn){curPost=p;opener=btn;fillReader();$("#rd").classList.add("show");$("#rda").scrollTop=0;document.body.style.overflow="hidden";$("#rdc").focus()}
+function closePost(){$("#rd").classList.remove("show");document.body.style.overflow="";if(opener)opener.focus()}
+$("#rdc").onclick=closePost;$("#rd").addEventListener("click",function(e){if(e.target.id==="rd")closePost()});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#rd").classList.contains("show"))closePost()});
+$("#nq").addEventListener("input",function(){nq=this.value.trim().toLowerCase();renderPosts()});
+$$("#nf button").forEach(function(b){b.onclick=function(){$$("#nf button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");ntag=b.dataset.t;renderPosts()}});
+renderPosts();hooks.push(function(){renderPosts();fillReader()});
+
 /* ---------- waveform ---------- */
 var cv=$("#wave"),cx=cv.getContext("2d"),W,H,mx=.5,t=0;
 function rs(){var r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=cv.parentElement.offsetHeight*r}rs();addEventListener("resize",rs);
