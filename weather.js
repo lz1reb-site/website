@@ -106,7 +106,6 @@ function icon(k,day,s){
 function dayNowOf(d){if(d.demo)return d.day;var n=localMs(d);return(n>=parseL(d.rise)&&n<parseL(d.set))?1:0}
 function chipRender(){
   var el=document.getElementById("wxchip");if(!el||!data)return;var k=kind(data.code),dn=dayNowOf(data),c=SKY[k][dn?0:1];
-  el.style.background="linear-gradient(160deg,"+c[0]+","+c[1]+")";
   var v=document.getElementById("wxcv");v.textContent=temp(data.t)+"°";
   var nm=(data.city?data.city+" · ":"")+tr("c")[k]+" · "+temp(data.t)+"°"+(imp?"F":"C");el.title=nm;el.setAttribute("aria-label",tr("ttl")+": "+nm);el.hidden=false}
 function publish(){window.WXDATA=data;chipRender();try{document.dispatchEvent(new CustomEvent("wx:data",{detail:data}))}catch(e){}}
