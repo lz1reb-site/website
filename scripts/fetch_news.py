@@ -17,6 +17,12 @@ FEEDS = [
 # Manufacturers rarely publish feeds, so new-model news is found by keyword in every feed above.
 # Matching items get "g": true and show under the "New gear" filter on the site.
 GEAR = re.compile(r"\b(icom|yaesu|kenwood|elecraft|flexradio|flex radio|xiegu|alinco|anytone|baofeng|radioddity|tyt|retevis|qrp labs|sdrplay|airspy|hardrock|expert electronics|sunsdr|apache labs|lab599|munin|zumspot|openrtx|ic-\d{3,4}|ft-\d{2,4}|ts-\d{3,4}|tm-[a-z]?\d{3}|kx[23]|g90|x6100)\b|\b(new|launch(?:es|ed)?|unveil(?:s|ed)?|introduc(?:es|ed)|announc(?:es|ed)|premiere|release[sd]?)\b.{0,60}\b(transceiver|handheld|radio|rig|amplifier|antenna|receiver|sdr)\b", re.I)
+# Bulgarian sources: (name, feed to try first, page to scrape if there is no working feed, link regex, language).
+# The link regex must capture the article path/URL in group 1.
+SITES = [
+    ("БФРС", "https://bfra.bg/rss.xml", "https://bfra.bg/",
+     r'href="((?:https?://(?:www\.)?bfra\.bg)?/(?:en/)?(?:news|node)/\d+)"', "bg"),
+]
 PER_FEED, TOTAL = 15, 80
 UA = {"User-Agent": "lz1reb.com news collector (+https://lz1reb.com)"}
 
@@ -79,6 +85,67 @@ def parse_feed(data, source, lang):
             break
     return out
 
+def meta(page, *names):
+    for n in names:
+        m = (re.search(r'<meta[^>]+(?:property|name)=["\']%s["\'][^>]+content=["\']([^"\']*)["\']' % re.escape(n), page, re.I)
+             or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']%s["\']' % re.escape(n), page, re.I))
+        if m and clean(m.group(1)):
+            return clean(m.group(1))
+    return ""
+
+def article(url, source, lang):
+    """Reads one article page: title, date and a short excerpt from the usual meta tags."""
+    page = get(url).decode("utf-8", "replace")
+    title = meta(page, "og:title", "twitter:title")
+    if not title:
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S | re.I) or re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
+        title = clean(m.group(1)) if m else ""
+    title = re.sub(r"\s*[|\u2013\u2014-]\s*(БФРС|BFRA|Bulgarian Federation.*)$", "", title, flags=re.I)
+    d = parse_date(meta(page, "article:published_time", "og:updated_time", "date", "DC.date"))
+    if not d:
+        m = re.search(r'<time[^>]+datetime=["\']([^"\']+)', page, re.I)
+        d = parse_date(m.group(1)) if m else None
+    if not d:
+        m = re.search(r"\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b", page)
+        if m:
+            try:
+                d = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), 12, tzinfo=timezone.utc)
+            except ValueError:
+                d = None
+    if not title:
+        return None
+    x = meta(page, "og:description", "description")
+    now = d or datetime.now(timezone.utc)
+    return {"t": clean(title, 200), "u": url, "s": source, "l": lang, "d": now.strftime("%Y-%m-%d"),
+            "ts": now.isoformat(timespec="minutes"), "x": clean(x, 220)}
+
+def scrape(source, index, pattern, lang, known):
+    page = get(index).decode("utf-8", "replace")
+    host = re.match(r"https?://[^/]+", index).group(0)
+    news, other = [], []
+    for href in re.findall(pattern, page):
+        m = re.search(r"/(news|node)/(\d+)", href)
+        if not m:
+            continue
+        canon = "%s/node/%s" % (host, m.group(2))
+        bucket = news if m.group(1) == "news" else other
+        if canon not in news and canon not in other:
+            bucket.append(canon)
+    # Real news links look like /news/<id>; plain /node/<id> links are used only if there are none.
+    urls = news or other
+    out = []
+    for u in urls[:PER_FEED]:
+        if u in known:
+            out.append(known[u])
+            continue
+        try:
+            a = article(u, source, lang)
+            if a:
+                out.append(a)
+        except Exception as e:
+            print(source, u, "failed:", e, file=sys.stderr)
+    return out
+
 def num(v):
     try:
         return float(v)
@@ -119,8 +186,27 @@ def main():
         except Exception as e:
             print(name, "failed:", e, file=sys.stderr)
             items += [i for i in old.get("items", []) if i.get("s") == name]
+    known = {i["u"]: i for i in old.get("items", [])}
+    for name, feed, page, pattern, lang in SITES:
+        got = []
+        try:
+            got = parse_feed(get(feed), name, lang)
+            print(name, "feed:", len(got), "items")
+        except Exception as e:
+            print(name, "feed not available:", e, file=sys.stderr)
+        if not got:
+            try:
+                got = scrape(name, page, pattern, lang, known)
+                print(name, "scraped:", len(got), "items")
+            except Exception as e:
+                print(name, "scrape failed:", e, file=sys.stderr)
+        if got:
+            items += got
+            ok += 1
+        else:
+            items += [i for i in old.get("items", []) if i.get("s") == name]
     if not ok:
-        print("all feeds failed, keeping the old file", file=sys.stderr)
+        print("all sources failed, keeping the old file", file=sys.stderr)
         return
     seen, merged = set(), []
     for i in sorted(items, key=lambda x: x.get("ts") or x["d"], reverse=True):
