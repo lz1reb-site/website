@@ -1,6 +1,69 @@
 {
  "items": [
   {
+   "t": "VK6BWI Australia 2026",
+   "u": "https://www.dxzone.com/events/dx-operation/vk6bwi-australia/",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T14:35+00:00",
+   "x": "VK6JSW is active as VK6BWI from Barrow Island, Australia, tentatively scheduled from 1 to 31 December 2026. Activity takes place during off-shift hours using portable equipment and vertical antennas, counting for IOTA…"
+  },
+  {
+   "t": "V47JA St. Kitts & Nevis 2027",
+   "u": "https://www.dxzone.com/events/dx-operation/v47ja-st-kitts-nevis/",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T14:35+00:00",
+   "x": "Callsign: V47JA — St. Kitts & Nevis (04 Jan — 08 Jan 2027 UTC)"
+  },
+  {
+   "t": "P44AA Aruba 2027",
+   "u": "https://www.dxzone.com/events/dx-operation/p44aa-aruba/",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T14:35+00:00",
+   "x": "DL4MM will be active as P44AA from Aruba from 22 January to 3 February 2027. Activity is planned on 10m, 15m, 160m, 20m, 30m, 40m, 6m and 80m, CW, digital and SSB. The station will take part in CQ 160m CW Contest. QSL…"
+  },
+  {
+   "t": "CP/WJ2O Bolivia 2027",
+   "u": "https://www.dxzone.com/events/dx-operation/cp-wj2o-bolivia/",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T14:35+00:00",
+   "x": "WJ2O will be active as CP/WJ2O from Bolivia from 17 to 23 February 2027. Activity is planned on CW; no bands announced. The station will take part in ARRL DX CW Contest. QSL via [...]. (17 Feb — 23 Feb 2027 UTC)"
+  },
+  {
+   "t": "JW6VM Svalbard 2027",
+   "u": "https://www.dxzone.com/events/dxpedition/jw6vm-svalbard/",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T14:35+00:00",
+   "x": "LA6VM, LA9DL and LA7X will be active as JW6VM from Spitsbergen Island, Svalbard from 6 to 11 October 2027. The operation counts for IOTA EU-026 (Spitsbergen Island-Svalbard Island). Activity is planned on 160m, 80m…"
+  },
+  {
+   "t": "5H1RK – Tanzania",
+   "u": "https://www.dx-world.net/5h1rk-tanzania/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T12:40+00:00",
+   "x": "[PICS] Many thanks to Rafal for sending these pics of his activity from Zanzibar island, AF-032. Certainly looks like a nice QTH! [DECEMBER 28] – by Rafal, SP3RK. I’m already active from Zanzibar island as 5H1RK, mainly…"
+  },
+  {
+   "t": "S79/OL1T – Seychelles",
+   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T12:27+00:00",
+   "x": "[UPDATE / PICS] It’s day 2 of the S79/OL1T Seychelles DXpedition and the team has been busy setting up more antennas. Pictures as always credit to OK6DJ. [DECEMBER 28] All crew arrived at their QTH and station build-up…"
+  },
+  {
    "t": "DXpedition Timeline – JANUARY",
    "u": "https://www.dx-world.net/dxpedition-timeline-january/",
    "s": "DX World",
@@ -46,6 +109,33 @@
    "x": "[UPDATE] by Andrew, KL5SE. I made it to Mt. Newall camp and plan to spend about 10 days here. I’ll try to operate every day as time allows. It’s a beautiful view of the Dry Valleys from up here – I’ll get some picture…"
   },
   {
+   "t": "HamNexa - Ham Radio Exam Prep",
+   "u": "https://www.dxzone.com/dx37275/hamnexa-ham-radio-exam-prep.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T00:00+00:00",
+   "x": "HamNexa offers U.S. amateur radio exam preparation for iOS and Android, covering 1,431 pool questions across Technician, General, and Extra licenses. - Listed in Ham Radio/Exams/Exam Practice"
+  },
+  {
+   "t": "WINTER SWL CONTEST 2027",
+   "u": "https://www.dxzone.com/dx37313/winter-swl-contest-2027.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T00:00+00:00",
+   "x": "Rules and guidelines for the Winter SWL Contest organized by F0DUW, covering 160m through 40m reception across CW, SSB, and FT8 modes. - Listed in DX Resources/Contest/Contest Rules"
+  },
+  {
+   "t": "BriskToolkit Ham Satellite Doppler CHIRP CSV",
+   "u": "https://www.dxzone.com/dx37380/brisktoolkit-ham-satellite-doppler-chirp-csv.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T00:00+00:00",
+   "x": "Generate Doppler-corrected memory channel CSVs for FM satellites to import into CHIRP, RT Systems, Yaesu, Icom, and AnyTone radio programming software. - Listed in Software/Satellite tracking"
+  },
+  {
    "t": "TRXdeck SDR Software for the Icom IC-7300",
    "u": "https://www.dxzone.com/dx37455/trxdeck-sdr-software-for-the-icom-ic-7300.html",
    "s": "DXZone",
@@ -54,15 +144,6 @@
    "ts": "2026-12-29T00:00+00:00",
    "x": "TRXdeck SDR is a free software application designed specifically for controlling the Icom IC-7300 transceiver over a USB connection. It runs on 64-bit Windows 10 and 11 as well as ... - Listed in Software/Radio Control",
    "g": true
-  },
-  {
-   "t": "5H1RK – Tanzania",
-   "u": "https://www.dx-world.net/5h1rk-tanzania/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-28",
-   "ts": "2026-12-28T19:40+00:00",
-   "x": "[UPDATE] – by Rafal, SP3RK. I’m already active from Zanzibar island as 5H1RK, mainly on 17m and 15m mostly using FT8. I’m experiencing serious power supply issues and frequent power outages. I try to be on the air…"
   },
   {
    "t": "P40AA – Aruba",
@@ -99,15 +180,6 @@
    "d": "2026-12-28",
    "ts": "2026-12-28T12:32+00:00",
    "x": "[UPDATE] by Frank, F8DVD. There’s a new antenna at Ridge B station. Alex, RI1ANI recently set up a 3-element wire Yagi, 3m above the snow at the station. He’s hoping for plenty of new QSOs! Locator: NB60qx. Photos…"
-  },
-  {
-   "t": "S79/OL1T – Seychelles",
-   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-28",
-   "ts": "2026-12-28T12:27+00:00",
-   "x": "[INFO] All crew arrived at their QTH and station build-up soon started followed by first signals. Pictures by David OK6DJ. [DECEMBER 20] David, OK6DJ says he’s ready to go! A reminder this DXpedition begins on December…"
   },
   {
    "t": "DX-World Memories",
@@ -218,15 +290,6 @@
    "x": "Online RF attenuator calculator for symmetric Pi and T pads. Computes resistor values, power dissipation, and stage-by-stage chain attenuation. - Listed in Software/RF Design"
   },
   {
-   "t": "Lowestoft District & Pye Amateur Radio Club",
-   "u": "https://www.dxzone.com/dx37431/lowestoft-district-pye-amateur-radio-club.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T00:00+00:00",
-   "x": "Lowestoft District and Pye Amateur Radio Club operates in East Anglia, running local repeaters, regular on-air nets, and maintaining a club station. - Listed in Ham Radio/Clubs/Europe/UK/Southern England"
-  },
-  {
    "t": "Zarescope is a Free RTL-SDR Receiver App for the Mac",
    "u": "https://daily.hamweekly.com/2026/12/zarescope-rtl-sdr-receiver-app-mac-for-beginners/",
    "s": "Southgate ARN",
@@ -243,24 +306,6 @@
    "d": "2026-12-26",
    "ts": "2026-12-26T21:00+00:00",
    "x": "The ESP32 first released around a decade ago, unleashing an avalanche of low-power, wireless-enabled hacks and projects that would have been expensive, complicated, or impractical without such a microcontroller. But…"
-  },
-  {
-   "t": "CloudHamSuite - FT8 station in the browser",
-   "u": "https://www.dxzone.com/dx37117/cloudhamsuite-ft8-station-in-the-browser.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T00:00+00:00",
-   "x": "CloudHamSuite is an installation-free browser app operating FT8, FT4, and WSPR via Web Serial CAT control and Web Audio for transceivers like the IC-7300. - Listed in Software/Weak Signal"
-  },
-  {
-   "t": "HamFirst",
-   "u": "https://www.dxzone.com/dx37264/hamfirst.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T00:00+00:00",
-   "x": "HamFirst provides US amateur radio practice exams for Technician, General, and Extra classes, alongside antenna calculators and operating utilities. - Listed in Ham Radio/Exams/Exam Practice"
   },
   {
    "t": "KOGGE Chat Opens Public Beta for Text QSOs Over Radio",
@@ -396,24 +441,6 @@
    "d": "2026-12-24",
    "ts": "2026-12-24T00:00+00:00",
    "x": "By Sandesh (VU22DX) The full Moon on 24 December at 01:28 UTC is the closest since January 2018, at about 356,650 km. For EME operators, that makes the echo about 1.3 dB stronger than at the Moon's mean distance, and…"
-  },
-  {
-   "t": "New LQ8 Digital Mode: How It Compares with FT8",
-   "u": "https://www.dxzone.com/lq8-digital-mode-vs-ft8",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-23",
-   "ts": "2026-12-23T22:34+00:00",
-   "x": "LQ8 is a new weak-signal mode that matches FT8’s stated sensitivity but completes a contact in four transmissions. Here is how the LQ family differs from FT8, FT4 and FT2, where LQ8 makes sense, which software supports…"
-  },
-  {
-   "t": "LQ8 Frequencies",
-   "u": "https://www.dxzone.com/lq8-frequencies",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-23",
-   "ts": "2026-12-23T22:31+00:00",
-   "x": "LQ8 has suggested dial frequencies on seven HF bands, with 14.084 MHz on 20 meters. This page lists them all, shows where they overlap with FT2 and FT4, and is updated as the project publishes changes."
   },
   {
    "t": "QSL Shack Releases a Free Club Management System for Amateur Radio Clubs",
@@ -642,15 +669,6 @@
    "x": "Solar activity has been low this week and is expected to remain that way in the coming days, according to NOAA’s Space Weather Prediction Center (SWPC). The largest flare observed in recent days was a C2.5, emanating…"
   },
   {
-   "t": "Top Amateur Radio Websites - Issue 2649",
-   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2649",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-08",
-   "ts": "2026-12-08T11:45+00:00",
-   "x": "Struggling with high urban noise floors on 160 meters or trying to pull weak CW out of the mud during a regional net often demands a fresh look at our station accessories. This installment collects a few practical items…"
-  },
-  {
    "t": "The ARRL Solar Update",
    "u": "http://www.arrl.org/news/view/the-arrl-solar-update-51",
    "s": "ARRL",
@@ -678,15 +696,6 @@
    "x": "Turn HF propagation predictions into practical operating strategies. Is the band open? When is the best time to make a contact? Which band offers the best chance of success? VOACAP: Unlocking the Ionosphere shows you…"
   },
   {
-   "t": "Top Amateur Radio Websites - Issue 2648",
-   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2648",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-04",
-   "ts": "2026-12-04T15:26+00:00",
-   "x": "This week, we’ve gathered some interesting tools for the shack, focusing on how we interact with our radios and the airwaves. There’s a good mix of software, from browser-based SDR interfaces like SDRcom that bring a…"
-  },
-  {
    "t": "150+ College Scholarships from the Amateur Radio Community",
    "u": "http://www.arrl.org/news/view/150-college-scholarships-from-the-amateur-radio-community",
    "s": "ARRL",
@@ -694,15 +703,6 @@
    "d": "2026-12-03",
    "ts": "2026-12-03T19:29+00:00",
    "x": "Students who hold an amateur (ham) radio license have until December 21, 2026, to apply for the ARRL Foundation’s 2027 Scholarship Program. More than 150 scholarships, ranging from $500 to $25,000, are available to…"
-  },
-  {
-   "t": "Top Amateur Radio Websites - Issue 2647",
-   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2647",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-11-28",
-   "ts": "2026-11-28T13:26+00:00",
-   "x": "This week, we've gathered a few interesting items that touch on everything from digital voice net coordination to remote weak-signal operation. There's also a handy utility for managing those ever-growing ADIF logs…"
   },
   {
    "t": "The ARRL Solar Update",
@@ -727,5 +727,5 @@
   "sfi": 116,
   "ssn": 67
  },
- "updated": "2026-12-29T13:20+00:00"
+ "updated": "2026-12-29T16:03+00:00"
 }
