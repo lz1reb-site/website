@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "DXpedition Timeline – JANUARY",
+   "u": "https://www.dx-world.net/dxpedition-timeline-january/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T12:07+00:00",
+   "x": "The Featured DXpedition Timeline is now updated and available for January 2027 – right side top. The timeline will be updated regularly throughout the month. Note 1: XR0Z not listed due to tentative dates. Note 2: 3Y0L…"
+  },
+  {
    "t": "A33AA – Tonga",
    "u": "https://www.dx-world.net/a33aa-tonga/",
    "s": "DX World",
@@ -162,15 +171,6 @@
    "d": "2026-12-27",
    "ts": "2026-12-27T20:53+00:00",
    "x": "[QRV / SOUNDBITE] – Carsten, DM9EE lets us know that he will be active from the Azores as CT8/DM9EE during December 25, 2026 to January 9, 2027. Activity is planned on 80-10m, unlikely 160m as the QTH garden is too…"
-  },
-  {
-   "t": "DXpedition Timeline – JANUARY",
-   "u": "https://www.dx-world.net/dxpedition-timeline-january/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T15:07+00:00",
-   "x": "The Featured DXpedition Timeline is now updated and available for January 2027 – right side top. The timeline will be updated regularly throughout the month. Note 1: XR0Z not listed due to tentative dates. Note 2: 3Y0L…"
   },
   {
    "t": "9T0ZM – Democratic Republic of the Congo",
@@ -727,5 +727,5 @@
   "sfi": 116,
   "ssn": 67
  },
- "updated": "2026-12-29T10:07+00:00"
+ "updated": "2026-12-29T13:20+00:00"
 }
