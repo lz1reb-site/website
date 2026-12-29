@@ -1,6 +1,52 @@
 {
  "items": [
   {
+   "t": "A33AA – Tonga",
+   "u": "https://www.dx-world.net/a33aa-tonga/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T09:52+00:00",
+   "x": "[INFO] – Rebel’s mention that due to island workload, activity has been less than expected. They’re still running 1-2 stations until January 3rd with a possibility to extend activity until mid-January. Another update…"
+  },
+  {
+   "t": "DX-WORLD – Memories on this Day",
+   "u": "https://www.dx-world.net/dx-world-memories-on-this-day-21/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T09:29+00:00",
+   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
+  },
+  {
+   "t": "J38/KG9N – Grenada",
+   "u": "https://www.dx-world.net/j38-kg9n-grenada/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T09:07+00:00",
+   "x": "Chuck, KG9N (previously active as P4/KG9N, PJ4/KG9N, J6/KG9N, PJ5/KG9N & V4/KG9N plus others) announces he will be active from Grenada as J38/KG9N during the last two weeks of February. QRV all bands, all modes. QSL via…"
+  },
+  {
+   "t": "KC4/KL5SE & KC4USV – Antarctica",
+   "u": "https://www.dx-world.net/kc4-kl5se-kc4usv-antarctica/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T01:36+00:00",
+   "x": "[UPDATE] by Andrew, KL5SE. I made it to Mt. Newall camp and plan to spend about 10 days here. I’ll try to operate every day as time allows. It’s a beautiful view of the Dry Valleys from up here – I’ll get some picture…"
+  },
+  {
+   "t": "TRXdeck SDR Software for the Icom IC-7300",
+   "u": "https://www.dxzone.com/dx37455/trxdeck-sdr-software-for-the-icom-ic-7300.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T00:00+00:00",
+   "x": "TRXdeck SDR is a free software application designed specifically for controlling the Icom IC-7300 transceiver over a USB connection. It runs on 64-bit Windows 10 and 11 as well as ... - Listed in Software/Radio Control",
+   "g": true
+  },
+  {
    "t": "5H1RK – Tanzania",
    "u": "https://www.dx-world.net/5h1rk-tanzania/",
    "s": "DX World",
@@ -88,7 +134,7 @@
    "l": "en",
    "d": "2026-12-28",
    "ts": "2026-12-28T00:00+00:00",
-   "x": "SSTV Studio is an open-source slow-scan television application hosted on GitHub by HB9IIH. According to the repository metadata, the program is designed as an easy-to-use SSTV software solution for Windows ... - Listed…"
+   "x": "Open-source slow-scan television application for Windows by HB9IIH, offering an accessible interface and multilingual support for SSTV operations. - Listed in Software/SSTV"
   },
   {
    "t": "TicoPacketAPRS: Android APRS App From Costa Rica in Seven Languages",
@@ -134,24 +180,6 @@
    "d": "2026-12-27",
    "ts": "2026-12-27T14:59+00:00",
    "x": "[INFO] by Peter, DL6LZM. 9T0ZM is my callsign to operate from the Democratic Republic of the Congo. I’m staying there sometimes throughout the coming year to visit family, friends and doing some help. Any donation to…"
-  },
-  {
-   "t": "V73JD – Marshall Islands",
-   "u": "https://www.dx-world.net/v73jd-marshall-islands/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T14:30+00:00",
-   "x": "Pacific-traveller, Dareen VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group…"
-  },
-  {
-   "t": "DX-World Memories",
-   "u": "https://www.dx-world.net/dx-world-memories-31/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T09:04+00:00",
-   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
   },
   {
    "t": "Ohmlet 3D Breadboard Simulator",
@@ -217,24 +245,6 @@
    "x": "The ESP32 first released around a decade ago, unleashing an avalanche of low-power, wireless-enabled hacks and projects that would have been expensive, complicated, or impractical without such a microcontroller. But…"
   },
   {
-   "t": "CP/WJ2O & CP/KQ7W – Bolivia",
-   "u": "https://www.dx-world.net/cp-wj2o-cp-kq7w-bolivia/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T19:07+00:00",
-   "x": "[INFO] by Dave, WJ2O. Matt KQ7W and I will be operating from Bolivia during February 17-23, 2027. QRV as CP/WJ2O and CP/KQ7W. We hope to be participating in the ARRL DX CW Contest. We have a mixture of equipment and…"
-  },
-  {
-   "t": "DX-WORLD – Memories on this Day",
-   "u": "https://www.dx-world.net/dx-world-memories-on-this-day-20/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T08:54+00:00",
-   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
-  },
-  {
    "t": "CloudHamSuite - FT8 station in the browser",
    "u": "https://www.dxzone.com/dx37117/cloudhamsuite-ft8-station-in-the-browser.html",
    "s": "DXZone",
@@ -251,15 +261,6 @@
    "d": "2026-12-26",
    "ts": "2026-12-26T00:00+00:00",
    "x": "HamFirst provides US amateur radio practice exams for Technician, General, and Extra classes, alongside antenna calculators and operating utilities. - Listed in Ham Radio/Exams/Exam Practice"
-  },
-  {
-   "t": "HB9HBY OS - Ham Radio Operating System",
-   "u": "https://www.dxzone.com/dx37302/hb9hby-os-ham-radio-operating-system.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-26",
-   "ts": "2026-12-26T00:00+00:00",
-   "x": "HB9HBY OS is a lightweight, custom amateur radio operating system running Windows radio software natively, featuring CAT control and signed updates. - Listed in Software/Utilities"
   },
   {
    "t": "KOGGE Chat Opens Public Beta for Text QSOs Over Radio",
@@ -726,5 +727,5 @@
   "sfi": 116,
   "ssn": 67
  },
- "updated": "2026-12-29T02:06+00:00"
+ "updated": "2026-12-29T10:07+00:00"
 }

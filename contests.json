@@ -1,24 +1,6 @@
 {
  "world": [
   {
-   "n": "Worldwide Sideband Activity Contest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hj1pc",
-   "s": "2026-12-29T01:00Z",
-   "e": "2026-12-29T01:59Z"
-  },
-  {
-   "n": "QCX Challenge",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003htjro",
-   "s": "2026-12-29T03:00Z",
-   "e": "2026-12-29T04:00Z"
-  },
-  {
-   "n": "ICWC Medium Speed Test",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hh4ao",
-   "s": "2026-12-29T03:00Z",
-   "e": "2026-12-29T04:00Z"
-  },
-  {
    "n": "Tuesday's Telegraphy Contest",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqzac",
    "s": "2026-12-29T19:30Z",
@@ -206,5 +188,5 @@
   }
  ],
  "bg": [],
- "updated": "2026-12-29T02:06+00:00"
+ "updated": "2026-12-29T10:07+00:00"
 }
