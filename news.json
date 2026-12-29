@@ -1,13 +1,22 @@
 {
  "items": [
   {
+   "t": "Software Upgrades for DIY GOES Stations",
+   "u": "https://hackaday.com/2026/12/29/software-upgrades-for-diy-goes-stations/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T19:30+00:00",
+   "x": "The GOES satellites sit in geostationary orbits and continuously send weather imagery down to anyone with an antenna that can listen to it, without complicated tracking or specialized and expensive …read more"
+  },
+  {
    "t": "SkySDR Desktop",
    "u": "https://www.dx-world.net/skysdr-desktop/",
    "s": "DX World",
    "l": "en",
    "d": "2026-12-29",
    "ts": "2026-12-29T19:09+00:00",
-   "x": "I’m ReLLL, author of the Kondor Weak Signal Modes and Maverick Text Modes Decoder plugins for SDRSharp. I’ve built both into SkySDR Desktop, a standalone app for amateur radio operators and shortwave listeners. The full…"
+   "x": "I’m ReLLL, author of the Kondor Weak Signal Modes and Maverick Text Modes Decoder plugins for SDRSharp. I’ve built both into SkySDR Desktop – a standalone app for amateur radio operators and shortwave listeners. The…"
   },
   {
    "t": "5H1RK – Tanzania",
@@ -70,7 +79,7 @@
    "l": "en",
    "d": "2026-12-29",
    "ts": "2026-12-29T01:36+00:00",
-   "x": "[UPDATE] by Andrew, KL5SE. I made it to Mt. Newall camp and plan to spend about 10 days here. I’ll try to operate every day as time allows. It’s a beautiful view of the Dry Valleys from up here – I’ll get some picture…"
+   "x": "[UPDATE] by Andrew, KL5SE. I made it to Mt. Newall camp and plan to spend about 10 days here. I’ll try to operate every day as time allows. It’s a beautiful view of the Dry Valleys from up here – I’ll get some pictures…"
   },
   {
    "t": "HamNexa - Ham Radio Exam Prep",
@@ -624,15 +633,6 @@
    "x": "Updated Monday, December 14, 2026 The Federal Communications Commission (FCC) resumed accepting application filings through its Electronic Batch Filing (EBF) system late Thursday, December 10, 2026, following several…"
   },
   {
-   "t": "Radio Direction Finding with RTL-SDR and GPS Timing",
-   "u": "https://hackaday.com/2026/12/13/radio-direction-finding-with-rtl-sdr-and-gps-timing/",
-   "s": "Hackaday",
-   "l": "en",
-   "d": "2026-12-13",
-   "ts": "2026-12-13T15:00+00:00",
-   "x": "Time-delay-of-arrival direction finding is conceptually simple: determine the delay in a signal’s arrival between two or more antennas, use this with its speed of propagation to find the difference in …read more"
-  },
-  {
    "t": "The ARRL Solar Update",
    "u": "http://www.arrl.org/news/view/the-arrl-solar-update-52",
    "s": "ARRL",
@@ -727,5 +727,5 @@
   "sfi": 116,
   "ssn": 67
  },
- "updated": "2026-12-29T19:14+00:00"
+ "updated": "2026-12-29T21:56+00:00"
 }
