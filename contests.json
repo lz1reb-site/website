@@ -1,12 +1,6 @@
 {
  "world": [
   {
-   "n": "A1Club AWT",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hl6wb",
-   "s": "2026-12-30T11:45Z",
-   "e": "2026-12-30T13:00Z"
-  },
-  {
    "n": "CWops Test (CWT)",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003h9eci",
    "s": "2026-12-30T13:00Z",
@@ -200,5 +194,5 @@
   }
  ],
  "bg": [],
- "updated": "2026-12-30T10:02+00:00"
+ "updated": "2026-12-30T19:10+00:00"
 }

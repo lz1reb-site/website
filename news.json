@@ -73,6 +73,24 @@
    "x": "IonoSpotter at OK1HRA (JO60): a receiver that listens to 7 bands at once and decodes CW, RTTY, JTTY, JS8, OHF, WSPR, FT8 and FT4 -- the map and the list ... - Listed in Internet and Radio/WebSDR"
   },
   {
+   "t": "Quadrantids: Why the Peak Isn't the Best Time for Meteor Scatter in the US",
+   "u": "https://daily.hamweekly.com/2026/12/quadrantids-why-the-peak-isnt-the-best-time-for-meteor-scatter-in-us/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-30",
+   "ts": "2026-12-30T00:00+00:00",
+   "x": "By Glenn Gladchun The Quadrantids, one of the strongest meteor showers of the year, peak on January 4 at about 03:30 UTC, give or take a couple of hours. That's the evening of January 3 in North America, during the…"
+  },
+  {
+   "t": "Amateur Radio Daily Links: December 30, 2026",
+   "u": "https://daily.hamweekly.com/2026/12/amateur-radio-daily-links-december-30-2026/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-30",
+   "ts": "2026-12-30T00:00+00:00",
+   "x": "CQ Amateur Radio Hall of Fame Seeks Nominations The CQ Amateur Radio Hall of Fame is open for nominations from January 1, 2027 thru February 28, 2027. Please go to https://hamgallery.com/HOF/ AmateurRadio/ to see the…"
+  },
+  {
    "t": "Ham Radio 2026 Year in Review: Modes, DX and Top Links",
    "u": "https://www.dxzone.com/ham-radio-2026-year-in-review",
    "s": "DXZone",
@@ -624,15 +642,6 @@
    "x": "Some time over a decade and a half ago it was discovered that a digital TV chipset using an RTL2832U demodulator could be persuaded to act as software-defined radio (SDR) …read more"
   },
   {
-   "t": "Zero Retries Digital Conference 2026 Releases Complete Conference Materials: Proceedings, Papers, Slide Decks and Talk Videos",
-   "u": "https://daily.hamweekly.com/2026/12/zero-retries-digital-conference-2026-conference-materials/",
-   "s": "Southgate ARN",
-   "l": "en",
-   "d": "2026-12-16",
-   "ts": "2026-12-16T00:00+00:00",
-   "x": "The following is a press release from Zero Retries Digital Conference courtesy of Ham Radio Newswire : BELLINGHAM, Wash., December 9, 2026 — Zero Retries has released the complete materials from the Zero Retries Digital…"
-  },
-  {
    "t": "LZ DX CONTEST 2026 РЕЗУЛТАТИ",
    "u": "https://bfra.bg/en/news/604",
    "s": "БФРС",
@@ -640,15 +649,6 @@
    "d": "2026-12-15",
    "ts": "2026-12-15T12:49+00:00",
    "x": "LZ DX CONTEST 2026 РЕЗУЛТАТИ lz3nn Вт., 15 Dec 2026 - 14:49"
-  },
-  {
-   "t": "Technology Veteran’s Personal Journey to Earn a Ham Radio License Inspires Launch of Free Amateur Radio Platform",
-   "u": "https://daily.hamweekly.com/2026/12/ham-radio-u-community-platform-for-amateur-radio/",
-   "s": "Southgate ARN",
-   "l": "en",
-   "d": "2026-12-15",
-   "ts": "2026-12-15T00:00+00:00",
-   "x": "The following is a press release from Ham Radio U: BEND, OREGON — December 15, 2026 — What began as a personal project to help one individual learn amateur radio more quickly and efficiently has evolved into Ham Radio U…"
   },
   {
    "t": "Your Atari ST Can Now Speak MeshCore",
@@ -727,5 +727,5 @@
   "sfi": 110,
   "ssn": 67
  },
- "updated": "2026-12-30T16:03+00:00"
+ "updated": "2026-12-30T19:10+00:00"
 }
