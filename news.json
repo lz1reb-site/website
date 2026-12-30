@@ -1,6 +1,33 @@
 {
  "items": [
   {
+   "t": "DX-WORLD – Memories on this Day",
+   "u": "https://www.dx-world.net/dx-world-memories-on-this-day-22/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-30",
+   "ts": "2026-12-30T09:02+00:00",
+   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
+  },
+  {
+   "t": "Mayotte activity 2027-2029",
+   "u": "https://www.dx-world.net/mayotte-activity-2027-2029/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-30",
+   "ts": "2026-12-30T08:04+00:00",
+   "x": "[REFRESH] by Marek (ex-F4VVJ – FT4GL – FH4VVK – TO4VV – J28WR – J25DXA). As you know, starting in the summer of 2027, I will be going to the island of Mayotte (FH) for a two-to-three-year assignment. While there, in the…"
+  },
+  {
+   "t": "IonoSpotter at OK1HRA in JO60",
+   "u": "https://www.dxzone.com/dx37470/ionospotter-at-ok1hra-in-jo60.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-30",
+   "ts": "2026-12-30T00:00+00:00",
+   "x": "IonoSpotter at OK1HRA (JO60): a receiver that listens to 7 bands at once and decodes CW, RTTY, JTTY, JS8, OHF, WSPR, FT8 and FT4 -- the map and the list ... - Listed in Internet and Radio/WebSDR"
+  },
+  {
    "t": "Ham Radio 2026 Year in Review: Modes, DX and Top Links",
    "u": "https://www.dxzone.com/ham-radio-2026-year-in-review",
    "s": "DXZone",
@@ -124,7 +151,7 @@
    "l": "en",
    "d": "2026-12-29",
    "ts": "2026-12-29T00:00+00:00",
-   "x": "TRXdeck SDR is a free software application designed specifically for controlling the Icom IC-7300 transceiver over a USB connection. It runs on 64-bit Windows 10 and 11 as well as ... - Listed in Software/Radio Control",
+   "x": "TRXdeck SDR provides full USB rig control, spectrum display, remote web operation, integrated digital modes, and logging for the Icom IC-7300. - Listed in Software/Radio Control",
    "g": true
   },
   {
@@ -218,24 +245,6 @@
    "x": "The following is a message from TicoPacketAPRS: I am Francisco, TI2LX, a radio amateur in Costa Rica. I have developed TicoPacketAPRS , a free APRS app for Android, now available on Google Play . Map objects: mark an…"
   },
   {
-   "t": "HK3JJH/HK0M & HK3JJH/0M – Malpelo Island",
-   "u": "https://www.dx-world.net/qsl-hk3jjh-hk0m-hk3jjh-0m-malpelo-island/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T22:09+00:00",
-   "x": "[INFO] provided by Pedro Allina, HK3JJH / HK3X. “I would like to share a DX news update for publication on DX-World regarding historical QSL confirmations for Malpelo Island (Colombia), operated by HK3JJH. Here are the…"
-  },
-  {
-   "t": "CT8/DM9EE – Azores",
-   "u": "https://www.dx-world.net/ct8-dm9ee-azores/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T20:53+00:00",
-   "x": "[QRV / SOUNDBITE] – Carsten, DM9EE lets us know that he will be active from the Azores as CT8/DM9EE during December 25, 2026 to January 9, 2027. Activity is planned on 80-10m, unlikely 160m as the QTH garden is too…"
-  },
-  {
    "t": "Ohmlet 3D Breadboard Simulator",
    "u": "https://www.dxzone.com/dx37434/ohmlet-3d-breadboard-simulator.html",
    "s": "DXZone",
@@ -261,15 +270,6 @@
    "d": "2026-12-27",
    "ts": "2026-12-27T00:00+00:00",
    "x": "HamQSO is a cross-platform logging and DX spotting app for iOS, Android, and web, featuring automated eQSL generation and award activity tracking. - Listed in Software/Logging"
-  },
-  {
-   "t": "Pi and T Attenuator Pad Calculator",
-   "u": "https://www.dxzone.com/dx37327/pi-and-t-attenuator-pad-calculator.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T00:00+00:00",
-   "x": "Online RF attenuator calculator for symmetric Pi and T pads. Computes resistor values, power dissipation, and stage-by-stage chain attenuation. - Listed in Software/RF Design"
   },
   {
    "t": "Zarescope is a Free RTL-SDR Receiver App for the Mac",
@@ -727,5 +727,5 @@
   "sfi": 110,
   "ssn": 67
  },
- "updated": "2026-12-30T01:23+00:00"
+ "updated": "2026-12-30T10:02+00:00"
 }

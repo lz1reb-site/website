@@ -1,12 +1,6 @@
 {
  "world": [
   {
-   "n": "Phone Weekly Test",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hk481",
-   "s": "2026-12-30T02:30Z",
-   "e": "2026-12-30T03:00Z"
-  },
-  {
    "n": "A1Club AWT",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hl6wb",
    "s": "2026-12-30T11:45Z",
@@ -206,5 +200,5 @@
   }
  ],
  "bg": [],
- "updated": "2026-12-30T01:23+00:00"
+ "updated": "2026-12-30T10:02+00:00"
 }
