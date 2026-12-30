@@ -1,12 +1,6 @@
 {
  "world": [
   {
-   "n": "Tuesday's Telegraphy Contest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hqzac",
-   "s": "2026-12-29T19:30Z",
-   "e": "2026-12-29T20:30Z"
-  },
-  {
    "n": "Phone Weekly Test",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hk481",
    "s": "2026-12-30T02:30Z",
@@ -185,8 +179,32 @@
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003iawts",
    "s": "2027-01-04T19:00Z",
    "e": "2027-01-04T20:00Z"
+  },
+  {
+   "n": "ARS Spartan Sprint",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hs1h7",
+   "s": "2027-01-05T01:00Z",
+   "e": "2027-01-05T03:00Z"
+  },
+  {
+   "n": "Worldwide Sideband Activity Contest",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003idhds",
+   "s": "2027-01-05T01:00Z",
+   "e": "2027-01-05T01:59Z"
+  },
+  {
+   "n": "ICWC Medium Speed Test",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ibrow",
+   "s": "2027-01-05T03:00Z",
+   "e": "2027-01-05T04:00Z"
+  },
+  {
+   "n": "Tuesday's Telegraphy Contest",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ikzj8",
+   "s": "2027-01-05T19:30Z",
+   "e": "2027-01-05T20:30Z"
   }
  ],
  "bg": [],
- "updated": "2026-12-29T10:07+00:00"
+ "updated": "2026-12-30T01:23+00:00"
 }

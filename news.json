@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "Ham Radio 2026 Year in Review: Modes, DX and Top Links",
+   "u": "https://www.dxzone.com/ham-radio-2026-year-in-review",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-29",
+   "ts": "2026-12-29T22:50+00:00",
+   "x": "Were you decoding CW, building a vertical, chasing Bouvet or trying FT2? Here is the ham radio year as you lived it: the subjects you followed, the links you opened most, the projects you shared, and the events that…"
+  },
+  {
    "t": "Software Upgrades for DIY GOES Stations",
    "u": "https://hackaday.com/2026/12/29/software-upgrades-for-diy-goes-stations/",
    "s": "Hackaday",
@@ -25,7 +34,7 @@
    "l": "en",
    "d": "2026-12-29",
    "ts": "2026-12-29T12:40+00:00",
-   "x": "[PICS] Many thanks to Rafal for sending these pics of his activity from Zanzibar island, AF-032. Certainly looks like a nice QTH! [DECEMBER 28] – by Rafal, SP3RK. I’m already active from Zanzibar island as 5H1RK, mainly…"
+   "x": "[PICS / VIDEO] Many thanks to Rafal for sending these pics of his activity from Zanzibar island, AF-032. Certainly looks like a nice QTH! ﻿ [DECEMBER 28] – by Rafal, SP3RK. I’m already active from Zanzibar island as…"
   },
   {
    "t": "S79/OL1T – Seychelles",
@@ -696,15 +705,6 @@
    "x": "Students who hold an amateur (ham) radio license have until December 21, 2026, to apply for the ARRL Foundation’s 2027 Scholarship Program. More than 150 scholarships, ranging from $500 to $25,000, are available to…"
   },
   {
-   "t": "Top Amateur Radio Websites - Issue 2647",
-   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2647",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-11-28",
-   "ts": "2026-11-28T13:26+00:00",
-   "x": "This week, we've gathered a few interesting items that touch on everything from digital voice net coordination to remote weak-signal operation. There's also a handy utility for managing those ever-growing ADIF logs…"
-  },
-  {
    "t": "The ARRL Solar Update",
    "u": "http://www.arrl.org/news/view/the-arrl-solar-update-50",
    "s": "ARRL",
@@ -724,8 +724,8 @@
   }
  ],
  "prop": {
-  "sfi": 116,
+  "sfi": 110,
   "ssn": 67
  },
- "updated": "2026-12-29T21:56+00:00"
+ "updated": "2026-12-30T01:23+00:00"
 }
