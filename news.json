@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "t": "Etere.AI: a shortwave listening station for Mac, iPhone and iPad",
+   "u": "https://daily.hamweekly.com/2026/12/etere-ai-shortwave-listening-station-for-mac-iphone-ipad/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T00:00+00:00",
+   "x": "The following is a message from Etere.AI: Not everyone can put up an antenna. Etere.AI is an app for those who still want to turn a dial and hear what is on the air. It connects to public receivers around the world…"
+  },
+  {
+   "t": "ARISS SSTV Holiday Event Starts Today",
+   "u": "https://daily.hamweekly.com/2026/12/ariss-sstv-series-36-holiday-2026-event/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T00:00+00:00",
+   "x": "ARISS has announced Series 36 which is expected to transmit SSTV images from the International Space Station (ISS) beginning on December 31st and running through January 8th. Recent spacewalks are complete and will…"
+  },
+  {
    "t": "New Edition of The ARRL RFI Book Now Shipping",
    "u": "http://www.arrl.org/news/view/new-edition-of-the-arrl-rfi-book-now-shipping",
    "s": "ARRL",
@@ -578,15 +596,6 @@
    "x": "Изменение и допълнение на Правилата за използване на радиочестотен спектър за радиосъоръжения от любителска радиослужба lz3nn Съб., 19 Dec 2026 - 11:53"
   },
   {
-   "t": "Morse Console: a 10-Round Morse Listening Game in Your Browser",
-   "u": "https://daily.hamweekly.com/2026/12/morse-console-morse-browser-listening-game/",
-   "s": "Southgate ARN",
-   "l": "en",
-   "d": "2026-12-19",
-   "ts": "2026-12-19T00:00+00:00",
-   "x": "The following is a message from Morse Console: I built Morse Console , a free browser-based Morse code tool. Its listening game gives you ten rounds at a time, with separate sets for letters, numbers, common words, and…"
-  },
-  {
    "t": "ESP32 SDR Breaks Into LTE — Just Beware the FCC",
    "u": "https://hackaday.com/2026/12/17/esp32-sdr-breaks-into-lte-just-beware-the-fcc/",
    "s": "Hackaday",
@@ -603,16 +612,6 @@
    "d": "2026-12-17",
    "ts": "2026-12-17T20:29+00:00",
    "x": ""
-  },
-  {
-   "t": "Quasar-SDR Brings Live Voice Captions and Built-in FT8 to Icom Radios",
-   "u": "https://daily.hamweekly.com/2026/12/quasar-sdr-live-voice-captions-ft8-icom-radios/",
-   "s": "Southgate ARN",
-   "l": "en",
-   "d": "2026-12-17",
-   "ts": "2026-12-17T00:00+00:00",
-   "x": "Quasar-SDR is a Windows rig-control app built by Phil Farmer, KQ4ZNB, for the Icom IC-7300, IC-7300MK2, IC-7610, and other compatible Icom radios. It puts tuning, 2D and 3D waterfall displays, FT8, and contact logging…",
-   "g": true
   },
   {
    "t": "ARRL Scholarship Application Deadline Extended",
@@ -727,5 +726,5 @@
   "sfi": 111,
   "ssn": 67
  },
- "updated": "2026-12-31T01:20+00:00"
+ "updated": "2026-12-31T04:11+00:00"
 }
