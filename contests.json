@@ -2,12 +2,6 @@
  "world": [
   {
    "n": "CWops Test (CWT)",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hbjia",
-   "s": "2026-12-31T03:00Z",
-   "e": "2026-12-31T04:00Z"
-  },
-  {
-   "n": "CWops Test (CWT)",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hcm36",
    "s": "2026-12-31T07:00Z",
    "e": "2026-12-31T08:00Z"
@@ -224,5 +218,5 @@
   }
  ],
  "bg": [],
- "updated": "2026-12-31T01:20+00:00"
+ "updated": "2026-12-31T10:03+00:00"
 }

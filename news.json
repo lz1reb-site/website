@@ -1,6 +1,33 @@
 {
  "items": [
   {
+   "t": "S79/OL1T – Seychelles",
+   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T08:27+00:00",
+   "x": "[INFO] – Over 200 QSOs were made on 160m yesterday, reports David, OK6DJ. Tonight (local) they will try 80m. Pics by OK6DJ showing the 80/160m vertical. [DECEMBER 29] It’s day 2 of the S79/OL1T Seychelles DXpedition and…"
+  },
+  {
+   "t": "VU4DX – Andaman Islands",
+   "u": "https://www.dx-world.net/vu4dx-andaman-islands/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T07:56+00:00",
+   "x": "[REFRESH] – The VU4DX team is proud to announce that the Northern California DX Foundation (NCDXF) is the prime sponsor of VU4DX, the DXpedition to the Andaman Islands (DXCC VU4, IOTA AS-001) from January 9 to 17, 2027…"
+  },
+  {
+   "t": "PropCast In-Browser VOACAP HF Propagation Predictions",
+   "u": "https://www.dxzone.com/dx37483/propcast-in-browser-voacap-hf-propagation-predictions.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T00:00+00:00",
+   "x": "PropCast is a browser-based high frequency propagation prediction tool that executes the VOACAP 16.1207W engine locally. Tailored for amateur radio operators, it generates monthly circuit predictions and coverage maps…"
+  },
+  {
    "t": "Etere.AI: a shortwave listening station for Mac, iPhone and iPad",
    "u": "https://daily.hamweekly.com/2026/12/etere-ai-shortwave-listening-station-for-mac-iphone-ipad/",
    "s": "Southgate ARN",
@@ -106,7 +133,7 @@
    "l": "en",
    "d": "2026-12-30",
    "ts": "2026-12-30T00:00+00:00",
-   "x": "IonoSpotter at OK1HRA (JO60): a receiver that listens to 7 bands at once and decodes CW, RTTY, JTTY, JS8, OHF, WSPR, FT8 and FT4 -- the map and the list ... - Listed in Internet and Radio/WebSDR"
+   "x": "Live multi-band SDR spotter at OK1HRA in JO60 decoding CW, digital modes, and WSPR across seven bands with real-time mapping and telemetry. - Listed in Internet and Radio/WebSDR"
   },
   {
    "t": "Quadrantids: Why the Peak Isn't the Best Time for Meteor Scatter in the US",
@@ -161,15 +188,6 @@
    "d": "2026-12-29",
    "ts": "2026-12-29T12:40+00:00",
    "x": "[PICS / VIDEO] Many thanks to Rafal for sending these pics of his activity from Zanzibar island, AF-032. Certainly looks like a nice QTH! ﻿ [DECEMBER 28] – by Rafal, SP3RK. I’m already active from Zanzibar island as…"
-  },
-  {
-   "t": "S79/OL1T – Seychelles",
-   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T12:27+00:00",
-   "x": "[UPDATE / PICS] It’s day 2 of the S79/OL1T Seychelles DXpedition and the team has been busy setting up more antennas. Pictures as always credit to OK6DJ. [DECEMBER 28] All crew arrived at their QTH and station build-up…"
   },
   {
    "t": "DXpedition Timeline – JANUARY",
@@ -272,15 +290,6 @@
    "x": "Mat DL4MM will again be active from Aruba as P40AA during January 22 to February 3, 2027. Participation in the CQ WW 160M contest (Jan 29-31). Also QRV on 160-6m CW, SSB and Digi outside of contest. QSL via DL4MM, LoTW…"
   },
   {
-   "t": "GS5DXW – Celebrating 20 years of DX-World.net",
-   "u": "https://www.dx-world.net/gs5dxw-celebrating-20-years-of-dx-world-net/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-28",
-   "ts": "2026-12-28T16:47+00:00",
-   "x": "[INFO] – During the end of March ’27 special callsign GB20DXW will also be used. This coincides with Easter; the time of year DX-World was born in 2007. GS5DXW will run in tandem with GB20DXW. — No special awards. No…"
-  },
-  {
    "t": "Watching the Geminids By Radio",
    "u": "https://hackaday.com/2026/12/27/watching-the-geminids-by-radio/",
    "s": "Hackaday",
@@ -333,15 +342,6 @@
    "d": "2026-12-27",
    "ts": "2026-12-27T00:00+00:00",
    "x": "Shack Atlas creates custom azimuthal equidistant station maps centered on Maidenhead locators, printed as physical desk mats and wall displays. - Listed in Manufacturers/Amateur Radio Maps"
-  },
-  {
-   "t": "HamQSO",
-   "u": "https://www.dxzone.com/dx37315/hamqso.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T00:00+00:00",
-   "x": "HamQSO is a cross-platform logging and DX spotting app for iOS, Android, and web, featuring automated eQSL generation and award activity tracking. - Listed in Software/Logging"
   },
   {
    "t": "Zarescope is a Free RTL-SDR Receiver App for the Mac",
@@ -726,5 +726,5 @@
   "sfi": 111,
   "ssn": 67
  },
- "updated": "2026-12-31T04:11+00:00"
+ "updated": "2026-12-31T10:03+00:00"
 }
