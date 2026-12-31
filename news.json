@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "t": "Happy New Year!",
+   "u": "https://www.dx-world.net/happy-new-year-2026/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T12:33+00:00",
+   "x": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year…"
+  },
+  {
+   "t": "DX-WORLD Weekly Bulletin",
+   "u": "https://www.dx-world.net/dx-world-weekly-bulletin-200/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T12:17+00:00",
+   "x": "[#695] The latest FREE NON-SUBSCRIPTION DX-World Weekly Bulletin written by Bjorn ON9CFG is available to download. Click below to get the newest edition which this week runs to 20 pages. Previous bulletins can all be…"
+  },
+  {
    "t": "S79/OL1T – Seychelles",
    "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
    "s": "DX World",
@@ -226,15 +244,6 @@
    "x": "Chuck, KG9N (previously active as P4/KG9N, PJ4/KG9N, J6/KG9N, PJ5/KG9N & V4/KG9N plus others) announces he will be active from Grenada as J38/KG9N during the last two weeks of February. QRV all bands, all modes. QSL via…"
   },
   {
-   "t": "KC4/KL5SE & KC4USV – Antarctica",
-   "u": "https://www.dx-world.net/kc4-kl5se-kc4usv-antarctica/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T01:36+00:00",
-   "x": "[UPDATE] by Andrew, KL5SE. I made it to Mt. Newall camp and plan to spend about 10 days here. I’ll try to operate every day as time allows. It’s a beautiful view of the Dry Valleys from up here – I’ll get some pictures…"
-  },
-  {
    "t": "HamNexa - Ham Radio Exam Prep",
    "u": "https://www.dxzone.com/dx37275/hamnexa-ham-radio-exam-prep.html",
    "s": "DXZone",
@@ -279,15 +288,6 @@
    "d": "2026-12-29",
    "ts": "2026-12-29T00:00+00:00",
    "x": "The following is a message from Luis (HB9IPH), the developer of qFT8: qFT8 is a free ham radio app with no ads and no account, for Android, iPhone, iPad, Windows, macOS and Linux. On Android and computers you connect a…"
-  },
-  {
-   "t": "P40AA – Aruba",
-   "u": "https://www.dx-world.net/p4-dl4mm-p40aa-aruba/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-28",
-   "ts": "2026-12-28T18:39+00:00",
-   "x": "Mat DL4MM will again be active from Aruba as P40AA during January 22 to February 3, 2027. Participation in the CQ WW 160M contest (Jan 29-31). Also QRV on 160-6m CW, SSB and Digi outside of contest. QSL via DL4MM, LoTW…"
   },
   {
    "t": "Watching the Geminids By Radio",
@@ -726,5 +726,5 @@
   "sfi": 111,
   "ssn": 67
  },
- "updated": "2026-12-31T10:03+00:00"
+ "updated": "2026-12-31T13:16+00:00"
 }
