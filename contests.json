@@ -1,12 +1,6 @@
 {
  "world": [
   {
-   "n": "CWops Test (CWT)",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hcm36",
-   "s": "2026-12-31T07:00Z",
-   "e": "2026-12-31T08:00Z"
-  },
-  {
    "n": "Bogor Old and New Contest",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003io74w",
    "s": "2026-12-31T09:00Z",
@@ -218,5 +212,5 @@
   }
  ],
  "bg": [],
- "updated": "2026-12-31T10:03+00:00"
+ "updated": "2026-12-31T16:01+00:00"
 }
