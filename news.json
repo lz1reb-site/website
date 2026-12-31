@@ -10,12 +10,21 @@
    "x": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year…"
   },
   {
+   "t": "UA4WHX/0 – Chukotka Peninsula",
+   "u": "https://www.dx-world.net/ua4whx-0-chukotka-peninsula/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T12:14+00:00",
+   "x": "Since December 30, Vlad UA4WHX/0 has been QRV from the village of Uelen, Chukotka Peninsula (UA0/K). In actual fact the village is so far east it’s only 60 miles west of the US ! See the map. His grid is AP56CD, RDA is…"
+  },
+  {
    "t": "DX-WORLD Weekly Bulletin",
    "u": "https://www.dx-world.net/dx-world-weekly-bulletin-200/",
    "s": "DX World",
    "l": "en",
    "d": "2026-12-31",
-   "ts": "2026-12-31T12:17+00:00",
+   "ts": "2026-12-31T12:11+00:00",
    "x": "[#695] The latest FREE NON-SUBSCRIPTION DX-World Weekly Bulletin written by Bjorn ON9CFG is available to download. Click below to get the newest edition which this week runs to 20 pages. Previous bulletins can all be…"
   },
   {
@@ -233,15 +242,6 @@
    "d": "2026-12-29",
    "ts": "2026-12-29T09:52+00:00",
    "x": "[INFO] – Rebel’s mention that due to island workload, activity has been less than expected. They’re still running 1-2 stations until January 3rd with a possibility to extend activity until mid-January. Another update…"
-  },
-  {
-   "t": "DX-WORLD – Memories on this Day",
-   "u": "https://www.dx-world.net/dx-world-memories-on-this-day-21/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T09:29+00:00",
-   "x": "Since there has been so much published over the years, it seems a shame not to show some of these posts again. So here we continue with our popular feature – today’s offering of DX Memories On This Day (via historical…"
   },
   {
    "t": "HamNexa - Ham Radio Exam Prep",
@@ -726,5 +726,5 @@
   "sfi": 111,
   "ssn": 67
  },
- "updated": "2026-12-31T16:01+00:00"
+ "updated": "2026-12-31T19:01+00:00"
 }
