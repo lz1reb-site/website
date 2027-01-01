@@ -1,18 +1,6 @@
 {
  "world": [
   {
-   "n": "Weekly RTTY Test",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ijwxd",
-   "s": "2027-01-01T01:45Z",
-   "e": "2027-01-01T02:15Z"
-  },
-  {
-   "n": "NCCC Sprint",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ihr7w",
-   "s": "2027-01-01T02:30Z",
-   "e": "2027-01-01T03:00Z"
-  },
-  {
    "n": "SARTG New Year RTTY Contest",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i1gxf",
    "s": "2027-01-01T08:00Z",
@@ -230,5 +218,5 @@
   }
  ],
  "bg": [],
- "updated": "2027-01-01T07:33+00:00"
+ "updated": "2027-01-01T10:03+00:00"
 }

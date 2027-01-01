@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "BECOME A 2027 DX-WORLD SUPPORTER",
+   "u": "https://www.dx-world.net/become-a-2027-dx-world-supporter/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T08:15+00:00",
+   "x": "2027 has dawned! Happy New Year to you all! Thanks as always for reading and trusting the #1 online FREE DX news source. It’s our 20th Birthday in April. That’s right, in the Easter of 2007 we started this DX news…"
+  },
+  {
    "t": "Pacific travels by OE3GEA",
    "u": "https://www.dx-world.net/travels-by-oe3gea/",
    "s": "DX World",
@@ -26,6 +35,15 @@
    "d": "2027-01-01",
    "ts": "2027-01-01T00:00+00:00",
    "x": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year…"
+  },
+  {
+   "t": "YA-NEC NEC-2 Antenna Simulator",
+   "u": "https://www.dxzone.com/dx37494/ya-nec-nec-2-antenna-simulator.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T00:00+00:00",
+   "x": "YA-NEC (Yet Another NEC) is a free NEC-2 wire antenna simulator created by Costantino Cerrotta, IC8TEM, available for Windows, Linux, and macOS. Built using C#, .NET 8, and Avalonia, its ... - Listed in Software/Antenna…"
   },
   {
    "t": "DX-WORLD Weekly Bulletin",
@@ -70,7 +88,7 @@
    "l": "en",
    "d": "2026-12-31",
    "ts": "2026-12-31T00:00+00:00",
-   "x": "PropCast is a browser-based high frequency propagation prediction tool that executes the VOACAP 16.1207W engine locally. Tailored for amateur radio operators, it generates monthly circuit predictions and coverage maps…"
+   "x": "PropCast runs the VOACAP 16.1207W engine locally in the browser to model HF coverage maps, mode SNR thresholds, and real-time NOAA MUF skip zones. - Listed in Software/Propagation"
   },
   {
    "t": "Etere.AI: a shortwave listening station for Mac, iPhone and iPad",
@@ -235,15 +253,6 @@
    "x": "[PICS / VIDEO] Many thanks to Rafal for sending these pics of his activity from Zanzibar island, AF-032. Certainly looks like a nice QTH! ﻿ [DECEMBER 28] – by Rafal, SP3RK. I’m already active from Zanzibar island as…"
   },
   {
-   "t": "DXpedition Timeline – JANUARY",
-   "u": "https://www.dx-world.net/dxpedition-timeline-january/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T12:07+00:00",
-   "x": "The Featured DXpedition Timeline is now updated and available for January 2027 – right side top. The timeline will be updated regularly throughout the month. Note 1: XR0Z not listed due to tentative dates. Note 2: 3Y0L…"
-  },
-  {
    "t": "HamNexa - Ham Radio Exam Prep",
    "u": "https://www.dxzone.com/dx37275/hamnexa-ham-radio-exam-prep.html",
    "s": "DXZone",
@@ -333,15 +342,6 @@
    "d": "2026-12-27",
    "ts": "2026-12-27T00:00+00:00",
    "x": "Ohmlet is a browser-based 3D breadboard simulator offering 32 components including 555 timers, LM358 op-amps, logic ICs, and an oscilloscope probe. - Listed in Software/Circuit Design"
-  },
-  {
-   "t": "Shack Atlas Station Maps",
-   "u": "https://www.dxzone.com/dx37266/shack-atlas-station-maps.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T00:00+00:00",
-   "x": "Shack Atlas creates custom azimuthal equidistant station maps centered on Maidenhead locators, printed as physical desk mats and wall displays. - Listed in Manufacturers/Amateur Radio Maps"
   },
   {
    "t": "Zarescope is a Free RTL-SDR Receiver App for the Mac",
@@ -726,5 +726,5 @@
   "sfi": 99,
   "ssn": 67
  },
- "updated": "2027-01-01T04:12+00:00"
+ "updated": "2027-01-01T10:03+00:00"
 }
