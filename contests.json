@@ -1,18 +1,6 @@
 {
  "world": [
   {
-   "n": "AGB New Year Snowball Contest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hxm8i",
-   "s": "2027-01-01T00:00Z",
-   "e": "2027-01-01T01:00Z"
-  },
-  {
-   "n": "NCCC FT4 Sprint",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003iiuc5",
-   "s": "2027-01-01T01:00Z",
-   "e": "2027-01-01T01:30Z"
-  },
-  {
    "n": "Weekly RTTY Test",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003ijwxd",
    "s": "2027-01-01T01:45Z",
@@ -242,5 +230,5 @@
   }
  ],
  "bg": [],
- "updated": "2027-01-01T01:29+00:00"
+ "updated": "2027-01-01T07:33+00:00"
 }
