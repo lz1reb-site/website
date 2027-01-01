@@ -34,7 +34,7 @@
    "l": "en",
    "d": "2027-01-01",
    "ts": "2027-01-01T07:07+00:00",
-   "x": "[INFO] – Since early December ’26, Oleg has been stationed at Wolf’s Fang Runway, Queen Maud Land, Antarctica. He’s generally active on 17 or 20m CW from there, and today via Oleg UA6GG (DX Trophy) he provided a video…"
+   "x": "[INFO / VIDEO] – Since early December ’26, Oleg has been stationed at Wolf’s Fang Runway, Queen Maud Land, Antarctica. He’s generally active on 17 or 20m CW from there, and today via Oleg UA6GG (DX Trophy) he provided a…"
   },
   {
    "t": "V73JD – Marshall Islands",
@@ -43,7 +43,7 @@
    "l": "en",
    "d": "2027-01-01",
    "ts": "2027-01-01T05:30+00:00",
-   "x": "Pacific-traveller, Dareen VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group…"
+   "x": "Pacific-traveller, Darren VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group…"
   },
   {
    "t": "Pacific travels by OE3GEA",
@@ -724,7 +724,7 @@
  ],
  "prop": {
   "sfi": 99,
-  "ssn": 67
+  "ssn": 52
  },
- "updated": "2027-01-01T19:04+00:00"
+ "updated": "2027-01-01T21:51+00:00"
 }
