@@ -5,8 +5,8 @@
    "u": "https://www.dx-world.net/happy-new-year-2026/",
    "s": "DX World",
    "l": "en",
-   "d": "2026-12-31",
-   "ts": "2026-12-31T12:33+00:00",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T00:00+00:00",
    "x": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year…"
   },
   {
@@ -15,8 +15,17 @@
    "s": "DX World",
    "l": "en",
    "d": "2026-12-31",
-   "ts": "2026-12-31T12:14+00:00",
+   "ts": "2026-12-31T18:14+00:00",
    "x": "Since December 30, Vlad UA4WHX/0 has been QRV from the village of Uelen, Chukotka Peninsula (UA0/K). In actual fact the village is so far east it’s only 60 miles west of the US ! See the map. His grid is AP56CD, RDA is…"
+  },
+  {
+   "t": "Pacific travels by OE3GEA",
+   "u": "https://www.dx-world.net/travels-by-oe3gea/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2026-12-31",
+   "ts": "2026-12-31T17:28+00:00",
+   "x": "Gerhard, OE3GEA let’s us know of an exciting tour he will soon be embarking on. It’s a holiday trip taking in Fiji, Wallis & Futuna, northern Australia, Cocos (Keeling) Island and finally Christmas Island. From each…"
   },
   {
    "t": "DX-WORLD Weekly Bulletin",
@@ -233,15 +242,6 @@
    "d": "2026-12-29",
    "ts": "2026-12-29T12:07+00:00",
    "x": "The Featured DXpedition Timeline is now updated and available for January 2027 – right side top. The timeline will be updated regularly throughout the month. Note 1: XR0Z not listed due to tentative dates. Note 2: 3Y0L…"
-  },
-  {
-   "t": "A33AA – Tonga",
-   "u": "https://www.dx-world.net/a33aa-tonga/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T09:52+00:00",
-   "x": "[INFO] – Rebel’s mention that due to island workload, activity has been less than expected. They’re still running 1-2 stations until January 3rd with a possibility to extend activity until mid-January. Another update…"
   },
   {
    "t": "HamNexa - Ham Radio Exam Prep",
@@ -723,8 +723,8 @@
   }
  ],
  "prop": {
-  "sfi": 111,
+  "sfi": 99,
   "ssn": 67
  },
- "updated": "2026-12-31T19:01+00:00"
+ "updated": "2027-01-01T01:29+00:00"
 }

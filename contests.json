@@ -1,12 +1,6 @@
 {
  "world": [
   {
-   "n": "Bogor Old and New Contest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003io74w",
-   "s": "2026-12-31T09:00Z",
-   "e": "2026-12-31T23:59Z"
-  },
-  {
    "n": "AGB New Year Snowball Contest",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hxm8i",
    "s": "2027-01-01T00:00Z",
@@ -91,16 +85,16 @@
    "e": "2027-01-02T17:00Z"
   },
   {
-   "n": "ARRL Kids Day",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hygww",
-   "s": "2027-01-02T18:00Z",
-   "e": "2027-01-02T23:59Z"
-  },
-  {
    "n": "ARRL RTTY Roundup",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hyomh",
    "s": "2027-01-02T18:00Z",
    "e": "2027-01-03T00:00Z"
+  },
+  {
+   "n": "ARRL Kids Day",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hygww",
+   "s": "2027-01-02T18:00Z",
+   "e": "2027-01-02T23:59Z"
   },
   {
    "n": "EUCW 160m Contest",
@@ -209,8 +203,44 @@
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i49iv",
    "s": "2027-01-06T20:00Z",
    "e": "2027-01-06T21:00Z"
+  },
+  {
+   "n": "VHF-UHF FT8 Activity Contest-NA",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hvwr4",
+   "s": "2027-01-07T00:00Z",
+   "e": "2027-01-07T05:00Z"
+  },
+  {
+   "n": "Walk for the Bacon QRP Contest",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hwju3",
+   "s": "2027-01-07T00:00Z",
+   "e": "2027-01-08T01:00Z"
+  },
+  {
+   "n": "CWops Test (CWT)",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i6ema",
+   "s": "2027-01-07T03:00Z",
+   "e": "2027-01-07T04:00Z"
+  },
+  {
+   "n": "CWops Test (CWT)",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i79he",
+   "s": "2027-01-07T07:00Z",
+   "e": "2027-01-07T08:00Z"
+  },
+  {
+   "n": "NRAU 10m Activity Contest",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hsoua",
+   "s": "2027-01-07T18:00Z",
+   "e": "2027-01-07T19:00Z"
+  },
+  {
+   "n": "SKCC Sprint Europe",
+   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003huu1x",
+   "s": "2027-01-07T20:00Z",
+   "e": "2027-01-07T22:00Z"
   }
  ],
  "bg": [],
- "updated": "2026-12-31T16:01+00:00"
+ "updated": "2027-01-01T01:29+00:00"
 }
