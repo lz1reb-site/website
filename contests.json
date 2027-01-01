@@ -1,18 +1,6 @@
 {
  "world": [
   {
-   "n": "SARTG New Year RTTY Contest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i1gxf",
-   "s": "2027-01-01T08:00Z",
-   "e": "2027-01-01T11:00Z"
-  },
-  {
-   "n": "AGCW Happy New Year Contest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hxtr8",
-   "s": "2027-01-01T09:00Z",
-   "e": "2027-01-01T12:00Z"
-  },
-  {
    "n": "AGCW VHF/UHF Contest",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hy1h2",
    "s": "2027-01-01T14:00Z",
@@ -218,5 +206,5 @@
   }
  ],
  "bg": [],
- "updated": "2027-01-01T10:03+00:00"
+ "updated": "2027-01-01T19:04+00:00"
 }

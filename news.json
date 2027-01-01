@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "Dale Goodfellow, MM0INH",
+   "u": "https://rsgb.org/main/blog/award-stories/2027/01/01/dale-goodfellow-mm0inh/",
+   "s": "RSGB",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T09:30+00:00",
+   "x": "We asked Dale what he enjoys most about awards chasing: “I like a certificate, partly as it gives you something to aim for, but mostly for myself, to show where I have been over my time in ham radio. Be that DXCC, WAZ…"
+  },
+  {
    "t": "BECOME A 2027 DX-WORLD SUPPORTER",
    "u": "https://www.dx-world.net/become-a-2027-dx-world-supporter/",
    "s": "DX World",
@@ -17,6 +26,15 @@
    "d": "2027-01-01",
    "ts": "2027-01-01T07:56+00:00",
    "x": "[NEWS UPDATE] – The stations and antennas for VU4DX, the DXpedition to the Andaman Islands (DXCC VU4, IOTA AS-001), are packed and ready to go. A courier company will collect the shipment on 2 January and fly it to the…"
+  },
+  {
+   "t": "ZS7ANF – Antarctica",
+   "u": "https://www.dx-world.net/zs7anf-antarctica/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T07:07+00:00",
+   "x": "[INFO] – Since early December ’26, Oleg has been stationed at Wolf’s Fang Runway, Queen Maud Land, Antarctica. He’s generally active on 17 or 20m CW from there, and today via Oleg UA6GG (DX Trophy) he provided a video…"
   },
   {
    "t": "V73JD – Marshall Islands",
@@ -62,6 +80,24 @@
    "d": "2027-01-01",
    "ts": "2027-01-01T00:00+00:00",
    "x": "YA-NEC (Yet Another NEC) is a free NEC-2 wire antenna simulator created by Costantino Cerrotta, IC8TEM, available for Windows, Linux, and macOS. Built using C#, .NET 8, and Avalonia, its ... - Listed in Software/Antenna…"
+  },
+  {
+   "t": "Ham2K Portable Logger (PoLo)",
+   "u": "https://www.dxzone.com/dx37497/ham2k-portable-logger-polo-.html",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T00:00+00:00",
+   "x": "Ham2K Portable Logger, known as PoLo, is an open-source mobile logging application created for amateur radio operators logging contacts on the go. Designed for simplicity, speed, and ease of use, ... - Listed in…"
+  },
+  {
+   "t": "Browser Based Spectrogram for Looking at Recorded Signals",
+   "u": "https://daily.hamweekly.com/2027/01/browser-based-spectrogram-looking-at-recorded-signals/",
+   "s": "Southgate ARN",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T00:00+00:00",
+   "x": "The following is a message from The Audio Stuff: Operators who record off the air can now see those recordings as a picture without installing anything. The Audio Stuff has a free audio spectrogram that opens WAV, MP3…"
   },
   {
    "t": "DX-WORLD Weekly Bulletin",
@@ -244,15 +280,6 @@
    "x": "The GOES satellites sit in geostationary orbits and continuously send weather imagery down to anyone with an antenna that can listen to it, without complicated tracking or specialized and expensive …read more"
   },
   {
-   "t": "SkySDR Desktop",
-   "u": "https://www.dx-world.net/skysdr-desktop/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T19:09+00:00",
-   "x": "I’m ReLLL, author of the Kondor Weak Signal Modes and Maverick Text Modes Decoder plugins for SDRSharp. I’ve built both into SkySDR Desktop – a standalone app for amateur radio operators and shortwave listeners. The…"
-  },
-  {
    "t": "HamNexa - Ham Radio Exam Prep",
    "u": "https://www.dxzone.com/dx37275/hamnexa-ham-radio-exam-prep.html",
    "s": "DXZone",
@@ -333,15 +360,6 @@
    "d": "2026-12-28",
    "ts": "2026-12-28T00:00+00:00",
    "x": "The following is a message from TicoPacketAPRS: I am Francisco, TI2LX, a radio amateur in Costa Rica. I have developed TicoPacketAPRS , a free APRS app for Android, now available on Google Play . Map objects: mark an…"
-  },
-  {
-   "t": "Ohmlet 3D Breadboard Simulator",
-   "u": "https://www.dxzone.com/dx37434/ohmlet-3d-breadboard-simulator.html",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-27",
-   "ts": "2026-12-27T00:00+00:00",
-   "x": "Ohmlet is a browser-based 3D breadboard simulator offering 32 components including 555 timers, LM358 op-amps, logic ICs, and an oscilloscope probe. - Listed in Software/Circuit Design"
   },
   {
    "t": "Zarescope is a Free RTL-SDR Receiver App for the Mac",
@@ -470,15 +488,6 @@
    "x": "Aberdeen Amateur Radio Society has a net on 3.740MHz from 2pm on Sundays and Tuesdays. On Thursdays, the Society meets at Oakhill, Crescent Lane, Aberdeen AB15 5HY at 7.30pm. For details of the Society’s events, visit…"
   },
   {
-   "t": "Rallies and Events News – 27 December 2026",
-   "u": "https://rsgb.org/main/blog/news/gb2rs/rallies-and-events/2026/12/24/rallies-and-events-news-27-december-2026/",
-   "s": "RSGB",
-   "l": "en",
-   "d": "2026-12-24",
-   "ts": "2026-12-24T10:00+00:00",
-   "x": "On Sunday, 10 January, the Sparkford Radio Rally will take place at Davis Hall, West Camel, near Yeovil, Somerset, BA22 7QX. The doors will be open for traders from 7.30am and to the public from 9.30am. Admission costs…"
-  },
-  {
    "t": "Winners of the 2027 HamCation Awards Announced",
    "u": "https://daily.hamweekly.com/2026/12/hamcation-announces-2027-award-winners/",
    "s": "Southgate ARN",
@@ -576,15 +585,6 @@
    "d": "2026-12-21",
    "ts": "2026-12-21T00:00+00:00",
    "x": "The following is a message from ACGAO: You're parked at a trailhead or driving through the hills, the cell signal is gone, and you still want to see which APRS stations, vehicles and aircraft are around you. Most…"
-  },
-  {
-   "t": "CQ Deck: A Free Playing-Card Award Programme",
-   "u": "https://daily.hamweekly.com/2026/12/cq-deck-playing-card-award-programme/",
-   "s": "Southgate ARN",
-   "l": "en",
-   "d": "2026-12-20",
-   "ts": "2026-12-20T00:00+00:00",
-   "x": "The following is a message from DX QSL: DX QSL has launched CQ Deck , a free award programme built on a deck of playing cards. Every licensed radio amateur who applies is dealt one card at random and keeps it for good…"
   },
   {
    "t": "Изменение и допълнение на Правилата за използване на радиочестотен спектър за радиосъоръжения от любителска радиослужба",
@@ -726,5 +726,5 @@
   "sfi": 99,
   "ssn": 67
  },
- "updated": "2027-01-01T16:01+00:00"
+ "updated": "2027-01-01T19:04+00:00"
 }
