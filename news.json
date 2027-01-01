@@ -10,6 +10,24 @@
    "x": "2027 has dawned! Happy New Year to you all! Thanks as always for reading and trusting the #1 online FREE DX news source. It’s our 20th Birthday in April. That’s right, in the Easter of 2007 we started this DX news…"
   },
   {
+   "t": "VU4DX – Andaman Islands",
+   "u": "https://www.dx-world.net/vu4dx-andaman-islands/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T07:56+00:00",
+   "x": "[NEWS UPDATE] – The stations and antennas for VU4DX, the DXpedition to the Andaman Islands (DXCC VU4, IOTA AS-001), are packed and ready to go. A courier company will collect the shipment on 2 January and fly it to the…"
+  },
+  {
+   "t": "V73JD – Marshall Islands",
+   "u": "https://www.dx-world.net/v73jd-marshall-islands/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2027-01-01",
+   "ts": "2027-01-01T05:30+00:00",
+   "x": "Pacific-traveller, Dareen VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group…"
+  },
+  {
    "t": "Pacific travels by OE3GEA",
    "u": "https://www.dx-world.net/travels-by-oe3gea/",
    "s": "DX World",
@@ -71,15 +89,6 @@
    "d": "2026-12-31",
    "ts": "2026-12-31T08:27+00:00",
    "x": "[INFO] – Over 200 QSOs were made on 160m yesterday, reports David, OK6DJ. Tonight (local) they will try 80m. Pics by OK6DJ showing the 80/160m vertical. [DECEMBER 29] It’s day 2 of the S79/OL1T Seychelles DXpedition and…"
-  },
-  {
-   "t": "VU4DX – Andaman Islands",
-   "u": "https://www.dx-world.net/vu4dx-andaman-islands/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-31",
-   "ts": "2026-12-31T07:56+00:00",
-   "x": "[REFRESH] – The VU4DX team is proud to announce that the Northern California DX Foundation (NCDXF) is the prime sponsor of VU4DX, the DXpedition to the Andaman Islands (DXCC VU4, IOTA AS-001) from January 9 to 17, 2027…"
   },
   {
    "t": "PropCast In-Browser VOACAP HF Propagation Predictions",
@@ -242,15 +251,6 @@
    "d": "2026-12-29",
    "ts": "2026-12-29T19:09+00:00",
    "x": "I’m ReLLL, author of the Kondor Weak Signal Modes and Maverick Text Modes Decoder plugins for SDRSharp. I’ve built both into SkySDR Desktop – a standalone app for amateur radio operators and shortwave listeners. The…"
-  },
-  {
-   "t": "5H1RK – Tanzania",
-   "u": "https://www.dx-world.net/5h1rk-tanzania/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-29",
-   "ts": "2026-12-29T12:40+00:00",
-   "x": "[PICS / VIDEO] Many thanks to Rafal for sending these pics of his activity from Zanzibar island, AF-032. Certainly looks like a nice QTH! ﻿ [DECEMBER 28] – by Rafal, SP3RK. I’m already active from Zanzibar island as…"
   },
   {
    "t": "HamNexa - Ham Radio Exam Prep",
@@ -726,5 +726,5 @@
   "sfi": 99,
   "ssn": 67
  },
- "updated": "2027-01-01T10:03+00:00"
+ "updated": "2027-01-01T16:01+00:00"
 }
