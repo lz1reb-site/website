@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "V73JD Marshall Islands 2027",
+   "u": "https://www.dxzone.com/events/dx-operation/v73jd-marshall-islands/",
+   "s": "DXZone",
+   "l": "en",
+   "d": "2027-01-02",
+   "ts": "2027-01-02T12:35+00:00",
+   "x": "VK4MAP will be active as V73JD from the Ratak Chain, Marshall Islands from 1 to 17 January 2027. Activity is planned on 80m, 40m, 20m, 15m and 10m using SSB. The operation counts for IOTA OC-029 (Ratak Chain). QSL…"
+  },
+  {
    "t": "BECOME A 2027 DX-WORLD SUPPORTER",
    "u": "https://www.dx-world.net/become-a-2027-dx-world-supporter/",
    "s": "DX World",
@@ -10,13 +19,13 @@
    "x": "2027 has dawned! Happy New Year to you all! Thanks as always for reading and trusting the #1 online FREE DX news source. It’s our 20th Birthday in April. That’s right, in the Easter of 2007 we started this DX news…"
   },
   {
-   "t": "VP0SG – South Georgia Island",
-   "u": "https://www.dx-world.net/vp0sg-south-georgia-island/",
+   "t": "Potential Nicobar Islands activity.",
+   "u": "https://www.dx-world.net/potential-nicobar-islands-activity/",
    "s": "DX World",
    "l": "en",
    "d": "2027-01-02",
-   "ts": "2027-01-02T08:20+00:00",
-   "x": "[UPDATE] 2027 is finally here – the year of our long-awaited DXpedition to South Georgia! As we enter the final stages of preparation, we would like to thank the worldwide amateur radio community, our sponsors and…"
+   "ts": "2027-01-02T08:11+00:00",
+   "x": "[INFO] by Sarath, VU2RS, team leader of VU4DX which will be active from the Andaman Islands (AS-001) from 9 to 17 January 2027. Do you need AS-033, the Nicobar Islands? Please tell us by Wednesday, 6 January 2027, 18:00…"
   },
   {
    "t": "6W1RD – Senegal",
@@ -26,6 +35,15 @@
    "d": "2027-01-02",
    "ts": "2027-01-02T08:10+00:00",
    "x": "After his C5H activity from the Gambia, Billy, F4GJE will then QRV from near Dakar, Senegal as 6W1RD until January 15, 2027. Previous activity has seen Billy cover 80-6m bands; SSB & FT8/FT4. QSL via EA7FTR. The post…"
+  },
+  {
+   "t": "VP0SG – South Georgia Island",
+   "u": "https://www.dx-world.net/vp0sg-south-georgia-island/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2027-01-02",
+   "ts": "2027-01-02T08:00+00:00",
+   "x": "[UPDATE] 2027 is finally here – the year of our long-awaited DXpedition to South Georgia! As we enter the final stages of preparation, we would like to thank the worldwide amateur radio community, our sponsors and…"
   },
   {
    "t": "A33AA – Tonga",
@@ -44,6 +62,15 @@
    "d": "2027-01-02",
    "ts": "2027-01-02T06:40+00:00",
    "x": "John, W5JON will again be operating from his home QTH at Calypso Bay, St. Kitts, West Indies, located 300 feet from the Caribbean Sea during January 4-8, 2027. Activity on 6-160m, FT8 and SSB. Radio: Yaesu FTdx3000 and…"
+  },
+  {
+   "t": "6M0OP/4 – Jaeun Island, AS-060",
+   "u": "https://www.dx-world.net/6m0op-4-jaeun-island-as-060/",
+   "s": "DX World",
+   "l": "en",
+   "d": "2027-01-02",
+   "ts": "2027-01-02T06:14+00:00",
+   "x": "Operating mainly satellites, JE6WUD (HL1ZJY) and DS1UDN will be active from Jaeun Island, AS-060 (Cholla-namdo Province group) as 6M0OP/4 during January 8-10, 2027. Grid: PM24xu. Full info can be found here. The post…"
   },
   {
    "t": "Passively Detecting Airplanes with Weather Radar",
@@ -170,24 +197,6 @@
    "d": "2026-12-31",
    "ts": "2026-12-31T12:11+00:00",
    "x": "[#695] The latest FREE NON-SUBSCRIPTION DX-World Weekly Bulletin written by Bjorn ON9CFG is available to download. Click below to get the newest edition which this week runs to 20 pages. Previous bulletins can all be…"
-  },
-  {
-   "t": "A52P – Bhutan",
-   "u": "https://www.dx-world.net/a52p-bhutan/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-31",
-   "ts": "2026-12-31T11:34+00:00",
-   "x": "[INFO] – Janusz has received a copy of the A52P license where 80m and 60m are included, so if there is enough place for antennas he will spend some time on lower bands, too. [DECEMBER 16] – Due to excess baggage…"
-  },
-  {
-   "t": "S79/OL1T – Seychelles",
-   "u": "https://www.dx-world.net/s79-ol1t-seychelles/",
-   "s": "DX World",
-   "l": "en",
-   "d": "2026-12-31",
-   "ts": "2026-12-31T08:27+00:00",
-   "x": "[INFO] – Over 200 QSOs were made on 160m yesterday, reports David, OK6DJ. Tonight (local) they will try 80m. Pics by OK6DJ showing the 80/160m vertical. [DECEMBER 29] It’s day 2 of the S79/OL1T Seychelles DXpedition and…"
   },
   {
    "t": "PropCast In-Browser VOACAP HF Propagation Predictions",
@@ -711,20 +720,11 @@
    "d": "2026-12-04",
    "ts": "2026-12-04T16:23+00:00",
    "x": "Turn HF propagation predictions into practical operating strategies. Is the band open? When is the best time to make a contact? Which band offers the best chance of success? VOACAP: Unlocking the Ionosphere shows you…"
-  },
-  {
-   "t": "Top Amateur Radio Websites - Issue 2648",
-   "u": "https://www.dxzone.com/top-amateur-radio-websites-issue-2648",
-   "s": "DXZone",
-   "l": "en",
-   "d": "2026-12-04",
-   "ts": "2026-12-04T15:26+00:00",
-   "x": "This week, we’ve gathered some interesting tools for the shack, focusing on how we interact with our radios and the airwaves. There’s a good mix of software, from browser-based SDR interfaces like SDRcom that bring a…"
   }
  ],
  "prop": {
   "sfi": 94,
   "ssn": 52
  },
- "updated": "2027-01-02T09:54+00:00"
+ "updated": "2027-01-02T13:06+00:00"
 }
