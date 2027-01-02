@@ -1,12 +1,6 @@
 {
  "world": [
   {
-   "n": "PODXS 070 Club PSKFest",
-   "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003i0ttn",
-   "s": "2027-01-02T00:00Z",
-   "e": "2027-01-02T00:00Z"
-  },
-  {
    "n": "Marconi Club ARI Loano QSO Party Day",
    "u": "https://www.contestcalendar.com/weeklycontdetails.php?ref=003hrenq",
    "s": "2027-01-02T07:00Z",
@@ -218,5 +212,5 @@
   }
  ],
  "bg": [],
- "updated": "2027-01-02T01:21+00:00"
+ "updated": "2027-01-02T07:17+00:00"
 }
