@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "t": "Passively Detecting Airplanes with Weather Radar",
+   "u": "https://hackaday.com/2027/01/01/passively-detecting-airplanes-with-weather-radar/",
+   "s": "Hackaday",
+   "l": "en",
+   "d": "2027-01-02",
+   "ts": "2027-01-02T03:00+00:00",
+   "x": "The great thing about passive radar is its versatility: it can use almost any radio signal, from television broadcasts to cell stations to GPS signals, even, as in [Alex Beal]’s …read more"
+  },
+  {
    "t": "Dale Goodfellow, MM0INH",
    "u": "https://rsgb.org/main/blog/award-stories/2027/01/01/dale-goodfellow-mm0inh/",
    "s": "RSGB",
@@ -659,15 +668,6 @@
    "x": "LZ DX CONTEST 2026 РЕЗУЛТАТИ lz3nn Вт., 15 Dec 2026 - 14:49"
   },
   {
-   "t": "Your Atari ST Can Now Speak MeshCore",
-   "u": "https://hackaday.com/2026/12/14/your-atari-st-can-now-speak-meshcore/",
-   "s": "Hackaday",
-   "l": "en",
-   "d": "2026-12-14",
-   "ts": "2026-12-14T21:00+00:00",
-   "x": "As far as LoRa mesh protocols go, MeshCore is quietly establishing itself as a solid competitor to its Meshtastic rival. All you need is a companion device, usually a small …read more"
-  },
-  {
    "t": "FCC Amateur Radio License Processing Delays",
    "u": "http://www.arrl.org/news/view/fcc-amateur-radio-license-processing-delays",
    "s": "ARRL",
@@ -726,5 +726,5 @@
   "sfi": 94,
   "ssn": 52
  },
- "updated": "2027-01-02T01:21+00:00"
+ "updated": "2027-01-02T04:02+00:00"
 }
